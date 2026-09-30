@@ -1,0 +1,51 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerSpawnManager : MonoBehaviour
+{
+    [Header("1P / 2P のスポーン位置")]
+    [SerializeField] private Vector3 player1SpawnPos = new Vector3(-3.0f, 0.0f, 0.0f);
+    [SerializeField] private Vector3 player2SpawnPos = new Vector3(3.0f, 0.0f, 0.0f);
+
+    private GameObject p1;
+    private GameObject p2;
+
+    public void OnPlayerJoined(PlayerInput playerInput)
+    {
+        //1Pの場合
+        if(playerInput.playerIndex == 0)
+        {
+            p1 = playerInput.gameObject;
+            p1.name = "Player1";
+            p1.transform.position = player1SpawnPos;
+
+            playerInput.SwitchCurrentActionMap("Player1");
+            Debug.Log($"[1P 生成完了]デバイス: {playerInput.currentControlScheme}");
+        }
+
+        //2Pの場合
+        else if(playerInput.playerIndex == 1)
+        {
+            p2 = playerInput.gameObject;
+            p2.name = "Player2";
+            p2.transform.position = player2SpawnPos;
+
+            playerInput.SwitchCurrentActionMap("Player2");
+            Debug.Log($"[2P 生成完了]デバイス: {playerInput.currentControlScheme}");
+
+            SetupOpponent();
+        }
+    }
+
+    private void SetupOpponent()
+    {
+        var p1Fighter = p1.GetComponent<FighterPlayer>();
+        var p2Fighter = p2.GetComponent<FighterPlayer>();
+
+        if(p1Fighter != null && p2Fighter != null)
+        {
+            p1Fighter.SetOpponent(p2.transform);
+            p2Fighter.SetOpponent(p1.transform);
+        }
+    }
+}
