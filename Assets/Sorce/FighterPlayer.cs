@@ -1,5 +1,8 @@
+using System.Collections;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.UI;
 
 public class FighterPlayer : MonoBehaviour
 {
@@ -11,6 +14,15 @@ public class FighterPlayer : MonoBehaviour
     //ステージ端の制限値
     [SerializeField] private float xLimit = 10.0f;
 
+    [Header("パラメータの初期値")]
+    [SerializeField] private int MAX_HP = 3;
+    [SerializeField] private float MAX_GAGE = 100;
+
+    [Header("ガードのゲージ消費量(発動時)")]
+    [SerializeField] private float guardGageConsumptionOnStart = 5.0f;
+    [Header("ガードのゲージ消費量 / 秒")]
+    [SerializeField] private float guardGageConsumptionPerSecond = 1.0f;
+
     //スティックの入力値を格納する変数
     private Vector2 moveInput;
     //相手の位置を取得するための参照
@@ -18,12 +30,23 @@ public class FighterPlayer : MonoBehaviour
     //プレイヤーが右を向いているかどうかのフラグ
     private bool isFacingRight = true;
 
-    public PlayerState currentState = PlayerState.INITIALIZE;
+    //プレイヤーの状態を管理する変数
+    private PlayerState currentState = PlayerState.INITIALIZE;
     private CommandButton commandBuffer = CommandButton.NONE;
     private CommandActionData currentActionData;
 
+    //プレイヤーのHP
+    private int currentHP;
+    private float currentGage;
+
+    //ガード中かどうかのフラグ
+    private bool isGuarding = false;
+
+    //アクションを管理するコルーチン
+    private Coroutine currentActionCoroutine = null;
+
     //プレイヤーの状態管理用の列挙型
-    public enum PlayerState
+    private enum PlayerState
     {
         INITIALIZE,
         IDLE,
@@ -45,26 +68,10 @@ public class FighterPlayer : MonoBehaviour
         GUARD
     }
 
-    //コマンドのアクションを管理する列挙型
-    public enum CommandAction
-    {
-        NONE,
-        LIGHT_ATTACK,
-        LIGHT_FRONT_ATTACK,
-        MEDIUM_ATTACK,
-        MEDIUM_FRONT_ATTACK,
-        HEAVY_ATTACK,
-        HEAVY_FRONT_ATTACK,
-        SPECIAL_ATTACK,
-        THROW,
-        COUNTER,
-        GUARD
-    }
-
     //各ボタンが押された瞬間にのみ呼ばれるメソッド
     public void OnLightAttackInput(InputAction.CallbackContext context)
     {
-        if (context.started)OnButtonInput(CommandButton.LIGHT_ATTACK);
+        if (context.started) OnButtonInput(CommandButton.LIGHT_ATTACK);
     }
     public void OnMediumAttackInput(InputAction.CallbackContext context)
     {
@@ -84,7 +91,12 @@ public class FighterPlayer : MonoBehaviour
     }
     public void OnGuardInput(InputAction.CallbackContext context)
     {
-        OnButtonInput(CommandButton.GUARD);
+        if (context.canceled)
+        {
+            EndGuard();
+            return;
+        }
+        ExecuteCommand(CommandButton.GUARD);
     }
 
     void Start()
@@ -93,11 +105,16 @@ public class FighterPlayer : MonoBehaviour
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = 60;
 
-        ActionDataLoader.GetActionData("NONE", out currentActionData);
+        //ActionDataLoader.GetActionData("NONE", out currentActionData);
+        currentActionCoroutine = null;
+
+        currentHP = MAX_HP;
+        currentGage = MAX_GAGE;
     }
 
     void Update()
     {
+        UpdateGuard();
         Move();
     }
 
@@ -105,7 +122,7 @@ public class FighterPlayer : MonoBehaviour
     private void Move()
     {
         if (currentState != PlayerState.IDLE) return;
-        
+
         //移動方向
         float moveDirection = (moveInput.x > 0) ? 1.0f : (moveInput.x < 0) ? -1.0f : 0.0f;
         float deltaX = moveDirection * moveSpeed * Time.deltaTime;
@@ -123,9 +140,10 @@ public class FighterPlayer : MonoBehaviour
         moveInput = context.ReadValue<Vector2>();
     }
 
+    //ボタン入力を受け取る
     public void OnButtonInput(CommandButton command)
     {
-        if(command == CommandButton.NONE) return;
+        if (command == CommandButton.NONE) return;
         if (command == CommandButton.GUARD)
         {
             //ガードは常に実行する
@@ -152,14 +170,15 @@ public class FighterPlayer : MonoBehaviour
         }
     }
 
+    //コマンドに応じてアクションを実行する
     private void ExecuteCommand(CommandButton command)
     {
         bool isFrontInput = (moveInput.x > 0 && isFacingRight) || (moveInput.x < 0 && !isFacingRight);
-        //ここでコマンドを実行する処理を追加する
+        //コマンドに応じてアクションデータを取得する
         switch (command)
         {
             case CommandButton.LIGHT_ATTACK:
-                if(isFrontInput)ActionDataLoader.GetActionData("LIGHT_FRONT_ATTACK", out currentActionData);
+                if (isFrontInput) ActionDataLoader.GetActionData("LIGHT_FRONT_ATTACK", out currentActionData);
                 else ActionDataLoader.GetActionData("LIGHT_ATTACK", out currentActionData);
                 break;
             case CommandButton.MEDIUM_ATTACK:
@@ -179,27 +198,114 @@ public class FighterPlayer : MonoBehaviour
                 break;
             case CommandButton.GUARD:
                 ActionDataLoader.GetActionData("GUARD", out currentActionData);
-                currentState = PlayerState.ACTIVE;
+                StartGuard();
                 return;
         }
-        currentState = PlayerState.STARTUP;
+
+        //アクションを実行するコルーチンを開始
+        currentActionCoroutine = StartCoroutine(ActionRoutine());
     }
 
+    //アクションの各フェーズを管理するコルーチン
+    private IEnumerator ActionRoutine()
+    {
+        //コマンドの入力状態にする
+        currentState = PlayerState.STARTUP;
+        Debug.Log($"Action Start: {currentActionData.actionName}");
+
+        //相殺判定生成まで待機
+        yield return WaitForFrames(currentActionData.offsetStartFrame);
+        //相殺判定生成中の状態にする
+        currentState = PlayerState.OFFSET;
+        Debug.Log($"Offset Start: {currentActionData.actionName}");
+        //ここで相殺用判定を有効化・位置変更
+        //ここでアニメーションを再生
+
+        //実際のアクションが発生するまで待機
+        yield return WaitForFrames(currentActionData.actionStartFrame);
+        //アクション発生状態にする
+        currentState = PlayerState.ACTIVE;
+        Debug.Log($"Action Active: {currentActionData.actionName}");
+        //ここで攻撃判定を有効化・位置変更
+
+        //アクションが有効な間待機
+        yield return WaitForFrames(currentActionData.activeFrame);
+        //硬直状態にする
+        currentState = PlayerState.RECOVERY;
+        Debug.Log($"Recovery Start: {currentActionData.actionName}");
+        //アニメーションをIDLEに
+
+        //硬直終了まで待機
+        yield return WaitForFrames(currentActionData.recoveryFrame);
+        //硬直終了時の処理実行
+        Debug.Log($"Recovery End: {currentActionData.actionName}");
+        OnRecoveryEnd();
+    }
+
+    //指定したフレーム数だけ待機するコルーチン
+    private IEnumerator WaitForFrames(int frameCount)
+    {
+        for (int i = 0; i < frameCount; i++)
+        {
+            yield return null;
+        }
+    }
+
+    //ガード開始時の処理
+    private void StartGuard()
+    {
+        //ゲージが足りていなければガードできない
+        if (currentGage < guardGageConsumptionOnStart) return;
+
+        //他のアクションが実行されている場合は停止
+        if(currentActionCoroutine != null)
+        {
+            StopCoroutine(currentActionCoroutine);
+            currentActionCoroutine = null;
+        }
+
+        currentGage -= guardGageConsumptionOnStart;
+        isGuarding = true;
+        currentState = PlayerState.STARTUP;
+        //ガードのアニメーションを再生
+    }
+
+    //ガード中のアップデート
+    private void UpdateGuard()
+    {
+        if (!isGuarding) return;
+        //ガード中のゲージ消費
+        currentGage -= guardGageConsumptionPerSecond * Time.deltaTime;
+        if (currentGage <= 0)
+        {
+            currentGage = 0;
+            EndGuard();
+        }
+    }
+
+    //ガード終了時の処理
+    private void EndGuard()
+    {
+        if (!isGuarding) return;
+
+        isGuarding = false;
+        //ガード後の硬直を開始
+        currentActionCoroutine = StartCoroutine(ActionRoutine());
+    }
+
+    //硬直終了時の処理
     private void OnRecoveryEnd()
     {
         if(commandBuffer != CommandButton.NONE)
         {
             ExecuteCommand(commandBuffer);
             commandBuffer = CommandButton.NONE;
+            StopAllCoroutines();
+            currentActionCoroutine = null;
+            return;
         }
         currentState = PlayerState.IDLE;
     }
-
-    private void Action()
-    {
-
-    }
-
 
     //相手の位置を設定する
     public void SetOpponent(Transform target)

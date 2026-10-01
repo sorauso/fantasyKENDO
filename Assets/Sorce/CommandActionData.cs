@@ -5,10 +5,10 @@ using static FighterPlayer;
 public struct CommandActionData
 {
     public string actionName;
-    public float offsetStartTime;
-    public float actionStartTime;
-    public float activeTime;
-    public float recoveryTime;
+    public int offsetStartFrame;
+    public int actionStartFrame;
+    public int activeFrame;
+    public int recoveryFrame;
     public float offsetReach;
     public float attackReach;
     public float offsetLevel;

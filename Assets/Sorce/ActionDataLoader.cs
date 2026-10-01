@@ -33,10 +33,10 @@ public static class ActionDataLoader
             CommandActionData data = new CommandActionData
             {
                 actionName = values[0],
-                offsetStartTime = float.Parse(values[1]),
-                actionStartTime = float.Parse(values[2]),
-                activeTime = float.Parse(values[3]),
-                recoveryTime = float.Parse(values[4]),
+                offsetStartFrame = int.Parse(values[1]),
+                actionStartFrame = int.Parse(values[2]),
+                activeFrame = int.Parse(values[3]),
+                recoveryFrame = int.Parse(values[4]),
                 offsetReach = float.Parse(values[5]),
                 attackReach = float.Parse(values[6]),
                 offsetLevel = float.Parse(values[7]),
