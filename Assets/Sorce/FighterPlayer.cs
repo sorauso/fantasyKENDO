@@ -20,6 +20,7 @@ public class FighterPlayer : MonoBehaviour
 
     public PlayerState currentState = PlayerState.INITIALIZE;
     private CommandButton commandBuffer = CommandButton.NONE;
+    private CommandActionData currentActionData;
 
     //プレイヤーの状態管理用の列挙型
     public enum PlayerState
@@ -27,7 +28,7 @@ public class FighterPlayer : MonoBehaviour
         INITIALIZE,
         IDLE,
         STARTUP,
-        CLASH,
+        OFFSET,
         ACTIVE,
         RECOVERY
     }
@@ -40,49 +41,46 @@ public class FighterPlayer : MonoBehaviour
         MEDIUM_ATTACK,
         HEAVY_ATTACK,
         SPECIAL_ATTACK,
-        BodyTechnique,
+        BODY_TECHNIQUE,
         GUARD
     }
 
-    private int counter = 0;
+    //コマンドのアクションを管理する列挙型
+    public enum CommandAction
+    {
+        NONE,
+        LIGHT_ATTACK,
+        LIGHT_FRONT_ATTACK,
+        MEDIUM_ATTACK,
+        MEDIUM_FRONT_ATTACK,
+        HEAVY_ATTACK,
+        HEAVY_FRONT_ATTACK,
+        SPECIAL_ATTACK,
+        THROW,
+        COUNTER,
+        GUARD
+    }
 
     //各ボタンが押された瞬間にのみ呼ばれるメソッド
     public void OnLightAttackInput(InputAction.CallbackContext context)
     {
-        if (context.started)
-        {
-            counter++;
-            OnButtonInput(CommandButton.LIGHT_ATTACK);
-            Debug.Log($"{gameObject.name} {counter}");
-        }
+        if (context.started)OnButtonInput(CommandButton.LIGHT_ATTACK);
     }
     public void OnMediumAttackInput(InputAction.CallbackContext context)
     {
-        if (context.started)
-        {
-            OnButtonInput(CommandButton.MEDIUM_ATTACK);
-        }
+        if (context.started) OnButtonInput(CommandButton.MEDIUM_ATTACK);
     }
     public void OnHeavyAttackInput(InputAction.CallbackContext context)
     {
-        if (context.started)
-        {
-            OnButtonInput(CommandButton.HEAVY_ATTACK);
-        }
+        if (context.started) OnButtonInput(CommandButton.HEAVY_ATTACK);
     }
     public void OnSpecialAttackInput(InputAction.CallbackContext context)
     {
-        if (context.started)
-        {
-            OnButtonInput(CommandButton.SPECIAL_ATTACK);
-        }
+        if (context.started) OnButtonInput(CommandButton.SPECIAL_ATTACK);
     }
     public void OnBodyTechniqueInput(InputAction.CallbackContext context)
     {
-        if (context.started)
-        {
-            OnButtonInput(CommandButton.BodyTechnique);
-        }
+        if (context.started) OnButtonInput(CommandButton.BODY_TECHNIQUE);
     }
     public void OnGuardInput(InputAction.CallbackContext context)
     {
@@ -94,6 +92,8 @@ public class FighterPlayer : MonoBehaviour
         //フレームレートを一旦ここで60FPSに固定する
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = 60;
+
+        ActionDataLoader.GetActionData("NONE", out currentActionData);
     }
 
     void Update()
@@ -104,7 +104,6 @@ public class FighterPlayer : MonoBehaviour
     //キャラクターの移動
     private void Move()
     {
-        if (moveInput != Vector2.zero && currentState == PlayerState.INITIALIZE) currentState = PlayerState.IDLE;
         if (currentState != PlayerState.IDLE) return;
         
         //移動方向
@@ -126,7 +125,15 @@ public class FighterPlayer : MonoBehaviour
 
     public void OnButtonInput(CommandButton command)
     {
-        switch(currentState)
+        if(command == CommandButton.NONE) return;
+        if (command == CommandButton.GUARD)
+        {
+            //ガードは常に実行する
+            ExecuteCommand(command);
+            return;
+        }
+
+        switch (currentState)
         {
             case PlayerState.INITIALIZE:
                 currentState = PlayerState.IDLE;
@@ -135,7 +142,7 @@ public class FighterPlayer : MonoBehaviour
                 ExecuteCommand(command);
                 break;
             case PlayerState.STARTUP:
-            case PlayerState.CLASH:
+            case PlayerState.OFFSET:
             case PlayerState.ACTIVE:
                 break;
             case PlayerState.RECOVERY:
@@ -147,34 +154,35 @@ public class FighterPlayer : MonoBehaviour
 
     private void ExecuteCommand(CommandButton command)
     {
+        bool isFrontInput = (moveInput.x > 0 && isFacingRight) || (moveInput.x < 0 && !isFacingRight);
         //ここでコマンドを実行する処理を追加する
-        switch(command)
+        switch (command)
         {
             case CommandButton.LIGHT_ATTACK:
-                Debug.Log("Light Attack Executed");
-                currentState = PlayerState.STARTUP;
+                if(isFrontInput)ActionDataLoader.GetActionData("LIGHT_FRONT_ATTACK", out currentActionData);
+                else ActionDataLoader.GetActionData("LIGHT_ATTACK", out currentActionData);
                 break;
             case CommandButton.MEDIUM_ATTACK:
-                Debug.Log("Medium Attack Executed");
-                currentState = PlayerState.STARTUP;
+                if (isFrontInput) ActionDataLoader.GetActionData("MEDIUM_FRONT_ATTACK", out currentActionData);
+                else ActionDataLoader.GetActionData("MEDIUM_ATTACK", out currentActionData);
                 break;
             case CommandButton.HEAVY_ATTACK:
-                Debug.Log("Heavy Attack Executed");
-                currentState = PlayerState.STARTUP;
+                if (isFrontInput) ActionDataLoader.GetActionData("HEAVY_FRONT_ATTACK", out currentActionData);
+                else ActionDataLoader.GetActionData("HEAVY_ATTACK", out currentActionData);
                 break;
             case CommandButton.SPECIAL_ATTACK:
-                Debug.Log("Special Attack Executed");
-                currentState = PlayerState.STARTUP;
+                ActionDataLoader.GetActionData("SPECIAL_ATTACK", out currentActionData);
                 break;
-            case CommandButton.BodyTechnique:
-                Debug.Log("Body Technique Executed");
-                currentState = PlayerState.STARTUP;
+            case CommandButton.BODY_TECHNIQUE:
+                if (isFrontInput) ActionDataLoader.GetActionData("COUNTER", out currentActionData);
+                else ActionDataLoader.GetActionData("THROW", out currentActionData);
                 break;
             case CommandButton.GUARD:
-                Debug.Log("Guard Executed");
-                currentState = PlayerState.STARTUP;
-                break;
+                ActionDataLoader.GetActionData("GUARD", out currentActionData);
+                currentState = PlayerState.ACTIVE;
+                return;
         }
+        currentState = PlayerState.STARTUP;
     }
 
     private void OnRecoveryEnd()
@@ -191,6 +199,7 @@ public class FighterPlayer : MonoBehaviour
     {
 
     }
+
 
     //相手の位置を設定する
     public void SetOpponent(Transform target)
