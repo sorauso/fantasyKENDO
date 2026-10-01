@@ -33,6 +33,7 @@ public class FighterPlayer : MonoBehaviour
     //プレイヤーの状態を管理する変数
     private PlayerState currentState = PlayerState.INITIALIZE;
     private CommandButton commandBuffer = CommandButton.NONE;
+    private float stickXBuffer = 0.0f;
     private CommandActionData currentActionData;
 
     //プレイヤーのHP
@@ -96,7 +97,7 @@ public class FighterPlayer : MonoBehaviour
             EndGuard();
             return;
         }
-        ExecuteCommand(CommandButton.GUARD);
+        ExecuteCommand(CommandButton.GUARD,moveInput.x);
     }
 
     void Start()
@@ -144,12 +145,6 @@ public class FighterPlayer : MonoBehaviour
     public void OnButtonInput(CommandButton command)
     {
         if (command == CommandButton.NONE) return;
-        if (command == CommandButton.GUARD)
-        {
-            //ガードは常に実行する
-            ExecuteCommand(command);
-            return;
-        }
 
         switch (currentState)
         {
@@ -157,7 +152,7 @@ public class FighterPlayer : MonoBehaviour
                 currentState = PlayerState.IDLE;
                 break;
             case PlayerState.IDLE:
-                ExecuteCommand(command);
+                ExecuteCommand(command,moveInput.x);
                 break;
             case PlayerState.STARTUP:
             case PlayerState.OFFSET:
@@ -166,14 +161,15 @@ public class FighterPlayer : MonoBehaviour
             case PlayerState.RECOVERY:
                 //コマンドをバッファリングする
                 commandBuffer = command;
+                stickXBuffer = moveInput.x;
                 break;
         }
     }
 
     //コマンドに応じてアクションを実行する
-    private void ExecuteCommand(CommandButton command)
+    private void ExecuteCommand(CommandButton command,float stickInputX)
     {
-        bool isFrontInput = (moveInput.x > 0 && isFacingRight) || (moveInput.x < 0 && !isFacingRight);
+        bool isFrontInput = (stickInputX > 0 && isFacingRight) || (stickInputX < 0 && !isFacingRight);
         //コマンドに応じてアクションデータを取得する
         switch (command)
         {
@@ -202,6 +198,12 @@ public class FighterPlayer : MonoBehaviour
                 return;
         }
 
+        //現在のアクションが実行中であれば停止
+        if (currentActionCoroutine != null)
+        {
+            StopCoroutine(currentActionCoroutine);
+            currentActionCoroutine = null;
+        }
         //アクションを実行するコルーチンを開始
         currentActionCoroutine = StartCoroutine(ActionRoutine());
     }
@@ -254,6 +256,7 @@ public class FighterPlayer : MonoBehaviour
     //ガード開始時の処理
     private void StartGuard()
     {
+        if(isGuarding) return;
         //ゲージが足りていなければガードできない
         if (currentGage < guardGageConsumptionOnStart) return;
 
@@ -290,6 +293,7 @@ public class FighterPlayer : MonoBehaviour
 
         isGuarding = false;
         //ガード後の硬直を開始
+        ActionDataLoader.GetActionData("GUARD", out currentActionData);
         currentActionCoroutine = StartCoroutine(ActionRoutine());
     }
 
@@ -298,10 +302,8 @@ public class FighterPlayer : MonoBehaviour
     {
         if(commandBuffer != CommandButton.NONE)
         {
-            ExecuteCommand(commandBuffer);
+            ExecuteCommand(commandBuffer,stickXBuffer);
             commandBuffer = CommandButton.NONE;
-            StopAllCoroutines();
-            currentActionCoroutine = null;
             return;
         }
         currentState = PlayerState.IDLE;
