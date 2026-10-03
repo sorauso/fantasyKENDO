@@ -1,6 +1,203 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &1267740871546288399
+--- !u!1 &568950113607838042
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 780428350768663841}
+  - component: {fileID: 8286752621679290057}
+  - component: {fileID: 7843305406820658584}
+  - component: {fileID: 5543127665097125718}
+  m_Layer: 0
+  m_Name: HitBox
+  m_TagString: HitBox
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &780428350768663841
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568950113607838042}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1345897364877429411}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &8286752621679290057
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568950113607838042}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.7, y: 1.8}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.5, y: 1}
+  m_EdgeRadius: 0
+--- !u!114 &7843305406820658584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568950113607838042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d483e2f33631ad34190d2c2199c2e218, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugColliderGizmo
+  gizmoColor: {r: 1, g: 0, b: 0, a: 0.4}
+--- !u!114 &5543127665097125718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568950113607838042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1179b6d288fb7a6458c700517b3fe75c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitBoxController
+--- !u!1 &7306053318543917941
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3502237498328452995}
+  - component: {fileID: 3552886587359353521}
+  - component: {fileID: 8178695576646932079}
+  m_Layer: 0
+  m_Name: HurtBox
+  m_TagString: HurtBox
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3502237498328452995
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7306053318543917941}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1345897364877429411}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &3552886587359353521
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7306053318543917941}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 1.5}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 3}
+  m_EdgeRadius: 0
+--- !u!114 &8178695576646932079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7306053318543917941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d483e2f33631ad34190d2c2199c2e218, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugColliderGizmo
+  gizmoColor: {r: 0, g: 1, b: 0, a: 0.4}
+--- !u!1001 &1524239744292760904
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -10,7 +207,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
       propertyPath: m_LocalPosition.y
@@ -52,31 +249,49 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -8700617353114198275, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
     - {fileID: 65702495048144492, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3502237498328452995}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 780428350768663841}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 244446683993058190}
+      addedObject: {fileID: 5044129099253377491}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7991176740825264836}
+      addedObject: {fileID: 4662487212898891403}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -5199884456191662822}
   m_SourcePrefab: {fileID: 100100000, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
---- !u!1 &2114020333728007262 stripped
+--- !u!4 &1345897364877429411 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
+  m_PrefabInstance: {fileID: 1524239744292760904}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1866256239027490841 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
-  m_PrefabInstance: {fileID: 1267740871546288399}
+  m_PrefabInstance: {fileID: 1524239744292760904}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &244446683993058190
+--- !u!114 &5044129099253377491
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114020333728007262}
+  m_GameObject: {fileID: 1866256239027490841}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
@@ -97,7 +312,7 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnMove
         m_Mode: 0
@@ -122,7 +337,7 @@ MonoBehaviour:
     m_ActionName: 'Player1/Next[/Keyboard/2]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnLightAttackInput
         m_Mode: 0
@@ -180,7 +395,7 @@ MonoBehaviour:
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnMediumAttackInput
         m_Mode: 0
@@ -196,7 +411,7 @@ MonoBehaviour:
     m_ActionName: 'Player1/Attack_Medium[/Keyboard/i]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnHeavyAttackInput
         m_Mode: 0
@@ -212,7 +427,7 @@ MonoBehaviour:
     m_ActionName: 'Player1/Attack_Heavy[/Keyboard/o]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnSpecialAttackInput
         m_Mode: 0
@@ -228,7 +443,7 @@ MonoBehaviour:
     m_ActionName: 'Player1/Special_Attack[/Keyboard/leftShift]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnGuardInput
         m_Mode: 0
@@ -244,7 +459,7 @@ MonoBehaviour:
     m_ActionName: 'Player1/Guard[/Keyboard/space]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnBodyTechniqueInput
         m_Mode: 0
@@ -260,7 +475,7 @@ MonoBehaviour:
     m_ActionName: 'Player1/Body_Technique[/XInputControllerWindows/buttonEast,/Keyboard/j]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnMove
         m_Mode: 0
@@ -285,7 +500,7 @@ MonoBehaviour:
     m_ActionName: 'Player2/Next[/Keyboard/2,/XInputControllerWindows/dpad/right]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnLightAttackInput
         m_Mode: 0
@@ -301,7 +516,7 @@ MonoBehaviour:
     m_ActionName: 'Player2/Light_Attack[/XInputControllerWindows/buttonSouth,/Keyboard/u]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnMediumAttackInput
         m_Mode: 0
@@ -317,7 +532,7 @@ MonoBehaviour:
     m_ActionName: 'Player2/Medium_Attack[/XInputControllerWindows/buttonWest,/Keyboard/i]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnHeavyAttackInput
         m_Mode: 0
@@ -333,7 +548,7 @@ MonoBehaviour:
     m_ActionName: 'Player2/Heavy_Attack[/XInputControllerWindows/buttonNorth,/Keyboard/o]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnSpecialAttackInput
         m_Mode: 0
@@ -349,7 +564,7 @@ MonoBehaviour:
     m_ActionName: 'Player2/Special_Attack[/XInputControllerWindows/rightTrigger,/Keyboard/leftShift]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnBodyTechniqueInput
         m_Mode: 0
@@ -365,7 +580,7 @@ MonoBehaviour:
     m_ActionName: 'Player2/Body_Technique[/XInputControllerWindows/buttonEast,/Keyboard/j]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7991176740825264836}
+      - m_Target: {fileID: 4662487212898891403}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnGuardInput
         m_Mode: 0
@@ -384,13 +599,13 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &7991176740825264836
+--- !u!114 &4662487212898891403
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114020333728007262}
+  m_GameObject: {fileID: 1866256239027490841}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31436549edaabac44a2be7d03ece75cb, type: 3}
@@ -399,4 +614,37 @@ MonoBehaviour:
   moveSpeed: 6
   zPosition: 0
   xLimit: 10
-  currentState: 0
+  MAX_HP: 3
+  MAX_GAGE: 100
+  guardGageConsumptionOnStart: 5
+  guardGageConsumptionPerSecond: 1
+  pushbackDistance: 0.5
+  hitBox: {fileID: 8286752621679290057}
+  hurtBox: {fileID: 3552886587359353521}
+--- !u!50 &-5199884456191662822
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866256239027490841}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 1
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0

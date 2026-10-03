@@ -23,6 +23,13 @@ public class FighterPlayer : MonoBehaviour
     [Header("ガードのゲージ消費量 / 秒")]
     [SerializeField] private float guardGageConsumptionPerSecond = 1.0f;
 
+    [Header("プレイヤー同士の距離が近い場合の判定")]
+    [SerializeField] private float pushbackDistance = 1.0f;
+
+    [Header("コライダー")]
+    [SerializeField] private BoxCollider2D hitBox;
+    [SerializeField] private BoxCollider2D hurtBox;
+
     //スティックの入力値を格納する変数
     private Vector2 moveInput;
     //相手の位置を取得するための参照
@@ -111,12 +118,17 @@ public class FighterPlayer : MonoBehaviour
 
         currentHP = MAX_HP;
         currentGage = MAX_GAGE;
+
+        if(hitBox != null) hitBox.enabled = false;
+        if(hurtBox != null) hurtBox.enabled = true;
     }
 
     void Update()
     {
         UpdateGuard();
         Move();
+
+        Pushback();
     }
 
     //キャラクターの移動
@@ -133,6 +145,29 @@ public class FighterPlayer : MonoBehaviour
         float newX = Mathf.Clamp(currentPos.x + deltaX, -xLimit, xLimit);
 
         transform.position = new Vector3(newX, currentPos.y, zPosition);
+    }
+
+    //押し戻しの処理
+    private void Pushback()
+    {
+        if (opponent == null) return;
+
+        //プレイヤー同士の距離を計算
+        float distanceX = opponent.position.x - transform.position.x;
+
+        if(Mathf.Abs(distanceX) < pushbackDistance)
+        {
+            //どのくらいめり込んでいるか
+            float overlap = pushbackDistance - Mathf.Abs(distanceX);
+            //押し戻す方向を決定
+            float direction = (distanceX > 0) ? -1.0f : 1.0f;
+
+            //押し戻す位置を計算
+            Vector3 pos = transform.position;
+            pos.x += direction * overlap;
+            pos.x = Mathf.Clamp(pos.x, -xLimit, xLimit);
+            transform.position = pos;
+        }
     }
 
     //スティックの入力を受け取る
@@ -199,11 +234,7 @@ public class FighterPlayer : MonoBehaviour
         }
 
         //現在のアクションが実行中であれば停止
-        if (currentActionCoroutine != null)
-        {
-            StopCoroutine(currentActionCoroutine);
-            currentActionCoroutine = null;
-        }
+        StopCurrentActionCoroutine();
         //アクションを実行するコルーチンを開始
         currentActionCoroutine = StartCoroutine(ActionRoutine());
     }
@@ -214,6 +245,7 @@ public class FighterPlayer : MonoBehaviour
         //コマンドの入力状態にする
         currentState = PlayerState.STARTUP;
         Debug.Log($"Action Start: {currentActionData.actionName}");
+        //ここでアニメーションを再生
 
         //相殺判定生成まで待機
         yield return WaitForFrames(currentActionData.offsetStartFrame);
@@ -221,7 +253,7 @@ public class FighterPlayer : MonoBehaviour
         currentState = PlayerState.OFFSET;
         Debug.Log($"Offset Start: {currentActionData.actionName}");
         //ここで相殺用判定を有効化・位置変更
-        //ここでアニメーションを再生
+        if(hitBox != null) hitBox.enabled = true;
 
         //実際のアクションが発生するまで待機
         yield return WaitForFrames(currentActionData.actionStartFrame);
@@ -235,7 +267,7 @@ public class FighterPlayer : MonoBehaviour
         //硬直状態にする
         currentState = PlayerState.RECOVERY;
         Debug.Log($"Recovery Start: {currentActionData.actionName}");
-        //アニメーションをIDLEに
+        if(hitBox != null) hitBox.enabled = false;
 
         //硬直終了まで待機
         yield return WaitForFrames(currentActionData.recoveryFrame);
@@ -261,11 +293,10 @@ public class FighterPlayer : MonoBehaviour
         if (currentGage < guardGageConsumptionOnStart) return;
 
         //他のアクションが実行されている場合は停止
-        if(currentActionCoroutine != null)
-        {
-            StopCoroutine(currentActionCoroutine);
-            currentActionCoroutine = null;
-        }
+        StopCurrentActionCoroutine();
+
+        //自身の判定を無効化
+        hurtBox.enabled = false;
 
         currentGage -= guardGageConsumptionOnStart;
         isGuarding = true;
@@ -291,6 +322,9 @@ public class FighterPlayer : MonoBehaviour
     {
         if (!isGuarding) return;
 
+        //自身の判定を有効化
+        hurtBox.enabled = true;
+
         isGuarding = false;
         //ガード後の硬直を開始
         ActionDataLoader.GetActionData("GUARD", out currentActionData);
@@ -307,6 +341,7 @@ public class FighterPlayer : MonoBehaviour
             return;
         }
         currentState = PlayerState.IDLE;
+        //アニメーションを待機状態に戻す
     }
 
     //相手の位置を設定する
@@ -333,6 +368,16 @@ public class FighterPlayer : MonoBehaviour
                 transform.localScale = new Vector3(-1, 1, 1); // 左向き
                 isFacingRight = false;
             }
+        }
+    }
+
+    //コルーチンを停止する関数
+    private void StopCurrentActionCoroutine()
+            {
+        if (currentActionCoroutine != null)
+        {
+            StopCoroutine(currentActionCoroutine);
+            currentActionCoroutine = null;
         }
     }
 }
