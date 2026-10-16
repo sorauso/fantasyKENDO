@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerSpawnManager : MonoBehaviour
 {
-    [Header("1P / 2P ‚ÌƒXƒ|[ƒ“ˆÊ’u")]
+    [Header("1P / 2P ï¿½ÌƒXï¿½|ï¿½[ï¿½ï¿½ï¿½Ê’u")]
     [SerializeField] private Vector3 player1SpawnPos = new Vector3(-3.0f, 0.0f, 0.0f);
     [SerializeField] private Vector3 player2SpawnPos = new Vector3(3.0f, 0.0f, 0.0f);
 
@@ -12,7 +12,7 @@ public class PlayerSpawnManager : MonoBehaviour
 
     public void OnPlayerJoined(PlayerInput playerInput)
     {
-        //1P‚Ìê‡
+        //1Pï¿½Ìê‡
         if(playerInput.playerIndex == 0)
         {
             p1 = playerInput.gameObject;
@@ -20,10 +20,10 @@ public class PlayerSpawnManager : MonoBehaviour
             p1.transform.position = player1SpawnPos;
 
             playerInput.SwitchCurrentActionMap("Player1");
-            Debug.Log($"[1P ¶¬Š®—¹]ƒfƒoƒCƒX: {playerInput.currentControlScheme}");
+            Debug.Log($"[1P ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½]ï¿½fï¿½oï¿½Cï¿½X: {playerInput.currentControlScheme}");
         }
 
-        //2P‚Ìê‡
+        //2Pï¿½Ìê‡
         else if(playerInput.playerIndex == 1)
         {
             p2 = playerInput.gameObject;
@@ -31,7 +31,7 @@ public class PlayerSpawnManager : MonoBehaviour
             p2.transform.position = player2SpawnPos;
 
             playerInput.SwitchCurrentActionMap("Player2");
-            Debug.Log($"[2P ¶¬Š®—¹]ƒfƒoƒCƒX: {playerInput.currentControlScheme}");
+            Debug.Log($"[2P ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½]ï¿½fï¿½oï¿½Cï¿½X: {playerInput.currentControlScheme}");
 
             SetupOpponent();
         }

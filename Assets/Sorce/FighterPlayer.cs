@@ -201,6 +201,12 @@ public class FighterPlayer : MonoBehaviour
         }
     }
 
+    //相殺時の吹き飛ばし
+    public void OnParried()
+    {
+        //ここで一定距離吹き飛ばす処理
+    }
+
     //コマンドに応じてアクションを実行する
     private void ExecuteCommand(CommandButton command,float stickInputX)
     {
@@ -253,7 +259,14 @@ public class FighterPlayer : MonoBehaviour
         currentState = PlayerState.OFFSET;
         Debug.Log($"Offset Start: {currentActionData.actionName}");
         //ここで相殺用判定を有効化・位置変更
-        if(hitBox != null) hitBox.enabled = true;
+        if (hitBox != null)
+        {
+            hitBox.enabled = true;
+            hitBox.size = new Vector2(currentActionData.offsetReach, hitBox.size.y);
+            hitBox.offset = new Vector2(currentActionData.offsetReach / 2.0f, hitBox.offset.y);
+        }
+        //プレイヤー自身のコライダーを無効化
+        if (hurtBox != null) hurtBox.enabled = false;
 
         //実際のアクションが発生するまで待機
         yield return WaitForFrames(currentActionData.actionStartFrame);
@@ -261,13 +274,22 @@ public class FighterPlayer : MonoBehaviour
         currentState = PlayerState.ACTIVE;
         Debug.Log($"Action Active: {currentActionData.actionName}");
         //ここで攻撃判定を有効化・位置変更
+        if (hitBox != null)
+        {
+            hitBox.enabled = true;
+            hitBox.size = new Vector2(currentActionData.attackReach, hitBox.size.y);
+            hitBox.offset = new Vector2(currentActionData.attackReach / 2.0f, hitBox.offset.y);
+        }
 
         //アクションが有効な間待機
         yield return WaitForFrames(currentActionData.activeFrame);
         //硬直状態にする
         currentState = PlayerState.RECOVERY;
         Debug.Log($"Recovery Start: {currentActionData.actionName}");
+        //ここで攻撃判定を無効化
         if(hitBox != null) hitBox.enabled = false;
+        //プレイヤー自身のコライダーを有効化
+        if (hurtBox != null) hurtBox.enabled = true;
 
         //硬直終了まで待機
         yield return WaitForFrames(currentActionData.recoveryFrame);
