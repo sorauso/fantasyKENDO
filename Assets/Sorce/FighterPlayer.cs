@@ -30,6 +30,9 @@ public class FighterPlayer : MonoBehaviour
     [SerializeField] private BoxCollider2D hitBox;
     [SerializeField] private BoxCollider2D hurtBox;
 
+    [Header("アニメーション設定")]
+    [SerializeField] private Animator animator;
+
     //スティックの入力値を格納する変数
     private Vector2 moveInput;
     //相手の位置を取得するための参照
@@ -121,6 +124,8 @@ public class FighterPlayer : MonoBehaviour
 
         if(hitBox != null) hitBox.enabled = false;
         if(hurtBox != null) hurtBox.enabled = true;
+
+        if (animator == null) animator = GetComponent<Animator>();
     }
 
     void Update()
@@ -252,6 +257,7 @@ public class FighterPlayer : MonoBehaviour
         currentState = PlayerState.STARTUP;
         Debug.Log($"Action Start: {currentActionData.actionName}");
         //ここでアニメーションを再生
+        if (animator != null) animator.Play(currentActionData.actionName);
 
         //相殺判定生成まで待機
         yield return WaitForFrames(currentActionData.offsetStartFrame);
