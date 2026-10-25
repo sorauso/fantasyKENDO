@@ -143,7 +143,15 @@ public class FighterPlayer : MonoBehaviour
 
         //移動方向
         float moveDirection = (moveInput.x > 0) ? 1.0f : (moveInput.x < 0) ? -1.0f : 0.0f;
-        float deltaX = moveDirection * moveSpeed * Time.deltaTime;
+        if(moveDirection == 0.0f)
+        {
+            if (animator != null) animator.Play("IDLE");
+        }
+        else
+        {
+            if (animator != null) animator.Play("WALK");
+        }
+            float deltaX = moveDirection * moveSpeed * Time.deltaTime;
 
         //現在の位置から、新しい座標を計算
         Vector3 currentPos = transform.position;

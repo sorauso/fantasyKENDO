@@ -206,6 +206,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -624,6 +628,7 @@ MonoBehaviour:
   pushbackDistance: 0.5
   hitBox: {fileID: 8286752621679290057}
   hurtBox: {fileID: 3552886587359353521}
+  animator: {fileID: 0}
 --- !u!50 &-5199884456191662822
 Rigidbody2D:
   serializedVersion: 5
