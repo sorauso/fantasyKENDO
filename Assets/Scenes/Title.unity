@@ -471,60 +471,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &449447141
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 449447143}
-  - component: {fileID: 449447142}
-  m_Layer: 0
-  m_Name: GameInputmanager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &449447142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 449447141}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba7bd10c29368ee4c8fc82b3443554da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameInputManager
-  buttons:
-    m_Name: Buttons
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: f89d9924-2247-446b-b2d6-e3b2e8af5402
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-  test: 0
---- !u!4 &449447143
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 449447141}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.62582, y: 2.40021, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1013835259
 GameObject:
   m_ObjectHideFlags: 0
@@ -554,6 +500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9287a66476f44a41b7d5f5bbe5c3bff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleSceneController
+  action: {fileID: -51706721163408256, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!4 &1013835261
 Transform:
   m_ObjectHideFlags: 0
@@ -578,4 +525,3 @@ SceneRoots:
   - {fileID: 319482839}
   - {fileID: 46490758}
   - {fileID: 1013835261}
-  - {fileID: 449447143}

@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7133b12deab29c94cb822586bc269d82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectSceneController
-  button: {fileID: 0}
+  action: {fileID: -51706721163408256, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!4 &543736547
 Transform:
   m_ObjectHideFlags: 0
