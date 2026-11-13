@@ -29,7 +29,7 @@ public class PlayerSpawnManager : MonoBehaviour
             p2 = playerInput.gameObject;
             p2.name = "Player2";
             p2.transform.position = player2SpawnPos;
-            p2.transform.rotation = new Quaternion(0, 90, 0, 0);
+            //p2.transform.rotation = new Quaternion(0, 90, 0, 0);
 
             playerInput.SwitchCurrentActionMap("Player2");
             Debug.Log($"[2P ��������]�f�o�C�X: {playerInput.currentControlScheme}");

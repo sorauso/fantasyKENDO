@@ -396,12 +396,12 @@ public class FighterPlayer : MonoBehaviour
             Vector3 directionToOpponent = opponent.position - transform.position;
             if (directionToOpponent.x > 0)
             {
-                transform.localScale = new Vector3(1, 1, 1); // ‰EŒü‚«
+                transform.localScale = new Vector3(-1, 1, 1); // ‰EŒü‚«
                 isFacingRight = true;
             }
             else if (directionToOpponent.x < 0)
             {
-                transform.localScale = new Vector3(-1, 1, 1); // ¶Œü‚«
+                transform.localScale = new Vector3(1, 1, 1); // ¶Œü‚«
                 isFacingRight = false;
             }
         }
