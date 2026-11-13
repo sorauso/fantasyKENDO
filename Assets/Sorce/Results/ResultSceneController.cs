@@ -15,7 +15,7 @@ public class ResultSceneController : MonoBehaviour
 
         if (action.action.WasPressedThisFrame())
         {
-            SceneManager.Instance.SceneChenge("Title");
+            //SceneManager.Instance.SceneChenge("Title");
         }
     }
 }

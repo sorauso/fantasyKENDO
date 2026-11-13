@@ -15,7 +15,7 @@ public class CharacterSelectSceneController : MonoBehaviour
 
         if (action.action.WasPressedThisFrame())
         {
-            SceneManager.Instance.SceneChenge("fantasyKENDO");
+            //SceneManager.Instance.SceneChenge("fantasyKENDO");
         }
     }
 }
