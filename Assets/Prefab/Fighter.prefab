@@ -164,38 +164,6 @@ MonoBehaviour:
     m_ActionName: 'Player1/Move[/XInputControllerWindows/leftStick,/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1994600934702105513}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 2776c80d-3c14-4091-8c56-d04ced07a2b0
-    m_ActionName: 'Player1/Previous[/Keyboard/1,/XInputControllerWindows/dpad/left]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1994600934702105513}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: b7230bb6-fc9b-4f52-8b25-f5e19cb2c2ba
-    m_ActionName: 'Player1/Next[/Keyboard/2,/XInputControllerWindows/dpad/right]'
-  - m_PersistentCalls:
-      m_Calls:
       - m_Target: {fileID: 2032987661683957285}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
         m_MethodName: OnLightAttackInput
@@ -246,39 +214,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2032987661683957285}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
-        m_MethodName: OnSpecialAttackInput
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 53d8c12c-ca33-40ee-a7d7-0b6c40fab4a2
-    m_ActionName: 'Player1/Special_Attack[/XInputControllerWindows/rightTrigger,/Keyboard/leftShift]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2032987661683957285}
-        m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
-        m_MethodName: OnBodyTechniqueInput
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 1238b346-cf78-45da-84b2-edc7ad2c3f3d
-    m_ActionName: 'Player1/Body_Technique[/XInputControllerWindows/buttonEast,/Keyboard/j]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2032987661683957285}
-        m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
-        m_MethodName: OnGuardInput
+        m_MethodName: OnSkillInput
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -307,38 +243,6 @@ MonoBehaviour:
     m_ActionId: f50119c9-36ff-4f2e-bf34-546862d96c7a
     m_ActionName: 'Player2/Move[/XInputControllerWindows/leftStick,/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow,/Keychron 
       Keychron Link /stick,/Keychron  Keychron Link-KM/stick]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: ef9ff86e-65b3-4831-9bd5-4076bb58a735
-    m_ActionName: 'Player2/Previous[/Keyboard/1,/XInputControllerWindows/dpad/left]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1994600934702105513}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: e84c3908-6613-498e-a369-24abd5964587
-    m_ActionName: 'Player2/Next[/Keyboard/2,/XInputControllerWindows/dpad/right]'
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2032987661683957285}
@@ -391,39 +295,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2032987661683957285}
         m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
-        m_MethodName: OnSpecialAttackInput
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 5387e95e-4680-48fb-89ee-8aff6a9f9ac5
-    m_ActionName: 'Player2/Special_Attack[/XInputControllerWindows/rightTrigger,/Keyboard/leftShift]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2032987661683957285}
-        m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
-        m_MethodName: OnBodyTechniqueInput
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: e22cbf32-8d87-494c-98fc-fedbb052f618
-    m_ActionName: 'Player2/Body_Technique[/XInputControllerWindows/buttonEast,/Keyboard/j]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2032987661683957285}
-        m_TargetAssemblyTypeName: FighterPlayer, Assembly-CSharp
-        m_MethodName: OnGuardInput
+        m_MethodName: OnSkillInput
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -483,6 +355,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: a437a9c8-3021-4c20-8ef9-02a0827e8781
     m_ActionName: 'UI/NextScene[/Keyboard/enter]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: e9351480-3cd6-4411-84ff-aeb5589c0f9f
+    m_ActionName: 'UI/Select[/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 

@@ -18,6 +18,7 @@ public class PlayerSpawnManager : MonoBehaviour
             p1 = playerInput.gameObject;
             p1.name = "Player1";
             p1.transform.position = player1SpawnPos;
+            p1.transform.rotation = Quaternion.Euler(0, 180, 0); // Y軸を180度回転させる
 
             playerInput.SwitchCurrentActionMap("Player1");
             Debug.Log($"[1P ��������]�f�o�C�X: {playerInput.currentControlScheme}");
@@ -29,7 +30,7 @@ public class PlayerSpawnManager : MonoBehaviour
             p2 = playerInput.gameObject;
             p2.name = "Player2";
             p2.transform.position = player2SpawnPos;
-            //p2.transform.rotation = new Quaternion(0, 90, 0, 0);
+            p2.transform.rotation = Quaternion.Euler(0, 0, 0); // Y軸を0度回転させる
 
             playerInput.SwitchCurrentActionMap("Player2");
             Debug.Log($"[2P ��������]�f�o�C�X: {playerInput.currentControlScheme}");

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Net;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -74,9 +75,7 @@ public class FighterPlayer : MonoBehaviour
         LIGHT_ATTACK,
         MEDIUM_ATTACK,
         HEAVY_ATTACK,
-        SPECIAL_ATTACK,
-        BODY_TECHNIQUE,
-        GUARD
+        SKILL
     }
 
     //各ボタンが押された瞬間にのみ呼ばれるメソッド
@@ -92,22 +91,14 @@ public class FighterPlayer : MonoBehaviour
     {
         if (context.started) OnButtonInput(CommandButton.HEAVY_ATTACK);
     }
-    public void OnSpecialAttackInput(InputAction.CallbackContext context)
-    {
-        if (context.started) OnButtonInput(CommandButton.SPECIAL_ATTACK);
-    }
-    public void OnBodyTechniqueInput(InputAction.CallbackContext context)
-    {
-        if (context.started) OnButtonInput(CommandButton.BODY_TECHNIQUE);
-    }
-    public void OnGuardInput(InputAction.CallbackContext context)
+    public void OnSkillInput(InputAction.CallbackContext context)
     {
         if (context.canceled)
         {
             EndGuard();
             return;
         }
-        ExecuteCommand(CommandButton.GUARD,moveInput.x);
+        ExecuteCommand(CommandButton.SKILL,moveInput.x);
     }
 
     void Start()
@@ -151,7 +142,7 @@ public class FighterPlayer : MonoBehaviour
         {
             if (animator != null) animator.Play("WALK");
         }
-            float deltaX = moveDirection * moveSpeed * Time.deltaTime;
+        float deltaX = moveDirection * moveSpeed * Time.deltaTime;
 
         //現在の位置から、新しい座標を計算
         Vector3 currentPos = transform.position;
@@ -239,21 +230,21 @@ public class FighterPlayer : MonoBehaviour
                 if (isFrontInput) ActionDataLoader.GetActionData("HEAVY_FRONT_ATTACK", out currentActionData);
                 else ActionDataLoader.GetActionData("HEAVY_ATTACK", out currentActionData);
                 break;
-            case CommandButton.SPECIAL_ATTACK:
-                ActionDataLoader.GetActionData("SPECIAL_ATTACK", out currentActionData);
+            case CommandButton.SKILL:
+                if (isGuarding) return;
+
+                if (isFrontInput) ActionDataLoader.GetActionData("SPECIAL_ATTACK", out currentActionData);
+                else
+                {
+                    ActionDataLoader.GetActionData("GUARD", out currentActionData);
+                    StartGuard();
+                    return;
+                }
                 break;
-            case CommandButton.BODY_TECHNIQUE:
-                if (isFrontInput) ActionDataLoader.GetActionData("COUNTER", out currentActionData);
-                else ActionDataLoader.GetActionData("THROW", out currentActionData);
-                break;
-            case CommandButton.GUARD:
-                ActionDataLoader.GetActionData("GUARD", out currentActionData);
-                StartGuard();
-                return;
         }
 
         //現在のアクションが実行中であれば停止
-        StopCurrentActionCoroutine();
+        StopCurrentActionCoroutine();   
         //アクションを実行するコルーチンを開始
         currentActionCoroutine = StartCoroutine(ActionRoutine());
     }
@@ -265,49 +256,62 @@ public class FighterPlayer : MonoBehaviour
         currentState = PlayerState.STARTUP;
         Debug.Log($"Action Start: {currentActionData.actionName}");
         //ここでアニメーションを再生
-        if (animator != null) animator.Play(currentActionData.actionName);
+        if (animator != null) animator.Play(currentActionData.actionName,-1,0);
 
-        //相殺判定生成まで待機
-        yield return WaitForFrames(currentActionData.offsetStartFrame);
-        //相殺判定生成中の状態にする
-        currentState = PlayerState.OFFSET;
-        Debug.Log($"Offset Start: {currentActionData.actionName}");
-        //ここで相殺用判定を有効化・位置変更
-        if (hitBox != null)
+        if (currentActionData.offsetStartFrame > 0)
         {
-            hitBox.enabled = true;
-            hitBox.size = new Vector2(currentActionData.offsetReach, hitBox.size.y);
-            hitBox.offset = new Vector2(currentActionData.offsetReach / 2.0f, hitBox.offset.y);
-        }
-        //プレイヤー自身のコライダーを無効化
-        if (hurtBox != null) hurtBox.enabled = false;
-
-        //実際のアクションが発生するまで待機
-        yield return WaitForFrames(currentActionData.actionStartFrame);
-        //アクション発生状態にする
-        currentState = PlayerState.ACTIVE;
-        Debug.Log($"Action Active: {currentActionData.actionName}");
-        //ここで攻撃判定を有効化・位置変更
-        if (hitBox != null)
-        {
-            hitBox.enabled = true;
-            hitBox.size = new Vector2(currentActionData.attackReach, hitBox.size.y);
-            hitBox.offset = new Vector2(currentActionData.attackReach / 2.0f, hitBox.offset.y);
+            //相殺判定生成まで待機
+            yield return WaitForFrames(currentActionData.offsetStartFrame);
+            //相殺判定生成中の状態にする
+            currentState = PlayerState.OFFSET;
+            Debug.Log($"Offset Start: {currentActionData.actionName}");
+            //ここで相殺用判定を有効化・位置変更
+            if (hitBox != null)
+            {
+                hitBox.enabled = true;
+                hitBox.size = new Vector2(currentActionData.offsetReach, hitBox.size.y);
+                hitBox.offset = new Vector2(currentActionData.offsetReach / 2.0f, hitBox.offset.y);
+            }
+            //プレイヤー自身のコライダーを無効化
+            if (hurtBox != null) hurtBox.enabled = false;
         }
 
-        //アクションが有効な間待機
-        yield return WaitForFrames(currentActionData.activeFrame);
-        //硬直状態にする
-        currentState = PlayerState.RECOVERY;
-        Debug.Log($"Recovery Start: {currentActionData.actionName}");
-        //ここで攻撃判定を無効化
-        if(hitBox != null) hitBox.enabled = false;
-        //プレイヤー自身のコライダーを有効化
-        if (hurtBox != null) hurtBox.enabled = true;
+        if (currentActionData.actionStartFrame > 0)
+        {
+            //実際のアクションが発生するまで待機
+            yield return WaitForFrames(currentActionData.actionStartFrame);
+            //アクション発生状態にする
+            currentState = PlayerState.ACTIVE;
+            Debug.Log($"Action Active: {currentActionData.actionName}");
+            //ここで攻撃判定を有効化・位置変更
+            if (hitBox != null)
+            {
+                hitBox.enabled = true;
+                hitBox.size = new Vector2(currentActionData.attackReach, hitBox.size.y);
+                hitBox.offset = new Vector2(currentActionData.attackReach / 2.0f, hitBox.offset.y);
+            }
+        }
 
-        //硬直終了まで待機
-        yield return WaitForFrames(currentActionData.recoveryFrame);
-        //硬直終了時の処理実行
+        if (currentActionData.activeFrame > 0)
+        {
+            //アクションが有効な間待機
+            yield return WaitForFrames(currentActionData.activeFrame);
+            //硬直状態にする
+            currentState = PlayerState.RECOVERY;
+            Debug.Log($"Recovery Start: {currentActionData.actionName}");
+            //ここで攻撃判定を無効化
+            if (hitBox != null) hitBox.enabled = false;
+            //プレイヤー自身のコライダーを有効化
+            if (hurtBox != null) hurtBox.enabled = true;
+        }
+
+        if (currentActionData.recoveryFrame > 0)
+        {
+            //硬直終了まで待機
+            yield return WaitForFrames(currentActionData.recoveryFrame);
+            //硬直終了時の処理実行
+        }
+
         Debug.Log($"Recovery End: {currentActionData.actionName}");
         OnRecoveryEnd();
     }
@@ -315,6 +319,10 @@ public class FighterPlayer : MonoBehaviour
     //指定したフレーム数だけ待機するコルーチン
     private IEnumerator WaitForFrames(int frameCount)
     {
+        //フレーム数が0以下の場合は待機せずに終了
+        if (frameCount <= 0) yield break;
+
+        //指定したフレーム数だけ待機
         for (int i = 0; i < frameCount; i++)
         {
             yield return null;
@@ -378,6 +386,7 @@ public class FighterPlayer : MonoBehaviour
         }
         currentState = PlayerState.IDLE;
         //アニメーションを待機状態に戻す
+        animator.Play("IDLE");
     }
 
     //相手の位置を設定する
@@ -396,12 +405,12 @@ public class FighterPlayer : MonoBehaviour
             Vector3 directionToOpponent = opponent.position - transform.position;
             if (directionToOpponent.x > 0)
             {
-                transform.localScale = new Vector3(-1, 1, 1); // 右向き
+                transform.rotation = Quaternion.Euler(0, 180, 0); // Y軸を180度回転させる
                 isFacingRight = true;
             }
             else if (directionToOpponent.x < 0)
             {
-                transform.localScale = new Vector3(1, 1, 1); // 左向き
+                transform.rotation = Quaternion.Euler(0, 0, 0); // Y軸を0度回転させる
                 isFacingRight = false;
             }
         }
