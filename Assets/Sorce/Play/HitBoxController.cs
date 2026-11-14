@@ -20,11 +20,17 @@ public class HitBoxController : MonoBehaviour
         if (other.CompareTag("HitBox"))
         {
             Debug.Log("UŒ‚‘ŠE");
+            float otherOffsetLevel = otherPlayer.GetOffsetLevel();
+            float ownerOffsetLevel = ownerPlayer.GetOffsetLevel();
+            otherPlayer.OnParried(ownerOffsetLevel);
+            ownerPlayer.OnParried(otherOffsetLevel);
         }
         //‘Šè©g‚ÉÚG
         else if(other.CompareTag("HurtBox"))
         {
             Debug.Log("UŒ‚ƒqƒbƒg");
+            float damage = ownerPlayer.GetAttackDamage();
+            otherPlayer.TakeDamage((int)damage);
         }
     }
 }

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Net;
 using System.Runtime.CompilerServices;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.UI;
@@ -26,6 +27,9 @@ public class FighterPlayer : MonoBehaviour
 
     [Header("プレイヤー同士の距離が近い場合の判定")]
     [SerializeField] private float pushbackDistance = 1.0f;
+
+    [Header("プレイヤーの押し飛ばし距離")]
+    [SerializeField] private float pushbackDistanceOnHit = 1.0f;
 
     [Header("コライダー")]
     [SerializeField] private BoxCollider2D hitBox;
@@ -75,7 +79,32 @@ public class FighterPlayer : MonoBehaviour
         LIGHT_ATTACK,
         MEDIUM_ATTACK,
         HEAVY_ATTACK,
-        SKILL
+        SKILL,
+        LOSE_OFFSET,
+        HALF_OFFSET
+    }
+
+    public CommandActionData GetCommandActionData()
+    {
+        return currentActionData;
+    }
+
+    public float GetOffsetLevel()
+    {
+        return currentActionData.offsetLevel;
+    }
+
+    public float GetAttackDamage()
+    {
+        return currentActionData.attackDamage;
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (currentHP == 0) return;
+
+        currentHP -= damage;
+        if (currentHP < 0) currentHP = 0;
     }
 
     //各ボタンが押された瞬間にのみ呼ばれるメソッド
@@ -206,9 +235,41 @@ public class FighterPlayer : MonoBehaviour
     }
 
     //相殺時の吹き飛ばし
-    public void OnParried()
+    public void OnParried(float ohterOffsetlevel)
     {
+        StopCurrentActionCoroutine();
+        float distance = 0.0f;
+
         //ここで一定距離吹き飛ばす処理
+        if(ohterOffsetlevel == currentActionData.offsetLevel)
+        {
+            //同等の吹き飛ばし
+            distance = pushbackDistanceOnHit / 2.0f;
+            ExecuteCommand(CommandButton.HALF_OFFSET,0.0f);
+        }
+        else if(ohterOffsetlevel > currentActionData.offsetLevel)
+        {
+            //相手の方が強い吹き飛ばし
+            distance = pushbackDistanceOnHit;
+            ExecuteCommand(CommandButton.LOSE_OFFSET,0.0f);
+        }
+
+        //後ろに吹き飛ばす
+        if (distance > 0.0f)
+        {
+            float direction = (isFacingRight) ? -1.0f : 1.0f;
+            Vector3 pos = transform.position;
+            pos.x += direction * distance;
+            pos.x = Mathf.Clamp(pos.x, -xLimit, xLimit);
+            transform.position = pos;
+        }
+
+        //いろいろ初期化
+        currentState = PlayerState.IDLE;
+        //ここで攻撃判定を無効化
+        if (hitBox != null) hitBox.enabled = false;
+        //プレイヤー自身のコライダーを有効化
+        if (hurtBox != null) hurtBox.enabled = true;
     }
 
     //コマンドに応じてアクションを実行する
@@ -241,10 +302,16 @@ public class FighterPlayer : MonoBehaviour
                     return;
                 }
                 break;
+            case CommandButton.LOSE_OFFSET:
+                ActionDataLoader.GetActionData("LOSE_OFFSET", out currentActionData);
+                break;
+            case CommandButton.HALF_OFFSET:
+                ActionDataLoader.GetActionData("HALF_OFFSET", out currentActionData);
+                break;
         }
 
         //現在のアクションが実行中であれば停止
-        StopCurrentActionCoroutine();   
+        StopCurrentActionCoroutine();
         //アクションを実行するコルーチンを開始
         currentActionCoroutine = StartCoroutine(ActionRoutine());
     }
