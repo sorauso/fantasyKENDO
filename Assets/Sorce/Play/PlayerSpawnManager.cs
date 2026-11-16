@@ -6,6 +6,7 @@ public class PlayerSpawnManager : MonoBehaviour
     [Header("1P / 2P �̃X�|�[���ʒu")]
     [SerializeField] private Vector3 player1SpawnPos = new Vector3(-3.0f, 0.0f, 0.0f);
     [SerializeField] private Vector3 player2SpawnPos = new Vector3(3.0f, 0.0f, 0.0f);
+    [SerializeField] private PlayerUI playerUi;
 
     private GameObject p1;
     private GameObject p2;
@@ -44,10 +45,12 @@ public class PlayerSpawnManager : MonoBehaviour
         var p1Fighter = p1.GetComponent<FighterPlayer>();
         var p2Fighter = p2.GetComponent<FighterPlayer>();
 
-        if(p1Fighter != null && p2Fighter != null)
+        if (p1Fighter != null && p2Fighter != null)
         {
             p1Fighter.SetOpponent(p2.transform);
             p2Fighter.SetOpponent(p1.transform);
+
+            playerUi.AddPlayer(p1Fighter, p2Fighter);
         }
     }
 }

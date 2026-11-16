@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Net;
 using System.Runtime.CompilerServices;
-using Unity.VisualScripting;
+//using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.UI;
@@ -52,8 +52,8 @@ public class FighterPlayer : MonoBehaviour
     private CommandActionData currentActionData;
 
     //プレイヤーのHP
-    private int currentHP;
-    private float currentGage;
+    public int currentHP { get; private set; }
+    public float currentGage { get; private set; }
 
     //ガード中かどうかのフラグ
     private bool isGuarding = false;
