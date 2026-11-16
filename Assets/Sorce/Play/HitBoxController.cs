@@ -28,6 +28,8 @@ public class HitBoxController : MonoBehaviour
         //‘Šè©g‚ÉÚG
         else if(other.CompareTag("HurtBox"))
         {
+            if (!ownerPlayer.isAttacking) return;
+
             Debug.Log("UŒ‚ƒqƒbƒg");
             float damage = ownerPlayer.GetAttackDamage();
             otherPlayer.TakeDamage((int)damage);

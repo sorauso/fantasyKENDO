@@ -57,6 +57,8 @@ public class FighterPlayer : MonoBehaviour
 
     //ガード中かどうかのフラグ
     private bool isGuarding = false;
+    //攻撃かどうかのフラグ
+    public bool isAttacking { get; private set; }
 
     //アクションを管理するコルーチン
     private Coroutine currentActionCoroutine = null;
@@ -105,6 +107,25 @@ public class FighterPlayer : MonoBehaviour
 
         currentHP -= damage;
         if (currentHP < 0) currentHP = 0;
+
+        StopCurrentActionCoroutine();
+        float distance = 0.0f;
+        isAttacking = false;
+
+        //相手の方が強い吹き飛ばし
+        distance = pushbackDistanceOnHit;
+        ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
+        if (animator != null) animator.Play("HIT", -1, 0);
+        
+        //後ろに吹き飛ばす
+        if (distance > 0.0f)
+        {
+            float direction = (isFacingRight) ? -1.0f : 1.0f;
+            Vector3 pos = transform.position;
+            pos.x += direction * distance;
+            pos.x = Mathf.Clamp(pos.x, -xLimit, xLimit);
+            transform.position = pos;
+        }
     }
 
     //各ボタンが押された瞬間にのみ呼ばれるメソッド
@@ -141,6 +162,8 @@ public class FighterPlayer : MonoBehaviour
 
         currentHP = MAX_HP;
         currentGage = MAX_GAGE;
+
+        isAttacking = false;
 
         if(hitBox != null) hitBox.enabled = false;
         if(hurtBox != null) hurtBox.enabled = true;
@@ -239,12 +262,19 @@ public class FighterPlayer : MonoBehaviour
     {
         StopCurrentActionCoroutine();
         float distance = 0.0f;
+        isAttacking = false;
 
-        //ここで一定距離吹き飛ばす処理
-        if(ohterOffsetlevel == currentActionData.offsetLevel)
+        if(ohterOffsetlevel < 0.0f)
         {
             //同等の吹き飛ばし
-            distance = pushbackDistanceOnHit / 2.0f;
+            distance = pushbackDistanceOnHit;
+            ExecuteCommand(CommandButton.HALF_OFFSET, 0.0f);
+        }
+        //ここで一定距離吹き飛ばす処理
+        else if(ohterOffsetlevel == currentActionData.offsetLevel)
+        {
+            //同等の吹き飛ばし
+            distance = pushbackDistanceOnHit * 0.5f;
             ExecuteCommand(CommandButton.HALF_OFFSET,0.0f);
         }
         else if(ohterOffsetlevel > currentActionData.offsetLevel)
@@ -252,6 +282,19 @@ public class FighterPlayer : MonoBehaviour
             //相手の方が強い吹き飛ばし
             distance = pushbackDistanceOnHit;
             ExecuteCommand(CommandButton.LOSE_OFFSET,0.0f);
+        }
+        else
+        {
+            //いろいろ初期化
+            currentState = PlayerState.IDLE;
+            //ここで攻撃判定を無効化
+            if (hitBox != null) hitBox.enabled = false;
+            //プレイヤー自身のコライダーを有効化
+            if (hurtBox != null) hurtBox.enabled = true;
+
+            EndGuard();
+
+            return;
         }
 
         //後ろに吹き飛ばす
@@ -263,13 +306,6 @@ public class FighterPlayer : MonoBehaviour
             pos.x = Mathf.Clamp(pos.x, -xLimit, xLimit);
             transform.position = pos;
         }
-
-        //いろいろ初期化
-        currentState = PlayerState.IDLE;
-        //ここで攻撃判定を無効化
-        if (hitBox != null) hitBox.enabled = false;
-        //プレイヤー自身のコライダーを有効化
-        if (hurtBox != null) hurtBox.enabled = true;
     }
 
     //コマンドに応じてアクションを実行する
@@ -282,14 +318,16 @@ public class FighterPlayer : MonoBehaviour
             case CommandButton.LIGHT_ATTACK:
                 if (isFrontInput) ActionDataLoader.GetActionData("LIGHT_FRONT_ATTACK", out currentActionData);
                 else ActionDataLoader.GetActionData("LIGHT_ATTACK", out currentActionData);
+                if (animator != null) animator.Play(currentActionData.actionName, -1, 0);
                 break;
             case CommandButton.MEDIUM_ATTACK:
                 if (isFrontInput) ActionDataLoader.GetActionData("MEDIUM_FRONT_ATTACK", out currentActionData);
                 else ActionDataLoader.GetActionData("MEDIUM_ATTACK", out currentActionData);
+                if (animator != null) animator.Play(currentActionData.actionName, -1, 0);
                 break;
             case CommandButton.HEAVY_ATTACK:
-                if (isFrontInput) ActionDataLoader.GetActionData("HEAVY_FRONT_ATTACK", out currentActionData);
-                else ActionDataLoader.GetActionData("HEAVY_ATTACK", out currentActionData);
+                ActionDataLoader.GetActionData("HEAVY_ATTACK", out currentActionData);
+                if (animator != null) animator.Play(currentActionData.actionName, -1, 0);
                 break;
             case CommandButton.SKILL:
                 if (isGuarding) return;
@@ -304,9 +342,11 @@ public class FighterPlayer : MonoBehaviour
                 break;
             case CommandButton.LOSE_OFFSET:
                 ActionDataLoader.GetActionData("LOSE_OFFSET", out currentActionData);
+                if (animator != null) animator.Play(currentActionData.actionName, -1, 0);
                 break;
             case CommandButton.HALF_OFFSET:
                 ActionDataLoader.GetActionData("HALF_OFFSET", out currentActionData);
+                if (animator != null) animator.Play(currentActionData.actionName, -1, 0);
                 break;
         }
 
@@ -323,7 +363,7 @@ public class FighterPlayer : MonoBehaviour
         currentState = PlayerState.STARTUP;
         Debug.Log($"Action Start: {currentActionData.actionName}");
         //ここでアニメーションを再生
-        if (animator != null) animator.Play(currentActionData.actionName,-1,0);
+        //if (animator != null) animator.Play(currentActionData.actionName,-1,0);
 
         if (currentActionData.offsetStartFrame > 0)
         {
@@ -348,14 +388,17 @@ public class FighterPlayer : MonoBehaviour
             //実際のアクションが発生するまで待機
             yield return WaitForFrames(currentActionData.actionStartFrame);
             //アクション発生状態にする
+
             currentState = PlayerState.ACTIVE;
             Debug.Log($"Action Active: {currentActionData.actionName}");
             //ここで攻撃判定を有効化・位置変更
             if (hitBox != null)
             {
+                hitBox.enabled = false;
                 hitBox.enabled = true;
                 hitBox.size = new Vector2(currentActionData.attackReach, hitBox.size.y);
                 hitBox.offset = new Vector2(currentActionData.attackReach / 2.0f, hitBox.offset.y);
+                isAttacking = true;
             }
         }
 
@@ -366,6 +409,10 @@ public class FighterPlayer : MonoBehaviour
             //硬直状態にする
             currentState = PlayerState.RECOVERY;
             Debug.Log($"Recovery Start: {currentActionData.actionName}");
+
+            currentActionData.offsetLevel = 0;
+
+            isAttacking = false;
             //ここで攻撃判定を無効化
             if (hitBox != null) hitBox.enabled = false;
             //プレイヤー自身のコライダーを有効化
@@ -408,17 +455,32 @@ public class FighterPlayer : MonoBehaviour
 
         //自身の判定を無効化
         hurtBox.enabled = false;
+        //ここで攻撃判定を無効化
+        if (hitBox != null) hitBox.enabled = true;
+
+        //ここで相殺用判定を有効化・位置変更
+        if (hitBox != null)
+        {
+            hitBox.enabled = true;
+            hitBox.size = new Vector2(currentActionData.offsetReach, hitBox.size.y);
+            hitBox.offset = new Vector2(currentActionData.offsetReach / 2.0f, hitBox.offset.y);
+        }
 
         currentGage -= guardGageConsumptionOnStart;
         isGuarding = true;
+        isAttacking = false;
         currentState = PlayerState.STARTUP;
         //ガードのアニメーションを再生
+        if (animator != null) animator.Play("GUARD_START", -1, 0);
     }
 
     //ガード中のアップデート
     private void UpdateGuard()
     {
         if (!isGuarding) return;
+
+        if (animator != null) animator.Play("GUARD_HOLD");
+
         //ガード中のゲージ消費
         currentGage -= guardGageConsumptionPerSecond * Time.deltaTime;
         if (currentGage <= 0)
@@ -437,9 +499,14 @@ public class FighterPlayer : MonoBehaviour
         hurtBox.enabled = true;
 
         isGuarding = false;
+
+        if (animator != null) animator.Play("GUARD_END", -1, 0);
+
         //ガード後の硬直を開始
         ActionDataLoader.GetActionData("GUARD", out currentActionData);
         currentActionCoroutine = StartCoroutine(ActionRoutine());
+
+        Debug.Log("GUARD_END");
     }
 
     //硬直終了時の処理

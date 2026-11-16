@@ -7,6 +7,7 @@ public class PlayerSpawnManager : MonoBehaviour
     [SerializeField] private Vector3 player1SpawnPos = new Vector3(-3.0f, 0.0f, 0.0f);
     [SerializeField] private Vector3 player2SpawnPos = new Vector3(3.0f, 0.0f, 0.0f);
     [SerializeField] private PlayerUI playerUi;
+    [SerializeField] private CameraManager camera;
 
     private GameObject p1;
     private GameObject p2;
@@ -51,6 +52,7 @@ public class PlayerSpawnManager : MonoBehaviour
             p2Fighter.SetOpponent(p1.transform);
 
             playerUi.AddPlayer(p1Fighter, p2Fighter);
+            camera.AddPlayer(p1Fighter, p2Fighter);
         }
     }
 }

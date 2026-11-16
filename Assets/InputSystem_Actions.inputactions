@@ -232,7 +232,7 @@
                 {
                     "name": "",
                     "id": "95701beb-0089-4927-9c81-f824a60b44f0",
-                    "path": "<Gamepad>/leftTrigger",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -505,7 +505,7 @@
                 {
                     "name": "",
                     "id": "d0f41225-f011-4833-b48c-f4b6f2b8c01b",
-                    "path": "<Gamepad>/leftTrigger",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
