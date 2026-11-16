@@ -151,6 +151,7 @@ public class FighterPlayer : MonoBehaviour
         ExecuteCommand(CommandButton.SKILL,moveInput.x);
     }
 
+
     void Start()
     {
         //フレームレートを一旦ここで60FPSに固定する
@@ -527,6 +528,8 @@ public class FighterPlayer : MonoBehaviour
     public void SetOpponent(Transform target)
     {
         opponent = target;
+        currentHP = MAX_HP;
+        currentGage = MAX_GAGE;
         Flip();
     }
     

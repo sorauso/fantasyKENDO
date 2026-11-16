@@ -51,6 +51,11 @@ public class PlayerUI : MonoBehaviour
                 p1Hp[1].sprite = HpSprites[1];
                 p1Hp[2].sprite = HpSprites[1];
             }
+
+            if (player1.currentHP <= 0)
+            {
+                SceneManager.Instance.SceneChenge("fantasyKENDO");
+            }
         }
 
         if (player2 != null)
@@ -81,6 +86,12 @@ public class PlayerUI : MonoBehaviour
                 p2Hp[0].sprite = HpSprites[1];
                 p2Hp[1].sprite = HpSprites[1];
                 p2Hp[2].sprite = HpSprites[1];
+                
+            }
+
+            if(player2.currentHP <= 0)
+            {
+                SceneManager.Instance.SceneChenge("fantasyKENDO");
             }
         }
     }

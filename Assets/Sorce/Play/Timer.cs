@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-
+using UnityEngine.SceneManagement;
 public class Timer : MonoBehaviour
 {
     [Header("数字画像 0～9")]
@@ -44,6 +44,7 @@ public class Timer : MonoBehaviour
             if (remainingTime == 0)
             {
                 isRunning = false;
+                SceneManager.Instance.SceneChenge("fantasyKENDO");
                 break;
             }
         }
