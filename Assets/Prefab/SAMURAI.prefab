@@ -1121,6 +1121,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1179b6d288fb7a6458c700517b3fe75c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitBoxController
+  offsetHitStopTime: 0.2
+  HitStopTime: 0.5
 --- !u!1 &4835860288357302321
 GameObject:
   m_ObjectHideFlags: 0

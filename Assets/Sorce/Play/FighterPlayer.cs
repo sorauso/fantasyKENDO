@@ -63,6 +63,8 @@ public class FighterPlayer : MonoBehaviour
     //アクションを管理するコルーチン
     private Coroutine currentActionCoroutine = null;
 
+    private Vector3 pendingPosition;
+
     //プレイヤーの状態管理用の列挙型
     private enum PlayerState
     {
@@ -124,7 +126,7 @@ public class FighterPlayer : MonoBehaviour
             Vector3 pos = transform.position;
             pos.x += direction * distance;
             pos.x = Mathf.Clamp(pos.x, -xLimit, xLimit);
-            transform.position = pos;
+            pendingPosition = pos;
         }
     }
 
@@ -170,10 +172,16 @@ public class FighterPlayer : MonoBehaviour
         if(hurtBox != null) hurtBox.enabled = true;
 
         if (animator == null) animator = GetComponent<Animator>();
+
+        pendingPosition = transform.position;
     }
 
     void Update()
     {
+        if (HitStopManager.Instance.IsStopping)return;
+
+        transform.position = pendingPosition;
+
         UpdateGuard();
         Move();
 
@@ -203,7 +211,7 @@ public class FighterPlayer : MonoBehaviour
         Vector3 currentPos = transform.position;
         float newX = Mathf.Clamp(currentPos.x + deltaX, -xLimit, xLimit);
 
-        transform.position = new Vector3(newX, currentPos.y, zPosition);
+        pendingPosition = new Vector3(newX, currentPos.y, zPosition);
     }
 
     //押し戻しの処理
@@ -225,7 +233,7 @@ public class FighterPlayer : MonoBehaviour
             Vector3 pos = transform.position;
             pos.x += direction * overlap;
             pos.x = Mathf.Clamp(pos.x, -xLimit, xLimit);
-            transform.position = pos;
+            pendingPosition = pos;
         }
     }
 
@@ -309,7 +317,7 @@ public class FighterPlayer : MonoBehaviour
             Vector3 pos = transform.position;
             pos.x += direction * distance;
             pos.x = Mathf.Clamp(pos.x, -xLimit, xLimit);
-            transform.position = pos;
+            pendingPosition = pos;
         }
     }
 

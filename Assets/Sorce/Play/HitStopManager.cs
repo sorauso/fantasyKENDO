@@ -7,6 +7,8 @@ public class HitStopManager : MonoBehaviour
 
     private Coroutine hitStopCoroutine;
 
+    public bool IsStopping { get; private set; }
+
     private void Awake()
     {
         Instance = this;
@@ -26,12 +28,14 @@ public class HitStopManager : MonoBehaviour
     {
         // ゲームを停止
         Time.timeScale = 0f;
+        IsStopping = true;
 
         // 指定時間待機
         yield return new WaitForSecondsRealtime(duration);
 
         // ゲームを再開
         Time.timeScale = 1f;
+        IsStopping = false;
 
         hitStopCoroutine = null;
     }

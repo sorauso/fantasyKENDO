@@ -4,6 +4,13 @@ public class HitBoxController : MonoBehaviour
 {
     private FighterPlayer ownerPlayer;
 
+    private bool hasTriggered = false;
+
+    private Collider2D currentOther;
+
+    [SerializeField] private float offsetHitStopTime = 0.2f;
+    [SerializeField] private float HitStopTime = 0.2f;
+
     void Start()
     {
         if(ownerPlayer == null)ownerPlayer = GetComponentInParent<FighterPlayer>();
@@ -12,14 +19,25 @@ public class HitBoxController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        FighterPlayer otherPlayer = other.GetComponentInParent<FighterPlayer>();
+        hasTriggered = true;
+        currentOther = other;
+    }
+
+    void LateUpdate()
+    {
+        if (!hasTriggered) return;
+        hasTriggered = false;
+
+        if (HitStopManager.Instance.IsStopping) return;
+
+        FighterPlayer otherPlayer = currentOther.GetComponentInParent<FighterPlayer>();
         if (otherPlayer == null) return;
         if (otherPlayer == ownerPlayer) return;
 
         //UŒ‚“¯m‚ÌÚG
-        if (other.CompareTag("HitBox"))
+        if (currentOther.CompareTag("HitBox"))
         {
-            HitStopManager.Instance.HitStop(0.2f);
+            HitStopManager.Instance.HitStop(offsetHitStopTime);
 
             Debug.Log("UŒ‚‘ŠE");
             float otherOffsetLevel = otherPlayer.GetOffsetLevel();
@@ -28,15 +46,17 @@ public class HitBoxController : MonoBehaviour
             ownerPlayer.OnParried(otherOffsetLevel);
         }
         //‘Šè©g‚ÉÚG
-        else if(other.CompareTag("HurtBox"))
+        else if (currentOther.CompareTag("HurtBox"))
         {
             if (!ownerPlayer.isAttacking) return;
+
+            HitStopManager.Instance.HitStop(HitStopTime);
 
             Debug.Log("UŒ‚ƒqƒbƒg");
             float damage = ownerPlayer.GetAttackDamage();
             otherPlayer.TakeDamage((int)damage);
-
-            HitStopManager.Instance.HitStop(0.5f);
         }
+
+       
     }
 }
