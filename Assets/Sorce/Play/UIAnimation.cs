@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class UIAnimation : MonoBehaviour
 {
@@ -12,6 +14,11 @@ public class UIAnimation : MonoBehaviour
         AnimationCurve.EaseInOut(0, 0, 1, 1);
 
     [SerializeField] private RectTransform readyImage;
+    [SerializeField] private RectTransform roundImage;
+    [SerializeField] private RectTransform timeUpImage;
+    [SerializeField] private RectTransform breakImage;
+    [SerializeField] private Image roundNumberImage;
+    [SerializeField] private Sprite[] roundNumber = new Sprite[5];
 
     public enum AnimationState
     {
@@ -20,7 +27,7 @@ public class UIAnimation : MonoBehaviour
         Finished    // Ä¶I—¹
     }
 
-    public AnimationState ReadyState { get; private set; } = AnimationState.Idle;
+    public AnimationState AnimeState { get; private set; } = AnimationState.Idle;
 
 
 
@@ -133,26 +140,176 @@ public class UIAnimation : MonoBehaviour
 
     public IEnumerator ReadySequence()
     {
-        ReadyState = AnimationState.Playing;
+        AnimeState = AnimationState.Playing;
 
         readyImage.gameObject.SetActive(true);
 
-        yield return UIAnimation.Instance.Move(readyImage, new Vector2(-1200, 0), Vector2.zero, 0.3f);
+        // ‰Šúó‘Ôi¬‚³‚¢ó‘Ôj
+        readyImage.localScale = Vector3.zero;
 
-        yield return UIAnimation.Instance.Wait(0.5f);
+        // ‡@ Šg‘å‚µ‚È‚ª‚ç“oê
+        yield return Scale(
+            readyImage,
+            new Vector3(13.7161f, 6.2586f, 6.2586f) * 0.6f,
+            new Vector3(13.7161f, 6.2586f, 6.2586f),
+            0.5f
+        );
 
+        // ‡A ˆê’èŽžŠÔ’âŽ~
+        yield return Wait(0.5f);
+
+        // ‡B ‚³‚ç‚ÉŠg‘å‚µ‚Ä‘Þê
+        yield return Scale(
+            readyImage,
+            new Vector3(13.7161f, 6.2586f, 6.2586f),
+            new Vector3(13.7161f, 6.2586f, 6.2586f) * 2f,
+            0.2f
+        );
+
+        // ‡C ”ñ•\Ž¦
         readyImage.gameObject.SetActive(false);
 
-        ReadyState = AnimationState.Finished;
+        AnimeState = AnimationState.Finished;
     }
 
+    public IEnumerator RoundSequence()
+    {
+        AnimeState = AnimationState.Playing;
+
+        roundImage.gameObject.SetActive(true);
+
+        // ‰Šúó‘Ôi¬‚³‚¢ó‘Ôj
+        roundImage.localScale = Vector3.zero;
+
+        // ‡@ Šg‘å‚µ‚È‚ª‚ç“oê
+        yield return Scale(
+            roundImage,
+            Vector3.one * 0.6f,
+            Vector3.one,
+            0.5f
+        );
+
+        // ‡A ˆê’èŽžŠÔ’âŽ~
+        yield return Wait(0.5f);
+
+        // ‡B ‚³‚ç‚ÉŠg‘å‚µ‚Ä‘Þê
+        yield return Scale(
+            roundImage,
+            Vector3.one,
+            Vector3.one * 2f,
+            0.2f
+        );
+
+        // ‡C ”ñ•\Ž¦
+        roundImage.gameObject.SetActive(false);
+
+        AnimeState = AnimationState.Finished;
+    }
+
+    public IEnumerator RoundTimeUp()
+    {
+        AnimeState = AnimationState.Playing;
+
+        timeUpImage.gameObject.SetActive(true);
+
+        // ‰Šúó‘Ôi¬‚³‚¢ó‘Ôj
+        timeUpImage.localScale = Vector3.zero;
+
+        // ‡@ Šg‘å‚µ‚È‚ª‚ç“oê
+        yield return Scale(
+            timeUpImage,
+            Vector3.one * 0.6f,
+            Vector3.one,
+            0.5f
+        );
+
+        // ‡A ˆê’èŽžŠÔ’âŽ~
+        yield return Wait(0.5f);
+
+        // ‡B ‚³‚ç‚ÉŠg‘å‚µ‚Ä‘Þê
+        yield return Scale(
+            timeUpImage,
+            Vector3.one,
+            Vector3.one * 2f,
+            0.2f
+        );
+
+        // ‡C ”ñ•\Ž¦
+        timeUpImage.gameObject.SetActive(false);
+
+        AnimeState = AnimationState.Finished;
+    }
+    public IEnumerator RoundBreak()
+    {
+        AnimeState = AnimationState.Playing;
+
+        breakImage.gameObject.SetActive(true);
+
+        // ‰Šúó‘Ôi¬‚³‚¢ó‘Ôj
+        breakImage.localScale = Vector3.zero;
+
+        // ‡@ Šg‘å‚µ‚È‚ª‚ç“oê
+        yield return Scale(
+            breakImage,
+            Vector3.one * 0.6f,
+            Vector3.one,
+            0.5f
+        );
+
+        // ‡A ˆê’èŽžŠÔ’âŽ~
+        yield return Wait(0.5f);
+
+        // ‡B ‚³‚ç‚ÉŠg‘å‚µ‚Ä‘Þê
+        yield return Scale(
+            breakImage,
+            Vector3.one,
+            Vector3.one * 2f,
+            0.2f
+        );
+
+        // ‡C ”ñ•\Ž¦
+        breakImage.gameObject.SetActive(false);
+
+        AnimeState = AnimationState.Finished;
+    }
 
 
     public void PlayReady()
     {
-        if (ReadyState == AnimationState.Playing)
+        if (AnimeState == AnimationState.Playing)
             return;
 
         StartCoroutine(ReadySequence());
+    }
+
+    public void PlayRound()
+    {
+        if (AnimeState == AnimationState.Playing)
+            return;
+
+        int round = GameDataManager.Instance.currentRound;
+        if(round > 5)
+        {
+            return;
+        }
+        roundNumberImage.sprite = roundNumber[round -1];
+
+        StartCoroutine(RoundSequence());
+    }
+
+    public void RoundTimeUpPlayTimeUp()
+    {
+        if (AnimeState == AnimationState.Playing)
+            return;
+
+        StartCoroutine(RoundTimeUp());
+    }
+
+    public void PlayBreak()
+    {
+        if (AnimeState == AnimationState.Playing)
+            return;
+
+        StartCoroutine(RoundBreak());
     }
 }

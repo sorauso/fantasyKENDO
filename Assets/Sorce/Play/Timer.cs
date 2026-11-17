@@ -1,5 +1,8 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 public class Timer : MonoBehaviour
 {
     [Header("数字画像 0～9")]
@@ -15,6 +18,7 @@ public class Timer : MonoBehaviour
     private int remainingTime;
     private float timer;
     private bool isRunning;
+    private bool isEndAnime = false;
 
     private void Start()
     {
@@ -29,6 +33,11 @@ public class Timer : MonoBehaviour
     {
         if (!isRunning) return;
 
+        if(UIAnimation.Instance.AnimeState == UIAnimation.AnimationState.Playing)
+        {
+            return;
+        }
+
         timer += Time.deltaTime;
 
         while (timer >= 1.0f)
@@ -40,13 +49,25 @@ public class Timer : MonoBehaviour
 
             UpdateDisplay();
 
-            if (remainingTime == 0)
+            if (remainingTime <= 0)
             {
-                isRunning = false;
-                SceneManager.Instance.SceneChenge("fantasyKENDO");
+
+                StartCoroutine(TimeUpSequence());
                 break;
             }
         }
+    }
+
+    private IEnumerator TimeUpSequence()
+    {
+        isRunning = false;
+
+        // TIME UP演出が終了するまで待つ
+        yield return UIAnimation.Instance.RoundTimeUp();
+
+        // 次のラウンドへ
+        GameDataManager.Instance.AddRound();
+        SceneManager.Instance.SceneChenge("fantasyKENDO");
     }
 
     private void UpdateDisplay()

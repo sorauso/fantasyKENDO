@@ -11,6 +11,8 @@ public class PlayerUI : MonoBehaviour
     [SerializeField] private Image p1Gage;
     [SerializeField] private Image p2Gage;
     [SerializeField] private Sprite[] HpSprites = new Sprite[2];
+
+    private bool isEndAnime = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public void AddPlayer(FighterPlayer p1, FighterPlayer p2)
@@ -54,7 +56,25 @@ public class PlayerUI : MonoBehaviour
 
             if (player1.currentHP <= 0)
             {
-                SceneManager.Instance.SceneChenge("fantasyKENDO");
+                if (!isEndAnime)
+                {
+                    UIAnimation.Instance.PlayBreak();
+                    isEndAnime = true;
+                }
+                if (UIAnimation.Instance.AnimeState == UIAnimation.AnimationState.Playing)
+                {
+                    return;
+                }
+                GameDataManager.Instance.AddRoundWin(0);
+                GameDataManager.Instance.AddRound();
+                if (GameDataManager.Instance.player01Wins >= 3)
+                {
+                    SceneManager.Instance.SceneChenge("Results");
+                }
+                else
+                {
+                    SceneManager.Instance.SceneChenge("fantasyKENDO");
+                }
             }
         }
 
@@ -91,7 +111,25 @@ public class PlayerUI : MonoBehaviour
 
             if(player2.currentHP <= 0)
             {
-                SceneManager.Instance.SceneChenge("fantasyKENDO");
+                if (!isEndAnime)
+                {
+                    UIAnimation.Instance.PlayBreak();
+                    isEndAnime = true;
+                }
+                if (UIAnimation.Instance.AnimeState == UIAnimation.AnimationState.Playing)
+                {
+                    return;
+                }
+                GameDataManager.Instance.AddRoundWin(1);
+                GameDataManager.Instance.AddRound();
+                if (GameDataManager.Instance.player02Wins >= 3)
+                {
+                    SceneManager.Instance.SceneChenge("Results");
+                }
+                else
+                {
+                    SceneManager.Instance.SceneChenge("fantasyKENDO");
+                }
             }
         }
     }

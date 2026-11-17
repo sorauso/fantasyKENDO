@@ -38,6 +38,8 @@ public class ResultPlaceholderUI: MonoBehaviour
 
         // 最初からオプション内容を表示する
         DrawValue();
+
+        GameDataManager.Instance.Initialize();
     }
 
 

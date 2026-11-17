@@ -121,7 +121,7 @@ public class ControllerSelectPlaceholderUI: MonoBehaviour
     }
     private void nextScene()
     {
-        SceneManager.Instance.SceneChenge("CharacterSelect");
+        //SceneManager.Instance.SceneChenge("CharacterSelect");
     }
 
     /// <summary>

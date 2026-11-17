@@ -185,6 +185,8 @@ public class FighterPlayer : MonoBehaviour
     {
         if (currentState != PlayerState.IDLE) return;
 
+        if (UIAnimation.Instance.AnimeState == UIAnimation.AnimationState.Playing) return;
+
         //ˆÚ“®•ûŒü
         float moveDirection = (moveInput.x > 0) ? 1.0f : (moveInput.x < 0) ? -1.0f : 0.0f;
         if(moveDirection == 0.0f)
@@ -237,6 +239,8 @@ public class FighterPlayer : MonoBehaviour
     public void OnButtonInput(CommandButton command)
     {
         if (command == CommandButton.NONE) return;
+
+        if (UIAnimation.Instance.AnimeState == UIAnimation.AnimationState.Playing) return;
 
         switch (currentState)
         {

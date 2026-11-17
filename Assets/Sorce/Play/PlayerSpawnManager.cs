@@ -11,11 +11,10 @@ public class PlayerSpawnManager : MonoBehaviour
 
     private GameObject p1;
     private GameObject p2;
-
     public void OnPlayerJoined(PlayerInput playerInput)
     {
         //1P�̏ꍇ
-        if(playerInput.playerIndex == 0)
+        if (playerInput.playerIndex == 0)
         {
             p1 = playerInput.gameObject;
             p1.name = "Player1";
@@ -27,7 +26,7 @@ public class PlayerSpawnManager : MonoBehaviour
         }
 
         //2P�̏ꍇ
-        else if(playerInput.playerIndex == 1)
+        else if (playerInput.playerIndex == 1)
         {
             p2 = playerInput.gameObject;
             p2.name = "Player2";
