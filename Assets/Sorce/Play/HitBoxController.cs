@@ -19,6 +19,8 @@ public class HitBoxController : MonoBehaviour
         //UŒ‚“¯m‚ÌÚG
         if (other.CompareTag("HitBox"))
         {
+            HitStopManager.Instance.HitStop(0.2f);
+
             Debug.Log("UŒ‚‘ŠE");
             float otherOffsetLevel = otherPlayer.GetOffsetLevel();
             float ownerOffsetLevel = ownerPlayer.GetOffsetLevel();
@@ -33,6 +35,8 @@ public class HitBoxController : MonoBehaviour
             Debug.Log("UŒ‚ƒqƒbƒg");
             float damage = ownerPlayer.GetAttackDamage();
             otherPlayer.TakeDamage((int)damage);
+
+            HitStopManager.Instance.HitStop(0.5f);
         }
     }
 }
