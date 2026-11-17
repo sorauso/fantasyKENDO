@@ -287,6 +287,11 @@ public class FighterPlayer : MonoBehaviour
         else if(ohterOffsetlevel == currentActionData.offsetLevel)
         {
             //“¯“™‚Ì‚«”ò‚Î‚µ
+            if (currentActionData.offsetLevel == 4)
+            {
+                //ƒK[ƒh“¯m‚Ì‚Í‘ŠE‚µ‚È‚¢
+                return;
+            }
             distance = pushbackDistanceOnHit * 0.5f;
             ExecuteCommand(CommandButton.HALF_OFFSET,0.0f);
         }
