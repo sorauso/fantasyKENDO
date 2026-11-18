@@ -271,20 +271,14 @@ public class FighterPlayer : MonoBehaviour
     }
 
     //相殺時の吹き飛ばし
-    public void OnParried(float ohterOffsetlevel)
+    public void OnParried(float otherOffsetlevel)
     {
         StopCurrentActionCoroutine();
         float distance = 0.0f;
         isAttacking = false;
 
-        if(ohterOffsetlevel < 0.0f)
-        {
-            //同等の吹き飛ばし
-            distance = pushbackDistanceOnHit;
-            ExecuteCommand(CommandButton.HALF_OFFSET, 0.0f);
-        }
         //ここで一定距離吹き飛ばす処理
-        else if(ohterOffsetlevel == currentActionData.offsetLevel)
+        if(otherOffsetlevel == currentActionData.offsetLevel)
         {
             //同等の吹き飛ばし
             if (currentActionData.offsetLevel == 4)
@@ -295,13 +289,17 @@ public class FighterPlayer : MonoBehaviour
             distance = pushbackDistanceOnHit * 0.5f;
             ExecuteCommand(CommandButton.HALF_OFFSET,0.0f);
         }
-        else if(ohterOffsetlevel > currentActionData.offsetLevel)
+        else if(otherOffsetlevel > currentActionData.offsetLevel ||
+            (otherOffsetlevel == -1 && isGuarding))
         {
             //相手の方が強い吹き飛ばし
             distance = pushbackDistanceOnHit;
             ExecuteCommand(CommandButton.LOSE_OFFSET,0.0f);
         }
-        else
+
+        //自分のほうが高いか、相手がガード・自分が前弱なら有利
+        if(otherOffsetlevel < currentActionData.offsetLevel ||
+            (otherOffsetlevel == 4 && currentActionData.actionName == "LIGHT_FRONT_ATTACK"))
         {
             //いろいろ初期化
             currentState = PlayerState.IDLE;
@@ -309,9 +307,7 @@ public class FighterPlayer : MonoBehaviour
             if (hitBox != null) hitBox.enabled = false;
             //プレイヤー自身のコライダーを有効化
             if (hurtBox != null) hurtBox.enabled = true;
-
             EndGuard();
-
             return;
         }
 
