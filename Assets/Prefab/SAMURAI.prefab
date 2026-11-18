@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0.00534}
-  m_LocalScale: {x: -1, y: 1, z: 1}
+  m_LocalScale: {x: -0.6, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7421556733714014819}
@@ -315,6 +315,7 @@ MonoBehaviour:
   hitBox: {fileID: 3803485530696218632}
   hurtBox: {fileID: 395056651187319307}
   animator: {fileID: 0}
+  brendTime: 0
 --- !u!50 &4027303996281329108
 Rigidbody2D:
   serializedVersion: 5

@@ -281,40 +281,78 @@ public class FighterPlayer : MonoBehaviour
         float distance = 0.0f;
         isAttacking = false;
 
-        //ここで一定距離吹き飛ばす処理
-        if(otherOffsetlevel == currentActionData.offsetLevel)
+        if (isGuarding)
         {
-            //同等の吹き飛ばし
-            if (currentActionData.offsetLevel == 4)
+            if (otherOffsetlevel == -1)
             {
-                //ガード同士の時は相殺しない
+                //相手の方が強い吹き飛ばし
+                distance = pushbackDistanceOnHit;
+                EndGuard();
+                ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
+            }
+            else if (otherOffsetlevel == 4)
+            {
                 return;
             }
-            distance = pushbackDistanceOnHit * 0.5f;
-            ExecuteCommand(CommandButton.HALF_OFFSET,0.0f);
+            else
+            {
+                //いろいろ初期化
+                currentState = PlayerState.IDLE;
+                //ここで攻撃判定を無効化
+                if (hitBox != null) hitBox.enabled = false;
+                //プレイヤー自身のコライダーを有効化
+                if (hurtBox != null) hurtBox.enabled = true;
+                EndGuard();
+                return;
+            }
         }
-        else if(otherOffsetlevel > currentActionData.offsetLevel ||
-            (otherOffsetlevel == -1 && isGuarding))
+        else if (currentActionData.actionName == "LIGHT_FRONT_ATTACK")
         {
-            //相手の方が強い吹き飛ばし
-            distance = pushbackDistanceOnHit;
-            ExecuteCommand(CommandButton.LOSE_OFFSET,0.0f);
+            if (otherOffsetlevel != 4)
+            {
+                //相手の方が強い吹き飛ばし
+                distance = pushbackDistanceOnHit;
+                ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
+            }
+            else
+            {
+                //いろいろ初期化
+                currentState = PlayerState.IDLE;
+                //ここで攻撃判定を無効化
+                if (hitBox != null) hitBox.enabled = false;
+                //プレイヤー自身のコライダーを有効化
+                if (hurtBox != null) hurtBox.enabled = true;
+                EndGuard();
+                return;
+            }
         }
-
-        //自分のほうが高いか、相手がガード・自分が前弱なら有利
-        if(otherOffsetlevel < currentActionData.offsetLevel ||
-            (otherOffsetlevel == 4 && currentActionData.actionName == "LIGHT_FRONT_ATTACK"))
+        else
         {
-            //いろいろ初期化
-            currentState = PlayerState.IDLE;
-            //ここで攻撃判定を無効化
-            if (hitBox != null) hitBox.enabled = false;
-            //プレイヤー自身のコライダーを有効化
-            if (hurtBox != null) hurtBox.enabled = true;
-            EndGuard();
-            return;
+            //ここで一定距離吹き飛ばす処理
+            if (otherOffsetlevel == currentActionData.offsetLevel)
+            {
+                distance = pushbackDistanceOnHit * 0.5f;
+                ExecuteCommand(CommandButton.HALF_OFFSET, 0.0f);
+            }
+            else if (otherOffsetlevel > currentActionData.offsetLevel)
+            {
+                //相手の方が強い吹き飛ばし
+                distance = pushbackDistanceOnHit;
+                ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
+            }
+            else
+            {
+                //いろいろ初期化
+                currentState = PlayerState.IDLE;
+                //ここで攻撃判定を無効化
+                if (hitBox != null) hitBox.enabled = false;
+                //プレイヤー自身のコライダーを有効化
+                if (hurtBox != null) hurtBox.enabled = true;
+                EndGuard();
+                return;
+            }
         }
-
+        
         //後ろに吹き飛ばす
         if (distance > 0.0f)
         {
