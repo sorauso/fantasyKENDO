@@ -17,6 +17,7 @@ public class UIAnimation : MonoBehaviour
     [SerializeField] private RectTransform breakImage;
     [SerializeField] private Image roundNumberImage;
     [SerializeField] private Sprite[] roundNumber = new Sprite[5];
+    [SerializeField] private CanvasGroup dadeImage;
 
     public enum AnimationState
     {
@@ -138,8 +139,6 @@ public class UIAnimation : MonoBehaviour
 
     public IEnumerator ReadySequence()
     {
-        AnimeState = AnimationState.Playing;
-
         readyImage.gameObject.SetActive(true);
 
         // ‰Šúó‘Ôi¬‚³‚¢ó‘Ôj
@@ -167,12 +166,11 @@ public class UIAnimation : MonoBehaviour
         // ‡C ”ñ•\¦
         readyImage.gameObject.SetActive(false);
 
-        AnimeState = AnimationState.Finished;
+        yield return Wait(0.1f);
     }
 
     public IEnumerator RoundSequence()
     {
-        AnimeState = AnimationState.Playing;
 
         roundImage.gameObject.SetActive(true);
 
@@ -201,106 +199,125 @@ public class UIAnimation : MonoBehaviour
         // ‡C ”ñ•\¦
         roundImage.gameObject.SetActive(false);
 
-        AnimeState = AnimationState.Finished;
+        yield return Wait(0.1f);
     }
 
-    public IEnumerator RoundTimeUp()
+    private IEnumerator EndSequence(RectTransform target)
     {
         AnimeState = AnimationState.Playing;
 
-        timeUpImage.gameObject.SetActive(true);
-
-        // ‰Šúó‘Ôi¬‚³‚¢ó‘Ôj
-        timeUpImage.localScale = Vector3.zero;
+        target.gameObject.SetActive(true);
 
         // ‡@ Šg‘å‚µ‚È‚ª‚ç“oê
         yield return Scale(
-            timeUpImage,
+            target,
             Vector3.one * 0.6f,
             Vector3.one,
             0.5f
         );
 
-        // ‡A ˆê’èŠÔ’â~
+        // ‡A ’â~
         yield return Wait(0.5f);
 
-        // ‡B ‚³‚ç‚ÉŠg‘å‚µ‚Ä‘Şê
+        // ‡B Šg‘å‚µ‚Ä‘Şê
         yield return Scale(
-            timeUpImage,
+            target,
             Vector3.one,
             Vector3.one * 2f,
             0.2f
         );
 
-        // ‡C ”ñ•\¦
-        timeUpImage.gameObject.SetActive(false);
+        target.gameObject.SetActive(false);
 
+        // ‡C ƒtƒF[ƒhƒCƒ“
+        yield return FadeOutSequence();
+
+        // ‡D ‘S‰‰oI—¹
         AnimeState = AnimationState.Finished;
     }
-    public IEnumerator RoundBreak()
+
+    public IEnumerator FadeOutSequence()
     {
         AnimeState = AnimationState.Playing;
 
-        breakImage.gameObject.SetActive(true);
+        dadeImage.gameObject.SetActive(true);
 
-        // ‰Šúó‘Ôi¬‚³‚¢ó‘Ôj
-        breakImage.localScale = Vector3.zero;
-
-        // ‡@ Šg‘å‚µ‚È‚ª‚ç“oê
-        yield return Scale(
-            breakImage,
-            Vector3.one * 0.6f,
-            Vector3.one,
+        yield return Fade(
+            dadeImage,
+            0f,
+            1f,
             0.5f
         );
 
-        // ‡A ˆê’èŠÔ’â~
-        yield return Wait(0.5f);
+        AnimeState = AnimationState.Finished;
+    }
 
-        // ‡B ‚³‚ç‚ÉŠg‘å‚µ‚Ä‘Şê
-        yield return Scale(
-            breakImage,
-            Vector3.one,
-            Vector3.one * 2f,
-            0.2f
+    public IEnumerator FadeInSequence()
+    {
+        AnimeState = AnimationState.Playing;
+
+        dadeImage.gameObject.SetActive(true);
+
+        yield return Wait(0.2f);
+
+        yield return Fade(
+            dadeImage,
+            1f,
+            0f,
+            0.5f
         );
 
-        // ‡C ”ñ•\¦
-        breakImage.gameObject.SetActive(false);
+        dadeImage.gameObject.SetActive(false);
 
         AnimeState = AnimationState.Finished;
     }
 
 
-    public void PlayReady()
+    public IEnumerator StartSequence()
     {
-        if (AnimeState == AnimationState.Playing)
-            return;
+        AnimeState = AnimationState.Playing;
 
-        StartCoroutine(ReadySequence());
-    }
-
-    public void PlayRound()
-    {
-        if (AnimeState == AnimationState.Playing)
-            return;
-
+        // ƒ‰ƒEƒ“ƒh”Ô†‚ğİ’è
         int round = GameDataManager.Instance.currentRound;
-        if(round > 5)
-        {
-            return;
-        }
-        roundNumberImage.sprite = roundNumber[round -1];
 
-        StartCoroutine(RoundSequence());
+        if (round < 1 || round > roundNumber.Length)
+        {
+            Debug.LogError($"–³Œø‚Èƒ‰ƒEƒ“ƒh”Ô†: {round}");
+            AnimeState = AnimationState.Idle;
+            yield break;
+        }
+
+        roundNumberImage.sprite = roundNumber[round - 1];
+
+        // ‡@ ƒtƒF[ƒhƒCƒ“
+        yield return FadeInSequence();
+
+        // ‡A ROUND‰‰o
+        yield return RoundSequence();
+
+        // ‡B READY‰‰o
+        yield return ReadySequence();
+
+        // ‡C ‘S‰‰oI—¹
+        AnimeState = AnimationState.Finished;
     }
 
-    public void RoundTimeUpPlayTimeUp()
+
+    public IEnumerator TimeUpSequence()
+    {
+        yield return EndSequence(timeUpImage);
+    }
+
+    public void PlayTimeUp()
     {
         if (AnimeState == AnimationState.Playing)
             return;
 
-        StartCoroutine(RoundTimeUp());
+        StartCoroutine(TimeUpSequence());
+    }
+    public IEnumerator BreakSequence()
+    {
+        yield return EndSequence(breakImage);
     }
 
     public void PlayBreak()
@@ -308,6 +325,14 @@ public class UIAnimation : MonoBehaviour
         if (AnimeState == AnimationState.Playing)
             return;
 
-        StartCoroutine(RoundBreak());
+        StartCoroutine(BreakSequence());
+    }
+
+    public void PlayStart()
+    {
+        if (AnimeState == AnimationState.Playing)
+            return;
+
+        StartCoroutine(StartSequence());
     }
 }

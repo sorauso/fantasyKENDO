@@ -2,26 +2,15 @@ using UnityEngine;
 
 public class RoundEffectController : MonoBehaviour
 {
-    private bool isReady = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        UIAnimation.Instance.PlayRound();
+        UIAnimation.Instance.PlayStart();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(UIAnimation.Instance.AnimeState == UIAnimation.AnimationState.Playing)
-        {
-            return;
-        }
 
-        if (isReady)
-        {
-            return;
-        }
-        UIAnimation.Instance.PlayReady();
-        isReady = true;
     }
 }

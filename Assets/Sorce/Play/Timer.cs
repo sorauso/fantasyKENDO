@@ -62,7 +62,7 @@ public class Timer : MonoBehaviour
         isRunning = false;
 
         // TIME UP演出が終了するまで待つ
-        yield return UIAnimation.Instance.RoundTimeUp();
+        yield return UIAnimation.Instance.TimeUpSequence();
 
         // 次のラウンドへ
         GameDataManager.Instance.AddRound();
