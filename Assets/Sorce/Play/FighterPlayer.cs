@@ -52,7 +52,7 @@ public class FighterPlayer : MonoBehaviour
     public bool isFacingRight { get; private set; } = true;
 
     //ƒvƒŒƒCƒ„[‚Ìó‘Ô‚ğŠÇ—‚·‚é•Ï”
-    private PlayerState currentState = PlayerState.INITIALIZE;
+    private PlayerState currentState = PlayerState.IDLE;
     private CommandButton commandBuffer = CommandButton.NONE;
     private float stickXBuffer = 0.0f;
     private CommandActionData currentActionData;

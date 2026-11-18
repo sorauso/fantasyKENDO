@@ -238,7 +238,6 @@ public class UIAnimation : MonoBehaviour
 
     public IEnumerator FadeOutSequence()
     {
-        AnimeState = AnimationState.Playing;
 
         dadeImage.gameObject.SetActive(true);
 
@@ -248,14 +247,10 @@ public class UIAnimation : MonoBehaviour
             1f,
             0.5f
         );
-
-        AnimeState = AnimationState.Finished;
     }
 
     public IEnumerator FadeInSequence()
     {
-        AnimeState = AnimationState.Playing;
-
         dadeImage.gameObject.SetActive(true);
 
         yield return Wait(0.2f);
@@ -268,8 +263,6 @@ public class UIAnimation : MonoBehaviour
         );
 
         dadeImage.gameObject.SetActive(false);
-
-        AnimeState = AnimationState.Finished;
     }
 
 

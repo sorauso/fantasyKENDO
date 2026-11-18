@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class TitlePlaceholderUI: MonoBehaviour
 {
@@ -17,6 +18,13 @@ public class TitlePlaceholderUI: MonoBehaviour
     public TMP_Text text;
 
     const int optionIndex_MAx = 2;
+
+    [SerializeField] private Vector2 StertPosition;
+
+
+    [SerializeField] private float verticalMovement;
+
+    [SerializeField] private Image selectionArrow;
 
     private void Start()
     {
@@ -83,6 +91,8 @@ public class TitlePlaceholderUI: MonoBehaviour
         {
             optionIndex = optionIndex_MAx;
         }
+
+        selectionArrow.gameObject.transform.position = new Vector2(StertPosition.x, StertPosition.y - (verticalMovement * optionIndex));
 
         if (action.action.WasPressedThisFrame())
         {

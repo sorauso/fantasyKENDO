@@ -30,8 +30,19 @@ public class RoundStartController : MonoBehaviour
             return;
         }
 
-        PlayerInput player01 = PlayerInput.Instantiate(prefab: player1Prefab, playerIndex:GameDataManager.Instance.player01.playerIndex, pairWithDevice: GameDataManager.Instance.player01.device);
-        PlayerInput player02 = PlayerInput.Instantiate(prefab: player2Prefab, playerIndex: GameDataManager.Instance.player02.playerIndex, pairWithDevice: GameDataManager.Instance.player02.device);
+        PlayerInput player01 = PlayerInput.Instantiate(
+             prefab: player1Prefab,
+             playerIndex: 0,
+             controlScheme: "Player1",
+             pairWithDevice: GameDataManager.Instance.player01.device
+        );
+
+        PlayerInput player02 = PlayerInput.Instantiate(
+            prefab: player2Prefab,
+            playerIndex: 1,
+            controlScheme: "Player2",
+            pairWithDevice: GameDataManager.Instance.player02.device
+        );
 
         p1 = player01.gameObject;
         p1.name = "Player1";
