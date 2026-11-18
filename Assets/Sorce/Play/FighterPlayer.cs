@@ -40,12 +40,16 @@ public class FighterPlayer : MonoBehaviour
     [Header("モーションブレンドの偏移時間（秒）")]
     [SerializeField] private float brendTime;
 
+    [Header("エフェクト管理用クラス")]
+    [SerializeField] private PartocleManger partocleManger;
+    public PartocleManger GetPartocleManger() { return partocleManger; }
+
     //スティックの入力値を格納する変数
     private Vector2 moveInput;
     //相手の位置を取得するための参照
     private Transform opponent;
     //プレイヤーが右を向いているかどうかのフラグ
-    private bool isFacingRight = true;
+    public bool isFacingRight { get; private set; } = true;
 
     //プレイヤーの状態を管理する変数
     private PlayerState currentState = PlayerState.INITIALIZE;
@@ -122,7 +126,7 @@ public class FighterPlayer : MonoBehaviour
         distance = pushbackDistanceOnHit;
         ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
         if (animator != null) ChangeAnimation("HIT", brendTime);
-        
+
         //後ろに吹き飛ばす
         if (distance > 0.0f)
         {
@@ -178,6 +182,8 @@ public class FighterPlayer : MonoBehaviour
         if (animator == null) animator = GetComponent<Animator>();
 
         pendingPosition = transform.position;
+
+        partocleManger.EndGuard();
     }
 
     void Update()
@@ -528,6 +534,7 @@ public class FighterPlayer : MonoBehaviour
         currentState = PlayerState.STARTUP;
         //ガードのアニメーションを再生
         if (animator != null) ChangeAnimation("GUARD_START", brendTime);
+        partocleManger.StartGuard(transform.position.x);
     }
 
     //ガード中のアップデート
@@ -561,6 +568,8 @@ public class FighterPlayer : MonoBehaviour
         //ガード後の硬直を開始
         ActionDataLoader.GetActionData("GUARD", out currentActionData);
         currentActionCoroutine = StartCoroutine(ActionRoutine());
+
+        partocleManger.EndGuard();
 
         Debug.Log("GUARD_END");
     }

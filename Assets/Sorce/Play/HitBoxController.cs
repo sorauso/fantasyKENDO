@@ -44,6 +44,8 @@ public class HitBoxController : MonoBehaviour
             float ownerOffsetLevel = ownerPlayer.GetOffsetLevel();
             otherPlayer.OnParried(ownerOffsetLevel);
             ownerPlayer.OnParried(otherOffsetLevel);
+            otherPlayer.GetPartocleManger().PlayEffect(ownerOffsetLevel,otherOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, otherPlayer.isFacingRight);
+            ownerPlayer.GetPartocleManger().PlayEffect(otherOffsetLevel,ownerOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, ownerPlayer.isFacingRight);
         }
         //ëäéËé©êgÇ…ê⁄êG
         else if (currentOther.CompareTag("HurtBox"))
@@ -55,6 +57,7 @@ public class HitBoxController : MonoBehaviour
             Debug.Log("çUåÇÉqÉbÉg");
             float damage = ownerPlayer.GetAttackDamage();
             otherPlayer.TakeDamage((int)damage);
+            otherPlayer.GetPartocleManger().PlayHitParticle(transform.position.x, false);
         }
 
        
