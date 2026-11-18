@@ -38,6 +38,8 @@ public class TitlePlaceholderUI: MonoBehaviour
 
         // 最初からオプション内容を表示する
         DrawValue();
+
+        BGMManager.Instance.ChangeBGM(0);
     }
 
 
@@ -59,6 +61,7 @@ public class TitlePlaceholderUI: MonoBehaviour
             input.y > 0.5f)
         {
             optionIndex--;
+            SEManager.Instance.PlaySE(0);
         }
 
 
@@ -67,6 +70,7 @@ public class TitlePlaceholderUI: MonoBehaviour
             input.y < -0.5f)
         {
             optionIndex++;
+            SEManager.Instance.PlaySE(0);
         }
 
 
@@ -136,6 +140,7 @@ public class TitlePlaceholderUI: MonoBehaviour
     private void nextScene()
     {
         SceneManager.Instance.SceneChenge("ControllerSelect");
+        SEManager.Instance.PlaySE(1);
     }
 
     private void Credits()
