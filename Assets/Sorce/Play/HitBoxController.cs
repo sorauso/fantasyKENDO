@@ -57,7 +57,7 @@ public class HitBoxController : MonoBehaviour
             Debug.Log("çUåÇÉqÉbÉg");
             float damage = ownerPlayer.GetAttackDamage();
             otherPlayer.TakeDamage((int)damage);
-            otherPlayer.GetPartocleManger().PlayHitParticle(transform.position.x, false);
+            otherPlayer.GetPartocleManger().PlayHitParticle(otherPlayer.transform.position.x, false);
         }
 
        
