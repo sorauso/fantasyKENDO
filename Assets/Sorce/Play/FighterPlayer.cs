@@ -91,7 +91,8 @@ public class FighterPlayer : MonoBehaviour
         LIGHT_ATTACK,
         MEDIUM_ATTACK,
         HEAVY_ATTACK,
-        SKILL,
+        SPECIAL_ATTACK,
+        GUARD,
         LOSE_OFFSET,
         HALF_OFFSET
     }
@@ -151,14 +152,18 @@ public class FighterPlayer : MonoBehaviour
     {
         if (context.started) OnButtonInput(CommandButton.HEAVY_ATTACK);
     }
-    public void OnSkillInput(InputAction.CallbackContext context)
+    public void OnSpecialAttackInput(InputAction.CallbackContext context)
+    {
+        if (context.started) OnButtonInput(CommandButton.SPECIAL_ATTACK);
+    }
+    public void OnGuardInput(InputAction.CallbackContext context)
     {
         if (context.canceled)
         {
             EndGuard();
             return;
         }
-        ExecuteCommand(CommandButton.SKILL,moveInput.x);
+        ExecuteCommand(CommandButton.GUARD, moveInput.x);
     }
 
 
@@ -391,17 +396,13 @@ public class FighterPlayer : MonoBehaviour
                 ActionDataLoader.GetActionData("HEAVY_ATTACK", out currentActionData);
                 if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
-            case CommandButton.SKILL:
-                if (isGuarding) return;
-
-                if (isFrontInput) ActionDataLoader.GetActionData("SPECIAL_ATTACK", out currentActionData);
-                else
-                {
-                    ActionDataLoader.GetActionData("GUARD", out currentActionData);
-                    StartGuard();
-                    return;
-                }
+            case CommandButton.SPECIAL_ATTACK:
+                ActionDataLoader.GetActionData("SPECIAL_ATTACK", out currentActionData);
                 break;
+            case CommandButton.GUARD:
+                ActionDataLoader.GetActionData("GUARD", out currentActionData);
+                StartGuard();
+                return;
             case CommandButton.LOSE_OFFSET:
                 ActionDataLoader.GetActionData("LOSE_OFFSET", out currentActionData);
                 if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
