@@ -55,7 +55,8 @@ public class FighterPlayer : MonoBehaviour
     private PlayerState currentState = PlayerState.IDLE;
     private CommandButton commandBuffer = CommandButton.NONE;
     private float stickXBuffer = 0.0f;
-    private CommandActionData currentActionData;
+    public CommandActionData currentActionData;
+    private SpecialAttack specialAttack;
 
     //プレイヤーのHP
     public int currentHP { get; private set; }
@@ -154,7 +155,13 @@ public class FighterPlayer : MonoBehaviour
     }
     public void OnSpecialAttackInput(InputAction.CallbackContext context)
     {
-        if (context.started) OnButtonInput(CommandButton.SPECIAL_ATTACK);
+        if (context.canceled)
+        {
+            specialAttack.OnInputReleased();
+            return;
+        }
+        OnButtonInput(CommandButton.SPECIAL_ATTACK);
+        Debug.Log("特殊技終了");
     }
     public void OnGuardInput(InputAction.CallbackContext context)
     {
@@ -181,19 +188,25 @@ public class FighterPlayer : MonoBehaviour
 
         isAttacking = false;
 
-        if(hitBox != null) hitBox.enabled = false;
-        if(hurtBox != null) hurtBox.enabled = true;
+        if (hitBox != null) hitBox.enabled = false;
+        if (hurtBox != null) hurtBox.enabled = true;
 
         if (animator == null) animator = GetComponent<Animator>();
 
         pendingPosition = transform.position;
 
         partocleManger.EndGuard();
+
+        if (specialAttack == null)
+        {
+            specialAttack = GetComponent<SpecialAttack>();
+            specialAttack.Setup(this);
+        }
     }
 
     void Update()
     {
-        if (HitStopManager.Instance.IsStopping)return;
+        if (HitStopManager.Instance.IsStopping) return;
 
         transform.position = pendingPosition;
 
@@ -212,7 +225,7 @@ public class FighterPlayer : MonoBehaviour
 
         //移動方向
         float moveDirection = (moveInput.x > 0) ? 1.0f : (moveInput.x < 0) ? -1.0f : 0.0f;
-        if(moveDirection == 0.0f)
+        if (moveDirection == 0.0f)
         {
             if (animator != null) ChangeAnimation("IDLE", brendTime);
         }
@@ -237,7 +250,7 @@ public class FighterPlayer : MonoBehaviour
         //プレイヤー同士の距離を計算
         float distanceX = opponent.position.x - transform.position.x;
 
-        if(Mathf.Abs(distanceX) < pushbackDistance)
+        if (Mathf.Abs(distanceX) < pushbackDistance)
         {
             //どのくらいめり込んでいるか
             float overlap = pushbackDistance - Mathf.Abs(distanceX);
@@ -271,7 +284,7 @@ public class FighterPlayer : MonoBehaviour
                 currentState = PlayerState.IDLE;
                 break;
             case PlayerState.IDLE:
-                ExecuteCommand(command,moveInput.x);
+                ExecuteCommand(command, moveInput.x);
                 break;
             case PlayerState.STARTUP:
             case PlayerState.OFFSET:
@@ -333,7 +346,6 @@ public class FighterPlayer : MonoBehaviour
                 if (hitBox != null) hitBox.enabled = false;
                 //プレイヤー自身のコライダーを有効化
                 if (hurtBox != null) hurtBox.enabled = true;
-                EndGuard();
                 return;
             }
         }
@@ -359,11 +371,10 @@ public class FighterPlayer : MonoBehaviour
                 if (hitBox != null) hitBox.enabled = false;
                 //プレイヤー自身のコライダーを有効化
                 if (hurtBox != null) hurtBox.enabled = true;
-                EndGuard();
                 return;
             }
         }
-        
+
         //後ろに吹き飛ばす
         if (distance > 0.0f)
         {
@@ -376,7 +387,7 @@ public class FighterPlayer : MonoBehaviour
     }
 
     //コマンドに応じてアクションを実行する
-    private void ExecuteCommand(CommandButton command,float stickInputX)
+    private void ExecuteCommand(CommandButton command, float stickInputX)
     {
         bool isFrontInput = (stickInputX > 0 && isFacingRight) || (stickInputX < 0 && !isFacingRight);
         //コマンドに応じてアクションデータを取得する
@@ -385,7 +396,7 @@ public class FighterPlayer : MonoBehaviour
             case CommandButton.LIGHT_ATTACK:
                 if (isFrontInput) ActionDataLoader.GetActionData("LIGHT_FRONT_ATTACK", out currentActionData);
                 else ActionDataLoader.GetActionData("LIGHT_ATTACK", out currentActionData);
-                if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime,true);
+                if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.MEDIUM_ATTACK:
                 if (isFrontInput) ActionDataLoader.GetActionData("MEDIUM_FRONT_ATTACK", out currentActionData);
@@ -397,8 +408,8 @@ public class FighterPlayer : MonoBehaviour
                 if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.SPECIAL_ATTACK:
-                ActionDataLoader.GetActionData("SPECIAL_ATTACK", out currentActionData);
-                break;
+                StartSpecialAttack();
+                return;
             case CommandButton.GUARD:
                 ActionDataLoader.GetActionData("GUARD", out currentActionData);
                 StartGuard();
@@ -509,7 +520,7 @@ public class FighterPlayer : MonoBehaviour
     //ガード開始時の処理
     private void StartGuard()
     {
-        if(isGuarding) return;
+        if (isGuarding) return;
         //ゲージが足りていなければガードできない
         if (currentGage < guardGageConsumptionOnStart) return;
 
@@ -575,8 +586,18 @@ public class FighterPlayer : MonoBehaviour
         Debug.Log("GUARD_END");
     }
 
-    //硬直終了時の処理
-    private void OnRecoveryEnd()
+    private void StartSpecialAttack()
+    {
+        specialAttack.Execute();
+
+        //現在のアクションが実行中であれば停止
+        StopCurrentActionCoroutine();
+        //アクションを実行するコルーチンを開始
+        currentActionCoroutine = StartCoroutine(ActionRoutine());
+    }
+
+//硬直終了時の処理
+private void OnRecoveryEnd()
     {
         if(commandBuffer != CommandButton.NONE)
         {

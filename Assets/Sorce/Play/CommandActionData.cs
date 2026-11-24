@@ -13,4 +13,17 @@ public struct CommandActionData
     public float attackReach;
     public float offsetLevel;
     public float attackDamage;
+
+    public void Initialize()
+    {
+        actionName = "";
+        offsetStartFrame = 1;
+        actionStartFrame = 1;
+        activeFrame = 1;
+        recoveryFrame = 1;
+        offsetReach = 0.0f;
+        attackReach = 0.0f;
+        offsetLevel = 0;
+        attackDamage = 0;
+    }
 }
