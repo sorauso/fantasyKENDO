@@ -15007,7 +15007,7 @@ GameObject:
   - component: {fileID: 4027303996281329108}
   - component: {fileID: 3945166483306735276}
   - component: {fileID: 3181060315413594927}
-  - component: {fileID: 2359433451983073729}
+  - component: {fileID: -505893454975678076}
   m_Layer: 0
   m_Name: SAMURAI
   m_TagString: Untagged
@@ -15072,6 +15072,7 @@ MonoBehaviour:
     attackReach: 0
     offsetLevel: 0
     attackDamage: 0
+  moveSpeedMultiplier: 1
 --- !u!50 &4027303996281329108
 Rigidbody2D:
   serializedVersion: 5
@@ -15403,7 +15404,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2359433451983073729
+--- !u!114 &-505893454975678076
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -15412,12 +15413,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 2597694528538284914}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5dd9b8997fed4b648bed269572a1e2a0, type: 3}
+  m_Script: {fileID: 11500000, guid: 332e1d4895d2f9448925ce77c919199f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterSpecialAttack
-  whiffRecoveryFrames: 20
-  counterWindowFrame: 10
+  m_EditorClassIdentifier: Assembly-CSharp::BuffSpecialAttack
+  offsetContinueFrame: 10
   offsetReach: 0.2
+  holdRequireFrame: 60
+  recoveryFrame: 20
+  moveSpeedMultiplier: 3
+  buffDurationFrame: 300
 --- !u!1 &2610724273522896687
 GameObject:
   m_ObjectHideFlags: 0

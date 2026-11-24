@@ -57,6 +57,7 @@ public class FighterPlayer : MonoBehaviour
     private float stickXBuffer = 0.0f;
     public CommandActionData currentActionData;
     private SpecialAttack specialAttack;
+    public float moveSpeedMultiplier = 1.0f;
 
     //プレイヤーのHP
     public int currentHP { get; private set; }
@@ -158,10 +159,10 @@ public class FighterPlayer : MonoBehaviour
         if (context.canceled)
         {
             specialAttack.OnInputReleased();
+            Debug.Log("特殊技終了");
             return;
         }
         OnButtonInput(CommandButton.SPECIAL_ATTACK);
-        Debug.Log("特殊技終了");
     }
     public void OnGuardInput(InputAction.CallbackContext context)
     {
@@ -197,11 +198,18 @@ public class FighterPlayer : MonoBehaviour
 
         partocleManger.EndGuard();
 
-        if (specialAttack == null)
+        if (specialAttack == null)specialAttack = GetComponent<SpecialAttack>();
+
+        if(specialAttack != null)
         {
-            specialAttack = GetComponent<SpecialAttack>();
             specialAttack.Setup(this);
         }
+
+    }
+
+    private void OnDestroy()
+    {
+        StopAllCoroutines();
     }
 
     void Update()
@@ -233,7 +241,7 @@ public class FighterPlayer : MonoBehaviour
         {
             if (animator != null) ChangeAnimation("WALK", brendTime);
         }
-        float deltaX = moveDirection * moveSpeed * Time.deltaTime;
+        float deltaX = moveDirection * moveSpeed * moveSpeedMultiplier * Time.deltaTime;
 
         //現在の位置から、新しい座標を計算
         Vector3 currentPos = transform.position;
