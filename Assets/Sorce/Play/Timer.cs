@@ -12,12 +12,13 @@ public class Timer : MonoBehaviour
     [SerializeField] private Image onesImage;
 
     [Header("タイマー")]
-    [SerializeField] private int startTime = 99;
+    [SerializeField] private int startTime = 10;
+
+    [SerializeField] private PlayerUI playerUI;
 
     private int remainingTime;
     private float timer;
     private bool isRunning;
-    private bool isEndAnime = false;
 
     private void Start()
     {
@@ -63,10 +64,18 @@ public class Timer : MonoBehaviour
 
         // TIME UP演出が終了するまで待つ
         yield return UIAnimation.Instance.TimeUpSequence();
+        playerUI.WasWin();
 
         // 次のラウンドへ
         GameDataManager.Instance.AddRound();
-        SceneManager.Instance.SceneChenge("fantasyKENDO");
+        if (playerUI.isEnd())
+        {
+            SceneManager.Instance.SceneChenge("Results");
+        }
+        else
+        {
+            SceneManager.Instance.SceneChenge("fantasyKENDO");
+        }
     }
 
     private void UpdateDisplay()

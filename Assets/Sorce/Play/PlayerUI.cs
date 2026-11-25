@@ -56,25 +56,7 @@ public class PlayerUI : MonoBehaviour
 
             if (player1.currentHP <= 0)
             {
-                if (!isEndAnime)
-                {
-                    UIAnimation.Instance.PlayBreak();
-                    isEndAnime = true;
-                }
-                if (UIAnimation.Instance.AnimeState == UIAnimation.AnimationState.Playing)
-                {
-                    return;
-                }
-                GameDataManager.Instance.AddRoundWin(0);
-                GameDataManager.Instance.AddRound();
-                if (GameDataManager.Instance.player01Wins >= 3)
-                {
-                    SceneManager.Instance.SceneChenge("Results");
-                }
-                else
-                {
-                    SceneManager.Instance.SceneChenge("fantasyKENDO");
-                }
+                RoundWin(0);
             }
         }
 
@@ -111,26 +93,57 @@ public class PlayerUI : MonoBehaviour
 
             if(player2.currentHP <= 0)
             {
-                if (!isEndAnime)
-                {
-                    UIAnimation.Instance.PlayBreak();
-                    isEndAnime = true;
-                }
-                if (UIAnimation.Instance.AnimeState == UIAnimation.AnimationState.Playing)
-                {
-                    return;
-                }
-                GameDataManager.Instance.AddRoundWin(1);
-                GameDataManager.Instance.AddRound();
-                if (GameDataManager.Instance.player02Wins >= 3)
-                {
-                    SceneManager.Instance.SceneChenge("Results");
-                }
-                else
-                {
-                    SceneManager.Instance.SceneChenge("fantasyKENDO");
-                }
+                RoundWin(1);
             }
         }
     }
+    public void RoundWin(int id)
+    {
+        if (!isEndAnime)
+        {
+            UIAnimation.Instance.PlayBreak();
+            isEndAnime = true;
+        }
+        if (UIAnimation.Instance.AnimeState == UIAnimation.AnimationState.Playing)
+        {
+            return;
+        }
+        GameDataManager.Instance.AddRoundWin(id);
+        GameDataManager.Instance.AddRound();
+        if (GameDataManager.Instance.player02Wins >= 3)
+        {
+            SceneManager.Instance.SceneChenge("Results");
+        }
+        else
+        {
+            SceneManager.Instance.SceneChenge("fantasyKENDO");
+        }
+    }
+
+    public void WasWin()
+    {
+        if(player2.currentHP > player1.currentHP)
+        {
+            GameDataManager.Instance.AddRoundWin(0);
+        }
+        else if(player2.currentHP == player1.currentHP)
+        {
+            GameDataManager.Instance.AddRoundWin(1);
+            GameDataManager.Instance.AddRoundWin(0);
+        }
+        else
+        {
+            GameDataManager.Instance.AddRoundWin(1);
+        }
+    }
+
+    public bool isEnd()
+    {
+        if(player2.currentHP == 0 || player1.currentHP == 0)
+        {
+            return true;
+        }
+        return false;
+    }
+
 }
