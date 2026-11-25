@@ -6123,7 +6123,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 20
+        scalar: 30
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -10184,8 +10184,8 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.3
-      minScalar: 0.1
+      scalar: 0.4
+      minScalar: 0.2
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -10237,8 +10237,8 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 7
-      minScalar: 1
+      scalar: 15
+      minScalar: 5
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -11048,7 +11048,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 7
+        scalar: 8
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -11112,8 +11112,17 @@ ParticleSystem:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
-          time: 0.07262802
-          value: 1
+          time: 0
+          value: 1.0107149
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.71553147
+          value: 0.49999893
           inSlope: 0
           outSlope: 0
           tangentMode: 0
@@ -11123,11 +11132,11 @@ ParticleSystem:
         - serializedVersion: 3
           time: 1
           value: 0
-          inSlope: 1
-          outSlope: 1
+          inSlope: 0.46663278
+          outSlope: 0.46663278
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
+          inWeight: 0.20692638
           outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -15006,8 +15015,8 @@ GameObject:
   - component: {fileID: 562539855922859913}
   - component: {fileID: 4027303996281329108}
   - component: {fileID: 3945166483306735276}
+  - component: {fileID: 2696639495266825813}
   - component: {fileID: 3181060315413594927}
-  - component: {fileID: -505893454975678076}
   m_Layer: 0
   m_Name: SAMURAI
   m_TagString: Untagged
@@ -15382,6 +15391,21 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &2696639495266825813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2597694528538284914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dd9b8997fed4b648bed269572a1e2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CounterSpecialAttack
+  counterContinueFrame: 10
+  offsetReach: 0.2
+  whiffRecoveryFrames: 20
 --- !u!95 &3181060315413594927
 Animator:
   serializedVersion: 7
@@ -15404,24 +15428,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &-505893454975678076
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2597694528538284914}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 332e1d4895d2f9448925ce77c919199f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BuffSpecialAttack
-  offsetContinueFrame: 10
-  offsetReach: 0.2
-  holdRequireFrame: 60
-  recoveryFrame: 20
-  moveSpeedMultiplier: 3
-  buffDurationFrame: 300
 --- !u!1 &2610724273522896687
 GameObject:
   m_ObjectHideFlags: 0
@@ -55352,8 +55358,8 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.4
-      minScalar: 0.1
+      scalar: 0.5
+      minScalar: 0.2
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -55406,7 +55412,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 3
       scalar: 10
-      minScalar: 1
+      minScalar: 5
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -55523,7 +55529,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 2
+      scalar: 3
       minScalar: 0.5
       maxCurve:
         serializedVersion: 2
@@ -56216,7 +56222,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 7
+        scalar: 8
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -56280,8 +56286,17 @@ ParticleSystem:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
-          time: 0.07262802
+          time: 0
           value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.193676
+          value: 0.7428589
           inSlope: 0
           outSlope: 0
           tangentMode: 0
@@ -56291,11 +56306,11 @@ ParticleSystem:
         - serializedVersion: 3
           time: 1
           value: 0
-          inSlope: 1
-          outSlope: 1
+          inSlope: 1.6676147
+          outSlope: 1.6676147
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
+          inWeight: 0.17264341
           outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -104527,7 +104542,7 @@ Transform:
   m_GameObject: {fileID: 8164736031413011483}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0.0000000026775522, z: -0.000000029802322, w: 0.7071067}
-  m_LocalPosition: {x: 3.18, y: -0, z: 0}
+  m_LocalPosition: {x: 3.35, y: -0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

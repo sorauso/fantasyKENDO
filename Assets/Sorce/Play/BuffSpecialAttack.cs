@@ -19,7 +19,7 @@ public class BuffSpecialAttack : SpecialAttack
     {
         CommandActionData data = new CommandActionData();
         data.Initialize();
-        data.actionName = "Buff";
+        data.actionName = "BUFF";
         data.actionStartFrame = offsetContinueFrame;
         data.offsetLevel = 4;
         data.offsetReach = offsetReach;

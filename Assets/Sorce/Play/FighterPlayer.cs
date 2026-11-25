@@ -657,7 +657,7 @@ private void OnRecoveryEnd()
         }
     }
 
-    private void ChangeAnimation(string animationName, float blendTime = 0.1f,bool isrenda = false)
+    public void ChangeAnimation(string animationName, float blendTime = 0.1f,bool isrenda = false)
     {
         if (animator == null) return;
         if (!isrenda)

@@ -14,13 +14,15 @@ public class CounterSpecialAttack : SpecialAttack
     {
         CommandActionData data = new CommandActionData();
         data.Initialize();
-        data.actionName = "Counter";
+        data.actionName = "COUNTER";
         data.actionStartFrame = counterContinueFrame;
         data.offsetLevel = 4;
         data.offsetReach = offsetReach;
         data.recoveryFrame = whiffRecoveryFrames;
 
         owner.currentActionData = data;
+
+        owner.ChangeAnimation(data.actionName,0,true);
     }
 
     public override void OnInputReleased()
