@@ -126,20 +126,20 @@ public class PlayerUI : MonoBehaviour
         {
             GameDataManager.Instance.AddRoundWin(0);
         }
-        else if(player2.currentHP == player1.currentHP)
+        else if(player2.currentHP < player1.currentHP)
         {
             GameDataManager.Instance.AddRoundWin(1);
-            GameDataManager.Instance.AddRoundWin(0);
         }
         else
         {
+            GameDataManager.Instance.AddRoundWin(0);
             GameDataManager.Instance.AddRoundWin(1);
         }
     }
 
     public bool isEnd()
     {
-        if(player2.currentHP == 0 || player1.currentHP == 0)
+        if(GameDataManager.Instance.player02Wins >= 3 || GameDataManager.Instance.player01Wins >= 3)
         {
             return true;
         }
