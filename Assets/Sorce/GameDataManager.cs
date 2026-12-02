@@ -20,6 +20,10 @@ public class GameDataManager : MonoBehaviour
     // 現在のラウンド数
     public int currentRound { get; private set; } = 1;
 
+    //キャラクターの保存
+    public GameObject player01Character { get; private set; }
+    public GameObject player02Character { get; private set; }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -48,6 +52,12 @@ public class GameDataManager : MonoBehaviour
     {
         player01 = p1;
         player02 = p2;
+    }
+
+    public void CetCharacter(GameObject p1, GameObject p2)
+    {
+        player01Character = p1;
+        player02Character = p2;
     }
 
     public void AddRound()
