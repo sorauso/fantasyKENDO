@@ -17,8 +17,6 @@ public class BuffSpecialAttack : SpecialAttack
 
     public override void Execute()
     {
-        if (!isBuffActive) return;
-
         CommandActionData data = new CommandActionData();
         data.Initialize();
         data.actionName = "BUFF";
@@ -26,7 +24,7 @@ public class BuffSpecialAttack : SpecialAttack
         data.offsetReach = offsetReach;
         isBuffActive = false;
 
-        owner.ChangeAnimation("IDLE", 0, true);
+        owner.ChangeAnimation("COUNTER", 0, true);
         currentCoroutine = StartCoroutine(BuffRoutine());
         owner.specialAttackCoroutine = currentCoroutine;
     }
@@ -58,9 +56,12 @@ public class BuffSpecialAttack : SpecialAttack
 
     public override void OnInputReleased()
     {
-        if(!isBuffActive)
-        {
             Cancel();
-        }
+    }
+
+    public override void Cancel()
+    {
+        if (isBuffActive) return;
+        base.Cancel();
     }
 }

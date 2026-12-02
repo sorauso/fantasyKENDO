@@ -36,6 +36,7 @@ public abstract class SpecialAttack : MonoBehaviour
         {
             StopCoroutine(currentCoroutine);
             currentCoroutine = null;
+            owner.specialAttackCoroutine = null;
             owner.Idle();
         }
     }

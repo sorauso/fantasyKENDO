@@ -15015,7 +15015,7 @@ GameObject:
   - component: {fileID: 562539855922859913}
   - component: {fileID: 4027303996281329108}
   - component: {fileID: 3945166483306735276}
-  - component: {fileID: 2696639495266825813}
+  - component: {fileID: -5080226545716259957}
   - component: {fileID: 3181060315413594927}
   m_Layer: 0
   m_Name: SAMURAI
@@ -15391,7 +15391,7 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &2696639495266825813
+--- !u!114 &-5080226545716259957
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -15400,12 +15400,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 2597694528538284914}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5dd9b8997fed4b648bed269572a1e2a0, type: 3}
+  m_Script: {fileID: 11500000, guid: 332e1d4895d2f9448925ce77c919199f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterSpecialAttack
-  counterContinueFrame: 10
+  m_EditorClassIdentifier: Assembly-CSharp::BuffSpecialAttack
+  offsetContinueFrame: 10
   offsetReach: 0.2
-  whiffRecoveryFrames: 20
+  holdRequireFrame: 60
+  recoveryFrame: 20
+  moveSpeedMultiplier: 2
+  buffDurationFrame: 300
 --- !u!95 &3181060315413594927
 Animator:
   serializedVersion: 7

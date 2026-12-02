@@ -11,6 +11,7 @@ public class CharacterSelectSceneController : MonoBehaviour
 
     public void Start()
     {
+
         if (GameDataManager.Instance.player01 == null)
         {
             Debug.LogError("player01Controller Is null");

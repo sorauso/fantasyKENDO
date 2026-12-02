@@ -683,8 +683,7 @@ public class FighterPlayer : MonoBehaviour
         }
         if(specialAttackCoroutine != null)
         {
-            StopCoroutine(specialAttackCoroutine);
-            specialAttackCoroutine = null;
+            specialAttack.Cancel();
         }
     }
 
