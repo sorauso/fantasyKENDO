@@ -6,7 +6,9 @@ public class PlayerController : MonoBehaviour
     private const int CHARACTER_MAX = 2;
     private const int STICK_INPUT_DELAYDE_TIME = 20;
 
-    public int currentPlayerCharacter = 0;
+    public int currentPlayerCharacter { get; private set; } = 0;
+    public bool isSelected { get; private set; } = false;
+    public bool ismove { get; private set; } = false;
     private Vector2 moveInput;
     private bool isStickInputDelayed = false;
     private int stickIInputDelayedCounter = 0;
@@ -21,13 +23,23 @@ public class PlayerController : MonoBehaviour
     {
         float moveDirection = (moveInput.x > 0) ? 1.0f : (moveInput.x < 0) ? -1.0f : 0.0f;
 
-        if (isStickInputDelayed) { return; }
-        else
+        if (isStickInputDelayed) 
         {
-
+            if (!ismove)
+            {
+                ismove = true;
+            }
+            stickIInputDelayedCounter++;
+            if (stickIInputDelayedCounter > STICK_INPUT_DELAYDE_TIME)
+            {
+                isStickInputDelayed = false;
+            }
+            return; 
         }
+        stickIInputDelayedCounter = 0;
+        ismove = false;
 
-        if(moveDirection > 0)
+        if (moveDirection > 0)
         {
             currentPlayerCharacter ++;
             isStickInputDelayed = true;
@@ -40,9 +52,9 @@ public class PlayerController : MonoBehaviour
 
         if(currentPlayerCharacter < 0)
         {
-            currentPlayerCharacter = CHARACTER_MAX;
+            currentPlayerCharacter = CHARACTER_MAX - 1;
         }
-        else if(currentPlayerCharacter > CHARACTER_MAX)
+        else if(currentPlayerCharacter >= CHARACTER_MAX)
         {
             currentPlayerCharacter = 0;
         }
@@ -51,7 +63,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnLightAttackInput(InputAction.CallbackContext context)
     {
-        
+        isSelected = true;
     }
     public void OnMediumAttackInput(InputAction.CallbackContext context)
     {

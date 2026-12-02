@@ -5,6 +5,7 @@ public class CharacterSelectSceneController : MonoBehaviour
 {
     [SerializeField] private GameObject player1Prefab;
     [SerializeField] private GameObject player2Prefab;
+    [SerializeField] private CharacterSelectPlaceholderUI ui;
 
     private GameObject p1;
     private GameObject p2;
@@ -56,13 +57,12 @@ public class CharacterSelectSceneController : MonoBehaviour
 
     private void SetupOpponent()
     {
-        var p1Fighter = p1.GetComponent<FighterPlayer>();
-        var p2Fighter = p2.GetComponent<FighterPlayer>();
+        var p1Fighter = p1.GetComponent<PlayerController>();
+        var p2Fighter = p2.GetComponent<PlayerController>();
 
         if (p1Fighter != null && p2Fighter != null)
         {
-            p1Fighter.SetOpponent(p2.transform);
-            p2Fighter.SetOpponent(p1.transform);
+            ui.SetContllore(p1Fighter,p2Fighter);
         }
     }
 }

@@ -1,155 +1,71 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.TextCore.Text;
 
 public class CharacterSelectPlaceholderUI: MonoBehaviour
 {
-    public bool isEnabled;
+    [SerializeField] private GameObject[] Characters;
+    private GameObject player01Character;
+    private GameObject player02Character;
+    private PlayerController player01;
+    private PlayerController player02;
 
-    // UI操作用の入力
-    [SerializeField]
-    private InputActionReference navigateAction;
-
-    [SerializeField] private InputActionReference action;
-
-    private int optionIndex = 0;
-
-    public TMP_Text text;
-
-    const int optionIndex_MAx = 0;
-
-    private void Start()
-    {
-
-        // オプションシーンに入った時点で表示する
-        isEnabled = true;
-
-        // 入力を有効化
-        if (navigateAction != null)
-        {
-            navigateAction.action.Enable();
-        }
-        if (action != null)
-        {
-            action.action.Enable();
-        }
-
-        SaveValue();
-
-        // 最初からオプション内容を表示する
-        DrawValue();
-    }
-
+    [SerializeField] private Vector3 player01CharacterPosition;
+    [SerializeField] private Vector3 player02CharacterPosition;
 
     private void Update()
     {
-        if (navigateAction == null)
+        if(player01 == null)
+        {
+            return;
+        }
+        if (player02 == null)
         {
             return;
         }
 
-
-        // UIの十字キー入力を取得
-        Vector2 input =
-            navigateAction.action.ReadValue<Vector2>();
-
-
-        // 十字キー上で項目を上へ移動
-        if (navigateAction.action.WasPressedThisFrame() &&
-            input.y > 0.5f)
+        if(player01.ismove)
         {
-            optionIndex--;
-        }
-
-
-        // 十字キー下で項目を下へ移動
-        if (navigateAction.action.WasPressedThisFrame() &&
-            input.y < -0.5f)
-        {
-            optionIndex++;
-        }
-
-
-        // 選択項目を範囲内に収める
-        if (optionIndex > optionIndex_MAx)
-        {
-            optionIndex = 0;
-        }
-        else if (optionIndex < 0)
-        {
-            optionIndex = optionIndex_MAx;
-        }
-
-        if (action.action.WasPressedThisFrame())
-        {
-            switch (optionIndex)
+            if(player01.currentPlayerCharacter > Characters.Length)
             {
-                case 0:
-                    nextScene();
-                    break;
+                return;
             }
+            Destroy(player01Character);
+            player01Character = null;
+            player01Character = Instantiate(Characters[player01.currentPlayerCharacter], player01CharacterPosition,new Quaternion(0,180,0,0));
         }
-
-        SaveValue();
-
-        DrawValue();
-    }
-
-
-    private void OnDisable()
-    {
-        // 入力停止
-        if (navigateAction != null)
+        if (player02.ismove)
         {
-            navigateAction.action.Disable();
+            if (player02.currentPlayerCharacter > Characters.Length)
+            {
+                return;
+            }
+            Destroy(player02Character);
+            player02Character = null;
+            player02Character = Instantiate(Characters[player02.currentPlayerCharacter], player02CharacterPosition, new Quaternion(0, 0, 0, 0));
+        }
+
+        if(player01.isSelected && player02.isSelected)
+        {
+            SceneManager.Instance.SceneChenge("fantasyKENDO");
         }
     }
 
-
-    private void SaveValue()
+    public void SetContllore(PlayerController p1,PlayerController p2)
     {
-    }
+        player01 = p1;
+        player02 = p2;
 
-
-    private void DrawValue()
-    { 
-
-        text.text = "CHARACTER_SELECT\n";
-
-        if (optionIndex == 0) { text.text += ">"; }
-        text.text += $"Next\n";
-    }
-    private void nextScene()
-    {
-        SceneManager.Instance.SceneChenge("fantasyKENDO");
-    }
-
-    /// <summary>
-    /// 外部からオプション画面を開く
-    /// </summary>
-    public void OpenOption()
-    {
-        isEnabled = true;
-
-        DrawValue();
-
-        Debug.Log(
-            "options：設定画面を開きました"
-        );
-    }
-
-
-    /// <summary>
-    /// 外部からオプション画面を閉じる
-    /// </summary>
-    public void CloseOption()
-    {
-        isEnabled = false;
-
-        text.text = "";
-
-        Debug.Log(
-            "options：設定画面を閉じました"
-        );
+        if (player01.currentPlayerCharacter > Characters.Length)
+        {
+            return;
+        }
+        player01Character = Instantiate(Characters[player01.currentPlayerCharacter], player01CharacterPosition, new Quaternion(0, 180, 0, 0));
+        if (player02.currentPlayerCharacter > Characters.Length)
+        {
+            return;
+        }
+        player02Character = Instantiate(Characters[player02.currentPlayerCharacter], player02CharacterPosition, new Quaternion(0, 0, 0, 0));
     }
 }
