@@ -350,8 +350,8 @@ public class FighterPlayer : MonoBehaviour
             //‚±‚±‚Åˆê’è‹——£‚«”ò‚Î‚·ˆ—
             if (otherOffsetLevel == currentActionData.offsetLevel)
             {
-                //distance = parryRange * 0.5f;
-                distance = 0.5f;
+                distance = parryRange * 0.5f;
+                //distance = 0.5f;
                 ExecuteCommand(CommandButton.HALF_OFFSET, 0.0f);
 
                 Debug.Log("ŒİŠp‘ŠE");
