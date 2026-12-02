@@ -25,6 +25,9 @@ public class FighterPlayer : MonoBehaviour
     [Header("ガードのゲージ消費量 / 秒")]
     [SerializeField] private float guardGageConsumptionPerSecond = 1.0f;
 
+    [Header("特殊技のゲージ消費量")]
+    [SerializeField] private float specialAttackConsumption = 10.0f;
+
     [Header("プレイヤー同士の距離が近い場合の判定")]
     [SerializeField] private float pushbackDistance = 1.0f;
 
@@ -146,7 +149,7 @@ public class FighterPlayer : MonoBehaviour
             Debug.Log("特殊技終了");
             return;
         }
-        OnButtonInput(CommandButton.SPECIAL_ATTACK);
+        StartSpecialAttack();
     }
     public void OnGuardInput(InputAction.CallbackContext context)
     {
@@ -406,9 +409,6 @@ public class FighterPlayer : MonoBehaviour
                 ActionDataLoader.GetActionData("HEAVY_ATTACK", out currentActionData);
                 if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
-            case CommandButton.SPECIAL_ATTACK:
-                StartSpecialAttack();
-                return;
             case CommandButton.GUARD:
                 ActionDataLoader.GetActionData("GUARD", out currentActionData);
                 StartGuard();
@@ -544,13 +544,13 @@ public class FighterPlayer : MonoBehaviour
             return;
         }
         Idle();
+        //アニメーションを待機状態に戻す
+        ChangeAnimation("IDLE", brendTime);
     }
 
     public void Idle()
     {
         currentState = PlayerState.IDLE;
-        //アニメーションを待機状態に戻す
-        ChangeAnimation("IDLE", brendTime);
 
         if (hitBox != null) hitBox.enabled = false;
         if (hurtBox != null) hurtBox.enabled = true;
