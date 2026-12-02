@@ -17,27 +17,37 @@ public class BuffSpecialAttack : SpecialAttack
 
     public override void Execute()
     {
+        if (!isBuffActive) return;
+
         CommandActionData data = new CommandActionData();
         data.Initialize();
         data.actionName = "BUFF";
-        data.actionStartFrame = offsetContinueFrame;
         data.offsetLevel = 4;
         data.offsetReach = offsetReach;
-        data.recoveryFrame = recoveryFrame + holdRequireFrame;
-
-        owner.currentActionData = data;
         isBuffActive = false;
 
+        owner.ChangeAnimation("IDLE", 0, true);
         currentCoroutine = StartCoroutine(BuffRoutine());
+        owner.specialAttackCoroutine = currentCoroutine;
     }
 
     private IEnumerator BuffRoutine()
     {
+        //相殺を発生させる
+        owner.Offset();
+
+        yield return WaitForFrames(offsetContinueFrame);
+
         //ホールドが指定フレームに達するまで待機
-        yield return WaitForFrames(holdRequireFrame);
+        yield return WaitForFrames(holdRequireFrame - offsetContinueFrame);
 
         owner.moveSpeedMultiplier = moveSpeedMultiplier;
         isBuffActive = true;
+
+        owner.Recovery();
+        yield return WaitForFrames(recoveryFrame);
+
+        owner.Idle();
 
         //バフ終了まで待機
         yield return WaitForFrames(buffDurationFrame);
@@ -48,12 +58,7 @@ public class BuffSpecialAttack : SpecialAttack
 
     public override void OnInputReleased()
     {
-        if(isBuffActive)
-        {
-            owner.currentActionData.recoveryFrame = recoveryFrame;
-            return;
-        }
-        else
+        if(!isBuffActive)
         {
             Cancel();
         }
