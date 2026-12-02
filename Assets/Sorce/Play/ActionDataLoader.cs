@@ -40,7 +40,8 @@ public static class ActionDataLoader
                 offsetReach = float.Parse(values[5]),
                 attackReach = float.Parse(values[6]),
                 offsetLevel = float.Parse(values[7]),
-                attackDamage = float.Parse(values[8])
+                attackDamage = float.Parse(values[8]),
+                parryRange = float.Parse(values[9])
             };
 
             actionDatabase[data.actionName] = data;
