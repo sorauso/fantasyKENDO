@@ -4,14 +4,14 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     private const int CHARACTER_MAX = 2;
-    private const int STICK_INPUT_DELAYDE_TIME = 100;
+    private const float STICK_INPUT_DELAYDE_TIME = 1.0f;
 
     public int currentPlayerCharacter { get; private set; } = 0;
     public bool isSelected { get; private set; } = false;
     public bool ismove { get; private set; } = false;
     private Vector2 moveInput;
     private bool isStickInputDelayed = false;
-    private int stickIInputDelayedCounter = 0;
+    private float stickIInputDelayedCounter = 0;
 
     void Start()
     {
@@ -33,7 +33,7 @@ public class PlayerController : MonoBehaviour
             {
                 ismove = true;
             }
-            stickIInputDelayedCounter++;
+            stickIInputDelayedCounter+=Time.deltaTime;
             if (stickIInputDelayedCounter > STICK_INPUT_DELAYDE_TIME)
             {
                 isStickInputDelayed = false;

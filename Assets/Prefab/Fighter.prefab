@@ -39289,7 +39289,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6799581000834847619}
@@ -109071,7 +109071,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4602173385145746816, guid: 9f8fa003ac2d6ac40ae2edaf0c88f806, type: 3}
+  m_Mesh: {fileID: 4602173385145746816, guid: 2c5685b4dc3db784daee1f175df47519, type: 3}
   m_Bones:
   - {fileID: 6709025599528733178}
   - {fileID: 4577000886605501046}
