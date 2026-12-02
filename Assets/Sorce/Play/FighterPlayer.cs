@@ -149,7 +149,10 @@ public class FighterPlayer : MonoBehaviour
             Debug.Log("特殊技終了");
             return;
         }
-        StartSpecialAttack();
+        if (context.started)
+        {
+            StartSpecialAttack();
+        }
     }
     public void OnGuardInput(InputAction.CallbackContext context)
     {
@@ -627,6 +630,12 @@ public class FighterPlayer : MonoBehaviour
 
     private void StartSpecialAttack()
     {
+        //ゲージが足りていなければ発動できない
+        if (currentGage < specialAttackConsumption) return;
+        currentGage -= specialAttackConsumption;
+
+        Debug.Log($"現在のゲージ：{currentGage}、消費ゲージ：{specialAttackConsumption}");
+
         //現在のアクションが実行中であれば停止
         StopCurrentActionCoroutine();
 
