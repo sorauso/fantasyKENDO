@@ -54,7 +54,7 @@ public class GameDataManager : MonoBehaviour
         player02 = p2;
     }
 
-    public void CetCharacter(GameObject p1, GameObject p2)
+    public void SetCharacter(GameObject p1, GameObject p2)
     {
         player01Character = p1;
         player02Character = p2;
