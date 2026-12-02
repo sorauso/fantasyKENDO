@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.TextCore.Text;
 
 public class CharacterSelectPlaceholderUI: MonoBehaviour
@@ -13,6 +14,9 @@ public class CharacterSelectPlaceholderUI: MonoBehaviour
 
     [SerializeField] private Vector3 player01CharacterPosition;
     [SerializeField] private Vector3 player02CharacterPosition;
+
+    [SerializeField] private GameObject player01Redy;
+    [SerializeField] private GameObject player02Redy;
 
     private void Update()
     {
@@ -34,6 +38,7 @@ public class CharacterSelectPlaceholderUI: MonoBehaviour
             Destroy(player01Character);
             player01Character = null;
             player01Character = Instantiate(Characters[player01.currentPlayerCharacter], player01CharacterPosition,new Quaternion(0,180,0,0));
+            DelertCameraAndLight(player01Character);
         }
         if (player02.ismove)
         {
@@ -44,11 +49,29 @@ public class CharacterSelectPlaceholderUI: MonoBehaviour
             Destroy(player02Character);
             player02Character = null;
             player02Character = Instantiate(Characters[player02.currentPlayerCharacter], player02CharacterPosition, new Quaternion(0, 0, 0, 0));
+            DelertCameraAndLight(player02Character);
+        }
+        if(player01.isSelected)
+        {
+            player01Redy.gameObject.SetActive(true);
+        }
+        else
+        {
+            player01Redy.gameObject.SetActive(false);
+        }
+        if (player02.isSelected)
+        {
+            player02Redy.gameObject.SetActive(true);
+        }
+        else
+        {
+            player02Redy.gameObject.SetActive(false);
         }
 
-        if(player01.isSelected && player02.isSelected)
+        if (player01.isSelected && player02.isSelected)
         {
             SceneManager.Instance.SceneChenge("fantasyKENDO");
+            GameDataManager.Instance.SetCharacter(player01.currentPlayerCharacter, player02.currentPlayerCharacter);
         }
     }
 
@@ -62,10 +85,31 @@ public class CharacterSelectPlaceholderUI: MonoBehaviour
             return;
         }
         player01Character = Instantiate(Characters[player01.currentPlayerCharacter], player01CharacterPosition, new Quaternion(0, 180, 0, 0));
+        DelertCameraAndLight(player01Character);
         if (player02.currentPlayerCharacter > Characters.Length)
         {
             return;
         }
         player02Character = Instantiate(Characters[player02.currentPlayerCharacter], player02CharacterPosition, new Quaternion(0, 0, 0, 0));
+        DelertCameraAndLight(player02Character);
+    }
+    private void DelertCameraAndLight(GameObject terget)
+    {
+        if (terget.GetComponentInChildren<Light>(true) != null)
+        {
+            foreach (Light light in terget.GetComponentsInChildren<Light>(true))
+            {
+                Destroy(light.GetComponent<UniversalAdditionalLightData>());
+                Destroy(light);
+            }
+        }
+        if (terget.GetComponentInChildren<Camera>(true) != null)
+        {
+            foreach (Camera camera in terget.GetComponentsInChildren<Camera>(true))
+            {
+                Destroy(camera.GetComponent<UniversalAdditionalCameraData>());
+                Destroy(camera);
+            }
+        }
     }
 }

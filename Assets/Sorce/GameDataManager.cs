@@ -21,8 +21,8 @@ public class GameDataManager : MonoBehaviour
     public int currentRound { get; private set; } = 1;
 
     //キャラクターの保存
-    public GameObject player01Character { get; private set; }
-    public GameObject player02Character { get; private set; }
+    public int player01Character { get; private set; }
+    public int player02Character { get; private set; }
 
     private void Awake()
     {
@@ -54,7 +54,7 @@ public class GameDataManager : MonoBehaviour
         player02 = p2;
     }
 
-    public void SetCharacter(GameObject p1, GameObject p2)
+    public void SetCharacter(int p1, int p2)
     {
         player01Character = p1;
         player02Character = p2;

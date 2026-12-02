@@ -13,6 +13,8 @@ public class RoundStartController : MonoBehaviour
     [SerializeField] private GameObject player1Prefab;
     [SerializeField] private GameObject player2Prefab;
 
+    [SerializeField] private GameObject[] playerPrefabs;
+
     private GameObject p1;
     private GameObject p2;
 
@@ -29,18 +31,24 @@ public class RoundStartController : MonoBehaviour
             Debug.LogError("player02Controller Is null");
             return;
         }
+        if(GameDataManager.Instance.player01Character > playerPrefabs.Length)
+        {
+            return;
+        }
+        if (GameDataManager.Instance.player02Character > playerPrefabs.Length)
+        {
+            return;
+        }
 
         PlayerInput player01 = PlayerInput.Instantiate(
-             prefab: player1Prefab,
+             prefab: playerPrefabs[GameDataManager.Instance.player01Character],
              playerIndex: 0,
-             controlScheme: "Player1",
              pairWithDevice: GameDataManager.Instance.player01.device
         );
 
         PlayerInput player02 = PlayerInput.Instantiate(
-            prefab: player2Prefab,
+            prefab: playerPrefabs[GameDataManager.Instance.player02Character],
             playerIndex: 1,
-            controlScheme: "Player2",
             pairWithDevice: GameDataManager.Instance.player02.device
         );
 

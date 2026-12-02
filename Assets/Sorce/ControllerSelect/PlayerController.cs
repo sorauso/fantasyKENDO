@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     private const int CHARACTER_MAX = 2;
-    private const int STICK_INPUT_DELAYDE_TIME = 20;
+    private const int STICK_INPUT_DELAYDE_TIME = 100;
 
     public int currentPlayerCharacter { get; private set; } = 0;
     public bool isSelected { get; private set; } = false;
@@ -22,6 +22,10 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         float moveDirection = (moveInput.x > 0) ? 1.0f : (moveInput.x < 0) ? -1.0f : 0.0f;
+        if(moveDirection == 0)
+        {
+            isStickInputDelayed = false;
+        }
 
         if (isStickInputDelayed) 
         {
@@ -38,6 +42,11 @@ public class PlayerController : MonoBehaviour
         }
         stickIInputDelayedCounter = 0;
         ismove = false;
+
+        if(isSelected)
+        {
+            return;
+        }
 
         if (moveDirection > 0)
         {
@@ -63,7 +72,14 @@ public class PlayerController : MonoBehaviour
 
     public void OnLightAttackInput(InputAction.CallbackContext context)
     {
-        isSelected = true;
+        if (!isSelected)
+        {
+            isSelected = true;
+        }
+        else
+        {
+            isSelected = false;
+        }
     }
     public void OnMediumAttackInput(InputAction.CallbackContext context)
     {

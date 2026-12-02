@@ -492,6 +492,9 @@ MonoBehaviour:
   camera: {fileID: 1973556966}
   player1Prefab: {fileID: 2597694528538284914, guid: de306b35741f9594490c52df0afddb60, type: 3}
   player2Prefab: {fileID: 2597694528538284914, guid: de306b35741f9594490c52df0afddb60, type: 3}
+  playerPrefabs:
+  - {fileID: 2597694528538284914, guid: de306b35741f9594490c52df0afddb60, type: 3}
+  - {fileID: 1994600934702105513, guid: 9c52e49f89d895d4aa07fefd12671fef, type: 3}
 --- !u!114 &329432010
 MonoBehaviour:
   m_ObjectHideFlags: 0

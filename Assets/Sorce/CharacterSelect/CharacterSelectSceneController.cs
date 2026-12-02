@@ -28,14 +28,12 @@ public class CharacterSelectSceneController : MonoBehaviour
         PlayerInput player01 = PlayerInput.Instantiate(
              prefab: player1Prefab,
              playerIndex: 0,
-             controlScheme: "Player1",
              pairWithDevice: GameDataManager.Instance.player01.device
         );
 
         PlayerInput player02 = PlayerInput.Instantiate(
             prefab: player2Prefab,
             playerIndex: 1,
-            controlScheme: "Player2",
             pairWithDevice: GameDataManager.Instance.player02.device
         );
 
