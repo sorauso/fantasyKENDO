@@ -110,7 +110,7 @@ public class PlayerUI : MonoBehaviour
         }
         GameDataManager.Instance.AddRoundWin(id);
         GameDataManager.Instance.AddRound();
-        if (GameDataManager.Instance.player02Wins >= 3)
+        if (GameDataManager.Instance.player02Wins >= 3 || GameDataManager.Instance.player01Wins >= 3)
         {
             SceneManager.Instance.SceneChenge("Results");
         }
@@ -118,6 +118,7 @@ public class PlayerUI : MonoBehaviour
         {
             SceneManager.Instance.SceneChenge("fantasyKENDO");
         }
+
     }
 
     public void WasWin()
