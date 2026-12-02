@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor.Searcher;
 using UnityEngine;
 
 public class CounterSpecialAttack : SpecialAttack
@@ -23,6 +24,8 @@ public class CounterSpecialAttack : SpecialAttack
         owner.ChangeAnimation(data.actionName,0,true);
         currentCoroutine = StartCoroutine(CounterRoutine());
         owner.specialAttackCoroutine = currentCoroutine;
+
+        owner.currentActionData = data;
     }
 
     private IEnumerator CounterRoutine()
@@ -34,7 +37,7 @@ public class CounterSpecialAttack : SpecialAttack
         owner.Recovery();
         yield return WaitForFrames(whiffRecoveryFrames);
 
-        owner.Idle();
+        owner.OnRecoveryEnd();
     }
 
     public override void OnInputReleased()

@@ -13,6 +13,7 @@ public struct CommandActionData
     public float attackReach;
     public float offsetLevel;
     public float attackDamage;
+    public float parryRange;
 
     public void Initialize()
     {
@@ -25,5 +26,12 @@ public struct CommandActionData
         attackReach = 0.0f;
         offsetLevel = 0;
         attackDamage = 0;
+        parryRange = 0.0f;
+    }
+
+    public CommandActionData Copy()
+    {
+        CommandActionData copy = this;
+        return copy;
     }
 }

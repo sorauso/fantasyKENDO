@@ -15065,7 +15065,6 @@ MonoBehaviour:
   guardGageConsumptionOnStart: 5
   guardGageConsumptionPerSecond: 1
   pushbackDistance: 1
-  pushbackDistanceOnHit: 1
   hitBox: {fileID: 3803485530696218632}
   hurtBox: {fileID: 395056651187319307}
   animator: {fileID: 0}
@@ -15081,6 +15080,7 @@ MonoBehaviour:
     attackReach: 0
     offsetLevel: 0
     attackDamage: 0
+    parryRange: 0
   moveSpeedMultiplier: 1
 --- !u!50 &4027303996281329108
 Rigidbody2D:

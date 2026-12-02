@@ -27,6 +27,8 @@ public class BuffSpecialAttack : SpecialAttack
         owner.ChangeAnimation("COUNTER", 0, true);
         currentCoroutine = StartCoroutine(BuffRoutine());
         owner.specialAttackCoroutine = currentCoroutine;
+
+        owner.currentActionData = data;
     }
 
     private IEnumerator BuffRoutine()
@@ -54,9 +56,26 @@ public class BuffSpecialAttack : SpecialAttack
         isBuffActive = false;
     }
 
+    private IEnumerator RecoveryRoutine()
+    {
+        owner.Recovery();
+        yield return WaitForFrames(recoveryFrame);
+
+        owner.Idle();
+    }
+
     public override void OnInputReleased()
     {
+        if (!isBuffActive)
+        {
+            StopCoroutine(currentCoroutine);
+            currentCoroutine = StartCoroutine(RecoveryRoutine());
+            owner.specialAttackCoroutine = currentCoroutine;
+        }
+        else
+        {
             Cancel();
+        }
     }
 
     public override void Cancel()

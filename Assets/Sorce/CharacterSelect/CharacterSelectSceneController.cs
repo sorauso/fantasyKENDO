@@ -12,6 +12,7 @@ public class CharacterSelectSceneController : MonoBehaviour
 
     public void Start()
     {
+        SceneManager.Instance.SceneChenge("fantasyKENDO");
 
         if (GameDataManager.Instance.player01 == null)
         {

@@ -13,7 +13,7 @@ public class HitBoxController : MonoBehaviour
 
     void Start()
     {
-        if(ownerPlayer == null)ownerPlayer = GetComponentInParent<FighterPlayer>();
+        if (ownerPlayer == null) ownerPlayer = GetComponentInParent<FighterPlayer>();
         Debug.Log("ÉIÅ[ÉiÅ[ê›íË");
     }
 
@@ -40,12 +40,19 @@ public class HitBoxController : MonoBehaviour
             HitStopManager.Instance.HitStop(offsetHitStopTime);
 
             Debug.Log("çUåÇëäéE");
-            float otherOffsetLevel = otherPlayer.GetOffsetLevel();
-            float ownerOffsetLevel = ownerPlayer.GetOffsetLevel();
-            otherPlayer.OnParried(ownerOffsetLevel);
-            ownerPlayer.OnParried(otherOffsetLevel);
-            otherPlayer.GetPartocleManger().PlayEffect(ownerOffsetLevel,otherOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, otherPlayer.isFacingRight);
-            ownerPlayer.GetPartocleManger().PlayEffect(otherOffsetLevel,ownerOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, ownerPlayer.isFacingRight);
+            CommandActionData ownerActionData = new CommandActionData();
+            CommandActionData otherActionData = new CommandActionData();
+            ownerActionData = ownerPlayer.currentActionData.Copy();
+            otherActionData = otherPlayer.currentActionData.Copy();
+
+            otherPlayer.OnParried(ownerActionData);
+            ownerPlayer.OnParried(otherActionData);
+
+            float ownerOffsetLevel = ownerPlayer.currentActionData.offsetLevel;
+            float otherOffsetLevel = otherPlayer.currentActionData.offsetLevel;
+
+            otherPlayer.GetPartocleManger().PlayEffect(ownerOffsetLevel, otherOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, otherPlayer.isFacingRight);
+            ownerPlayer.GetPartocleManger().PlayEffect(otherOffsetLevel, ownerOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, ownerPlayer.isFacingRight);
         }
         //ëäéËé©êgÇ…ê⁄êG
         else if (currentOther.CompareTag("HurtBox"))
@@ -55,11 +62,10 @@ public class HitBoxController : MonoBehaviour
             HitStopManager.Instance.HitStop(HitStopTime);
 
             Debug.Log("çUåÇÉqÉbÉg");
-            float damage = ownerPlayer.GetAttackDamage();
-            otherPlayer.TakeDamage((int)damage);
+            otherPlayer.TakeDamage(ownerPlayer.currentActionData);
             otherPlayer.GetPartocleManger().PlayHitParticle(otherPlayer.transform.position.x, false);
         }
 
-       
+
     }
 }
