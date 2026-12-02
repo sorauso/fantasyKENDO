@@ -20,9 +20,21 @@ public class CounterSpecialAttack : SpecialAttack
         data.offsetReach = offsetReach;
         data.recoveryFrame = whiffRecoveryFrames;
 
-        owner.currentActionData = data;
-
         owner.ChangeAnimation(data.actionName,0,true);
+        currentCoroutine = StartCoroutine(CounterRoutine());
+        owner.specialAttackCoroutine = currentCoroutine;
+    }
+
+    private IEnumerator CounterRoutine()
+    {
+        //ëäéEÇî≠ê∂Ç≥ÇπÇÈ
+        owner.Offset();
+        yield return WaitForFrames(counterContinueFrame);
+
+        owner.Recovery();
+        yield return WaitForFrames(whiffRecoveryFrames);
+
+        owner.Idle();
     }
 
     public override void OnInputReleased()

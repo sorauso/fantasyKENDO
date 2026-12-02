@@ -70,13 +70,15 @@ public class FighterPlayer : MonoBehaviour
 
     //アクションを管理するコルーチン
     private Coroutine currentActionCoroutine = null;
+    //特殊技を管理するコルーチン
+    public Coroutine specialAttackCoroutine = null;
 
     private Vector3 pendingPosition;
 
     private string currentAnimation = "";
 
     //プレイヤーの状態管理用の列挙型
-    private enum PlayerState
+    public enum PlayerState
     {
         INITIALIZE,
         IDLE,
@@ -183,6 +185,7 @@ public class FighterPlayer : MonoBehaviour
 
         //ActionDataLoader.GetActionData("NONE", out currentActionData);
         currentActionCoroutine = null;
+        specialAttackCoroutine = null;
 
         currentHP = MAX_HP;
         currentGage = MAX_GAGE;
@@ -442,73 +445,26 @@ public class FighterPlayer : MonoBehaviour
     private IEnumerator ActionRoutine()
     {
         //コマンドの入力状態にする
-        currentState = PlayerState.STARTUP;
-        Debug.Log($"Action Start: {currentActionData.actionName}");
-        //ここでアニメーションを再生
-        //if (animator != null) ChangeAnimation(currentActionData.actionName,-1,0);
+        Startup();
 
-        if (currentActionData.offsetStartFrame > 0)
-        {
-            //相殺判定生成まで待機
-            yield return WaitForFrames(currentActionData.offsetStartFrame);
-            //相殺判定生成中の状態にする
-            currentState = PlayerState.OFFSET;
-            Debug.Log($"Offset Start: {currentActionData.actionName}");
-            //ここで相殺用判定を有効化・位置変更
-            if (hitBox != null)
-            {
-                hitBox.enabled = true;
-                hitBox.size = new Vector2(currentActionData.offsetReach, hitBox.size.y);
-                hitBox.offset = new Vector2(currentActionData.offsetReach / 2.0f, hitBox.offset.y);
-            }
-            //プレイヤー自身のコライダーを無効化
-            if (hurtBox != null) hurtBox.enabled = false;
-        }
+        //相殺判定生成まで待機
+        yield return WaitForFrames(currentActionData.offsetStartFrame);
+        //相殺判定生成中の状態にする
+        Offset();
+        
+        //実際のアクションが発生するまで待機
+        yield return WaitForFrames(currentActionData.actionStartFrame);
+        //アクション発生状態にする
+        Active();
 
-        if (currentActionData.actionStartFrame > 0)
-        {
-            //実際のアクションが発生するまで待機
-            yield return WaitForFrames(currentActionData.actionStartFrame);
-            //アクション発生状態にする
+        //アクションが有効な間待機
+        yield return WaitForFrames(currentActionData.activeFrame);
+        //硬直状態にする
+        Recovery();
 
-            currentState = PlayerState.ACTIVE;
-            Debug.Log($"Action Active: {currentActionData.actionName}");
-            //ここで攻撃判定を有効化・位置変更
-            if (hitBox != null)
-            {
-                hitBox.enabled = false;
-                hitBox.enabled = true;
-                hitBox.size = new Vector2(currentActionData.attackReach, hitBox.size.y);
-                hitBox.offset = new Vector2(currentActionData.attackReach / 2.0f, hitBox.offset.y);
-                isAttacking = true;
-            }
-        }
-
-        if (currentActionData.activeFrame > 0)
-        {
-            //アクションが有効な間待機
-            yield return WaitForFrames(currentActionData.activeFrame);
-            //硬直状態にする
-            currentState = PlayerState.RECOVERY;
-            Debug.Log($"Recovery Start: {currentActionData.actionName}");
-
-            currentActionData.offsetLevel = 0;
-
-            isAttacking = false;
-            //ここで攻撃判定を無効化
-            if (hitBox != null) hitBox.enabled = false;
-            //プレイヤー自身のコライダーを有効化
-            if (hurtBox != null) hurtBox.enabled = true;
-        }
-
-        if (currentActionData.recoveryFrame > 0)
-        {
-            //硬直終了まで待機
-            yield return WaitForFrames(currentActionData.recoveryFrame);
-            //硬直終了時の処理実行
-        }
-
-        Debug.Log($"Recovery End: {currentActionData.actionName}");
+        //硬直終了まで待機
+        yield return WaitForFrames(currentActionData.recoveryFrame);
+        //硬直終了時の処理実行
         OnRecoveryEnd();
     }
 
@@ -523,6 +479,90 @@ public class FighterPlayer : MonoBehaviour
         {
             yield return null;
         }
+    }
+
+    /// <summary>
+    /// コマンド入力状態に変更
+    /// </summary>
+    public void Startup()
+    {
+        currentState = PlayerState.STARTUP;
+        Debug.Log($"Action Start: {currentActionData.actionName}");
+    }
+
+    /// <summary>
+    /// 相殺発生
+    /// </summary>
+    public void Offset()
+    {
+        currentState = PlayerState.OFFSET;
+        Debug.Log($"Offset Start: {currentActionData.actionName}");
+        //ここで相殺用判定を有効化・位置変更
+        if (hitBox != null)
+        {
+            hitBox.enabled = true;
+            hitBox.size = new Vector2(currentActionData.offsetReach, hitBox.size.y);
+            hitBox.offset = new Vector2(currentActionData.offsetReach / 2.0f, hitBox.offset.y);
+        }
+        //プレイヤー自身のコライダーを無効化
+        if (hurtBox != null) hurtBox.enabled = false;
+    }
+
+    /// <summary>
+    /// アクション実行
+    /// </summary>
+    public void Active()
+    {
+        currentState = PlayerState.ACTIVE;
+        Debug.Log($"Action Active: {currentActionData.actionName}");
+        //ここで攻撃判定を有効化・位置変更
+        if (hitBox != null)
+        {
+            hitBox.enabled = false;
+            hitBox.enabled = true;
+            hitBox.size = new Vector2(currentActionData.attackReach, hitBox.size.y);
+            hitBox.offset = new Vector2(currentActionData.attackReach / 2.0f, hitBox.offset.y);
+            isAttacking = true;
+        }
+    }
+
+    /// <summary>
+    /// 硬直発生
+    /// </summary>
+    public void Recovery()
+    {
+        currentState = PlayerState.RECOVERY;
+        Debug.Log($"Recovery Start: {currentActionData.actionName}");
+
+        currentActionData.offsetLevel = 0;
+
+        isAttacking = false;
+        //ここで攻撃判定を無効化
+        if (hitBox != null) hitBox.enabled = false;
+        //プレイヤー自身のコライダーを有効化
+        if (hurtBox != null) hurtBox.enabled = true;
+    }
+
+    /// <summary>
+    /// 硬直終了
+    /// </summary>
+    public void OnRecoveryEnd()
+    {
+        Debug.Log($"Recovery End: {currentActionData.actionName}");
+        if (commandBuffer != CommandButton.NONE)
+        {
+            ExecuteCommand(commandBuffer, stickXBuffer);
+            commandBuffer = CommandButton.NONE;
+            return;
+        }
+        Idle();
+    }
+
+    public void Idle()
+    {
+        currentState = PlayerState.IDLE;
+        //アニメーションを待機状態に戻す
+        ChangeAnimation("IDLE", brendTime);
     }
 
     //ガード開始時の処理
@@ -596,26 +636,12 @@ public class FighterPlayer : MonoBehaviour
 
     private void StartSpecialAttack()
     {
-        specialAttack.Execute();
-
         //現在のアクションが実行中であれば停止
         StopCurrentActionCoroutine();
-        //アクションを実行するコルーチンを開始
-        currentActionCoroutine = StartCoroutine(ActionRoutine());
-    }
 
-//硬直終了時の処理
-private void OnRecoveryEnd()
-    {
-        if(commandBuffer != CommandButton.NONE)
-        {
-            ExecuteCommand(commandBuffer,stickXBuffer);
-            commandBuffer = CommandButton.NONE;
-            return;
-        }
-        currentState = PlayerState.IDLE;
-        //アニメーションを待機状態に戻す
-        ChangeAnimation("IDLE", brendTime);
+        //特殊技を実行
+        specialAttack.Execute();
+
     }
 
     //相手の位置を設定する
@@ -654,6 +680,10 @@ private void OnRecoveryEnd()
         {
             StopCoroutine(currentActionCoroutine);
             currentActionCoroutine = null;
+        }
+        if(specialAttackCoroutine != null)
+        {
+            specialAttack.Cancel();
         }
     }
 
