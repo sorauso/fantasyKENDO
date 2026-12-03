@@ -10,6 +10,10 @@ public class PartocleManger : MonoBehaviour
     private ParticleSystem EvenParticle;
     [SerializeField]
     private ParticleSystem guardEffect;
+    [SerializeField]
+    private ParticleSystem SpethalEffect;
+    [SerializeField]
+    private ParticleSystem SpethalOube;
 
     public void PlayEffect(float othr, float owner,float ohPosX, float owPosX, bool isLeft)
     {
@@ -86,6 +90,12 @@ public class PartocleManger : MonoBehaviour
         AdvantageParticle.transform.position = new Vector3(posX, pos.y, pos.z);
         AdvantageParticle.Play();
     }
+    public void PlaySpethalParticle(float posX, bool isLeft)
+    {
+        Vector3 pos = SpethalEffect.transform.position;
+        SpethalEffect.transform.position = new Vector3(posX, pos.y, pos.z);
+        SpethalEffect.Play();
+    }
 
     public void PlayEvenParticle(float posX)
     {
@@ -102,6 +112,19 @@ public class PartocleManger : MonoBehaviour
     public void EndGuard()
     {
         guardEffect.Stop(
+            true,
+            ParticleSystemStopBehavior.StopEmitting
+        );
+    }
+    public void StartSpethal(float posX)
+    {
+        Vector3 pos = SpethalOube.transform.position;
+        SpethalOube.transform.position = new Vector3(posX, pos.y, pos.z);
+        SpethalOube.Play();
+    }
+    public void EndSpethal() 
+    {
+        SpethalOube.Stop(
             true,
             ParticleSystemStopBehavior.StopEmitting
         );

@@ -25,10 +25,13 @@ public class CounterSpecialAttack : SpecialAttack
         owner.specialAttackCoroutine = currentCoroutine;
 
         owner.currentActionData = data;
+
+       owner.GetPartocleManger().StartSpethal(owner.gameObject.transform.position.x);
     }
 
     private IEnumerator CounterRoutine()
     {
+
         //ëäéEÇî≠ê∂Ç≥ÇπÇÈ
         owner.Offset();
         yield return WaitForFrames(counterContinueFrame);
@@ -36,6 +39,7 @@ public class CounterSpecialAttack : SpecialAttack
         owner.Recovery();
         yield return WaitForFrames(whiffRecoveryFrames);
 
+        owner.GetPartocleManger().EndSpethal();
         owner.OnRecoveryEnd();
     }
 

@@ -494,6 +494,7 @@ MonoBehaviour:
   player2Prefab: {fileID: 2597694528538284914, guid: de306b35741f9594490c52df0afddb60, type: 3}
   playerPrefabs:
   - {fileID: 2597694528538284914, guid: de306b35741f9594490c52df0afddb60, type: 3}
+  - {fileID: 7048771232658859833, guid: 2924b3ca4003f9a448cdc270af9ef56d, type: 3}
   - {fileID: 1994600934702105513, guid: 9c52e49f89d895d4aa07fefd12671fef, type: 3}
 --- !u!114 &329432010
 MonoBehaviour:
@@ -4258,8 +4259,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd6cf0a42ddce244090cc7121edab8af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraManager
-  player1: {fileID: 0}
-  player2: {fileID: 0}
 --- !u!1 &1975989061
 GameObject:
   m_ObjectHideFlags: 0

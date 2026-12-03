@@ -188,6 +188,7 @@ public class FighterPlayer : MonoBehaviour
         pendingPosition = transform.position;
 
         partocleManger.EndGuard();
+        partocleManger.EndSpethal();
 
         if (specialAttack == null) specialAttack = GetComponent<SpecialAttack>();
 
@@ -196,6 +197,7 @@ public class FighterPlayer : MonoBehaviour
             specialAttack.Setup(this);
         }
 
+        if (animator != null) ChangeAnimation("IDLE", brendTime);
     }
 
     private void OnDestroy()

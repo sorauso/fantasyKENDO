@@ -2535,11 +2535,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectPlaceholderUI
   Characters:
   - {fileID: 919132149155446097, guid: eac835cf95ba5fe48b1b7c9173ac7847, type: 3}
+  - {fileID: 919132149155446097, guid: d6d4e139ed547324395a1da659d16d8d, type: 3}
   - {fileID: 919132149155446097, guid: d37f00be0ff6fa540adb143728d93c49, type: 3}
   player01CharacterPosition: {x: -1.28, y: -0.96, z: -7.85}
   player02CharacterPosition: {x: 1.28, y: -0.96, z: -7.85}
   player01Redy: {fileID: 1532189156}
   player02Redy: {fileID: 989219881}
+  animatorController:
+  - {fileID: 9100000, guid: 5fa41bd3d78d00b4fba14ffbc2d98db7, type: 2}
+  - {fileID: 9100000, guid: 0f89c08203a902d42b7010ba9a84463d, type: 2}
+  - {fileID: 9100000, guid: 2f3ea77ceb41f444f9d2786105c8d94e, type: 2}
 --- !u!4 &2020736186
 Transform:
   m_ObjectHideFlags: 0

@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    private const int CHARACTER_MAX = 2;
+    private const int CHARACTER_MAX = 3;
     private const float STICK_INPUT_DELAYDE_TIME = 1.0f;
 
     public int currentPlayerCharacter { get; private set; } = 0;

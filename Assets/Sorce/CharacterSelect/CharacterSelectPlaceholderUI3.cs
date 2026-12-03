@@ -18,6 +18,8 @@ public class CharacterSelectPlaceholderUI: MonoBehaviour
     [SerializeField] private GameObject player01Redy;
     [SerializeField] private GameObject player02Redy;
 
+    [SerializeField] private RuntimeAnimatorController[] animatorController;
+
     private void Update()
     {
         if(player01 == null)
@@ -38,7 +40,7 @@ public class CharacterSelectPlaceholderUI: MonoBehaviour
             Destroy(player01Character);
             player01Character = null;
             player01Character = Instantiate(Characters[player01.currentPlayerCharacter], player01CharacterPosition,new Quaternion(0,180,0,0));
-            DelertCameraAndLight(player01Character);
+            DelertCameraAndLight(player01Character, player01);
         }
         if (player02.ismove)
         {
@@ -49,7 +51,7 @@ public class CharacterSelectPlaceholderUI: MonoBehaviour
             Destroy(player02Character);
             player02Character = null;
             player02Character = Instantiate(Characters[player02.currentPlayerCharacter], player02CharacterPosition, new Quaternion(0, 0, 0, 0));
-            DelertCameraAndLight(player02Character);
+            DelertCameraAndLight(player02Character, player02);
         }
         if(player01.isSelected)
         {
@@ -85,15 +87,17 @@ public class CharacterSelectPlaceholderUI: MonoBehaviour
             return;
         }
         player01Character = Instantiate(Characters[player01.currentPlayerCharacter], player01CharacterPosition, new Quaternion(0, 180, 0, 0));
-        DelertCameraAndLight(player01Character);
+        DelertCameraAndLight(player01Character, player01);
+
         if (player02.currentPlayerCharacter > Characters.Length)
         {
             return;
         }
         player02Character = Instantiate(Characters[player02.currentPlayerCharacter], player02CharacterPosition, new Quaternion(0, 0, 0, 0));
-        DelertCameraAndLight(player02Character);
+        DelertCameraAndLight(player02Character, player02);
+       
     }
-    private void DelertCameraAndLight(GameObject terget)
+    private void DelertCameraAndLight(GameObject terget, PlayerController player)
     {
         if (terget.GetComponentInChildren<Light>(true) != null)
         {
@@ -111,5 +115,9 @@ public class CharacterSelectPlaceholderUI: MonoBehaviour
                 Destroy(camera);
             }
         }
+
+        Animator animator = terget.AddComponent<Animator>();
+        animator.runtimeAnimatorController = animatorController[player.currentPlayerCharacter];
+        animator.Play("IDLE");
     }
 }

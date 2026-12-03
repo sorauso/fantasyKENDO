@@ -53,6 +53,7 @@ public class HitBoxController : MonoBehaviour
 
             otherPlayer.GetPartocleManger().PlayEffect(ownerOffsetLevel, otherOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, otherPlayer.isFacingRight);
             ownerPlayer.GetPartocleManger().PlayEffect(otherOffsetLevel, ownerOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, ownerPlayer.isFacingRight);
+            ownerPlayer.GetPartocleManger().EndSpethal();
         }
         //ëäéËé©êgÇ…ê⁄êG
         else if (currentOther.CompareTag("HurtBox"))
