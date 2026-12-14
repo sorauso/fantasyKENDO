@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.UI.GridLayoutGroup;
 
 public class HitBoxController : MonoBehaviour
 {
@@ -37,7 +38,6 @@ public class HitBoxController : MonoBehaviour
         //çUåÇìØémÇÃê⁄êG
         if (currentOther.CompareTag("HitBox"))
         {
-            HitStopManager.Instance.HitStop(offsetHitStopTime);
 
             Debug.Log("çUåÇëäéE");
             CommandActionData ownerActionData = new CommandActionData();
@@ -51,6 +51,22 @@ public class HitBoxController : MonoBehaviour
             float ownerOffsetLevel = ownerPlayer.currentActionData.offsetLevel;
             float otherOffsetLevel = otherPlayer.currentActionData.offsetLevel;
 
+            int ofsetpatern = otherPlayer.GetPartocleManger().ChoisEffect(ownerOffsetLevel, otherOffsetLevel);
+            if(ofsetpatern == 3)
+            {
+                HitStopManager.Instance.TriggerSlow(0.3f);
+            }
+            else if (ofsetpatern == 2)
+            {
+                HitStopManager.Instance.TriggerSlow(0.2f);
+
+            }
+            else if (ofsetpatern == 1)
+            {
+                HitStopManager.Instance.HitStop(HitStopTime);
+                
+            }
+
             otherPlayer.GetPartocleManger().PlayEffect(ownerOffsetLevel, otherOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, otherPlayer.isFacingRight);
             ownerPlayer.GetPartocleManger().PlayEffect(otherOffsetLevel, ownerOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, ownerPlayer.isFacingRight);
             ownerPlayer.GetPartocleManger().EndSpethal();
@@ -60,7 +76,7 @@ public class HitBoxController : MonoBehaviour
         {
             if (!ownerPlayer.isAttacking) return;
 
-            HitStopManager.Instance.HitStop(HitStopTime);
+            HitStopManager.Instance.TriggerSlow(0.5f);
 
             Debug.Log("çUåÇÉqÉbÉg");
             otherPlayer.TakeDamage(ownerPlayer.currentActionData);

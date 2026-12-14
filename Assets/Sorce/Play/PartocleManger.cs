@@ -32,6 +32,10 @@ public class PartocleManger : MonoBehaviour
         {
             PlayEvenParticle(posX);
         }
+        else if(uin1 == 3)
+        {
+            PlaySpethalParticle(posX, isLeft);
+        }
     }
 
     public int ChoisEffect(float othr,float owner)
@@ -58,9 +62,12 @@ public class PartocleManger : MonoBehaviour
                 return 0;
             }
         }
+        else if(owner == 5)
+        {
+            return 3;
+        }
         else
         {
-            //ここで一定距離吹き飛ばす処理
             if (othr == owner)
             {
                 return 1;

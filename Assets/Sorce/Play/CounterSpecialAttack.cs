@@ -16,9 +16,11 @@ public class CounterSpecialAttack : SpecialAttack
         data.Initialize();
         data.actionName = "COUNTER";
         data.actionStartFrame = counterContinueFrame;
-        data.offsetLevel = 4;
+        data.offsetLevel = 5;
         data.offsetReach = offsetReach;
         data.recoveryFrame = whiffRecoveryFrames;
+
+        owner.GetPartocleManger().StartSpethal(owner.gameObject.transform.position.x);
 
         owner.ChangeAnimation(data.actionName,0,true);
         currentCoroutine = StartCoroutine(CounterRoutine());
@@ -26,7 +28,8 @@ public class CounterSpecialAttack : SpecialAttack
 
         owner.currentActionData = data;
 
-       owner.GetPartocleManger().StartSpethal(owner.gameObject.transform.position.x);
+       
+       
     }
 
     private IEnumerator CounterRoutine()
@@ -39,8 +42,10 @@ public class CounterSpecialAttack : SpecialAttack
         owner.Recovery();
         yield return WaitForFrames(whiffRecoveryFrames);
 
-        owner.GetPartocleManger().EndSpethal();
+        
         owner.OnRecoveryEnd();
+
+        owner.GetPartocleManger().EndSpethal();
     }
 
     public override void OnInputReleased()

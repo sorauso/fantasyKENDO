@@ -5,6 +5,8 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.UI;
+using static UnityEngine.GraphicsBuffer;
+using static UnityEngine.UI.GridLayoutGroup;
 
 public class FighterPlayer : MonoBehaviour
 {
@@ -77,6 +79,8 @@ public class FighterPlayer : MonoBehaviour
 
     private string currentAnimation = "";
 
+    const float CLASH_PUSHBACK_DURATION = 0.1f;
+
     //プレイヤーの状態管理用の列挙型
     public enum PlayerState
     {
@@ -124,7 +128,34 @@ public class FighterPlayer : MonoBehaviour
             Vector3 pos = transform.position;
             pos.x += direction * distance;
             pos.x = Mathf.Clamp(pos.x, -xLimit, xLimit);
-            pendingPosition = pos;
+            StartCoroutine(OffsetMove(pos.x, CLASH_PUSHBACK_DURATION));
+            //pendingPosition = pos;
+        }
+    }
+
+
+    /// <summary>
+    /// 相殺による移動処理
+    /// </summary>
+    public IEnumerator OffsetMove(float target,float duration)
+    {
+        float timer = 0.0f;
+
+        float start = transform.position.x;
+
+        while (timer < duration)
+        {
+            timer += Time.deltaTime;
+
+            float t = timer / duration;
+
+            float ret = Mathf.Lerp(start, target, t);
+            Vector3 pos = new Vector3(ret, transform.position.y, transform.position.z);
+            transform.position = pos;
+
+            pendingPosition = transform.position;
+
+            yield return null;
         }
     }
 
@@ -389,7 +420,8 @@ public class FighterPlayer : MonoBehaviour
             Vector3 pos = transform.position;
             pos.x += direction * distance;
             pos.x = Mathf.Clamp(pos.x, -xLimit, xLimit);
-            pendingPosition = pos;
+            StartCoroutine(OffsetMove(pos.x, CLASH_PUSHBACK_DURATION));
+            //pendingPosition = pos;
         }
     }
 
@@ -467,10 +499,13 @@ public class FighterPlayer : MonoBehaviour
         //フレーム数が0以下の場合は待機せずに終了
         if (frameCount <= 0) yield break;
 
+        float duration = frameCount / Time.timeScale;
+
         //指定したフレーム数だけ待機
-        for (int i = 0; i < frameCount; i++)
+        for (int i = 0; i < (int)duration; i++)
         {
             yield return null;
+            duration = frameCount / Time.timeScale;
         }
     }
 
