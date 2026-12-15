@@ -24,7 +24,7 @@ public class BuffSpecialAttack : SpecialAttack
         data.offsetReach = offsetReach;
         isBuffActive = false;
 
-        owner.ChangeAnimation("BUFF_START", 0, true);
+        owner.animator.ChangeAnimation("BUFF_START", 0, true);
         currentCoroutine = StartCoroutine(BuffRoutine());
         owner.specialAttackCoroutine = currentCoroutine;
 
@@ -39,14 +39,14 @@ public class BuffSpecialAttack : SpecialAttack
         owner.Offset();
 
         yield return WaitForFrames(offsetContinueFrame);
-        owner.ChangeAnimation("BUFF_HOLD", 0, true);
+        owner.animator.ChangeAnimation("BUFF_HOLD", 0, true);
 
         //ホールドが指定フレームに達するまで待機
         yield return WaitForFrames(holdRequireFrame - offsetContinueFrame);
 
         owner.moveSpeedMultiplier = moveSpeedMultiplier;
         isBuffActive = true;
-        owner.ChangeAnimation("BUFF_END", 0, true);
+        owner.animator.ChangeAnimation("BUFF_END", 0, true);
         owner.GetPartocleManger().PlaySpethalParticle(owner.gameObject.transform.position.x,owner.isFacingRight);
 
         owner.Recovery();

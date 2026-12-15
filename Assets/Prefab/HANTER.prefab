@@ -113691,6 +113691,7 @@ GameObject:
   - component: {fileID: -7715930531171180978}
   - component: {fileID: -3634541277045303327}
   - component: {fileID: 6476445048191883898}
+  - component: {fileID: 5029681058473230686}
   m_Layer: 0
   m_Name: HANTER
   m_TagString: Untagged
@@ -113742,7 +113743,7 @@ MonoBehaviour:
   pushbackDistance: 1
   hitBox: {fileID: 8821336798477137771}
   hurtBox: {fileID: 613927901437445261}
-  animator: {fileID: 0}
+  playerAnimator: {fileID: 0}
   brendTime: 0
   partocleManger: {fileID: 1297898479517136544}
   actionDataLoader: {fileID: 6476445048191883898}
@@ -114108,6 +114109,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActionDataLoader
   csvFile: {fileID: 4900000, guid: de280a9331bb6264ab7dbb7b677c58a0, type: 3}
+--- !u!114 &5029681058473230686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7048771232658859833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ab5523196e180c45b1568b64ab67c0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  baseFrame: 60
 --- !u!1 &7468439754871566614
 GameObject:
   m_ObjectHideFlags: 0

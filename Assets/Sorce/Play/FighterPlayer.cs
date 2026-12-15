@@ -33,8 +33,10 @@ public class FighterPlayer : MonoBehaviour
     [SerializeField] private BoxCollider2D hurtBox;
 
     [Header("アニメーション設定")]
-    [SerializeField] private Animator animator;
-    [Header("モーションブレンドの偏移時間（秒）")]
+    [SerializeField] private PlayerAnimator playerAnimator;
+    public PlayerAnimator animator { get { return playerAnimator; } }
+
+        [Header("モーションブレンドの偏移時間（秒）")]
     [SerializeField] private float brendTime;
 
     [Header("エフェクト管理用クラス")]
@@ -118,7 +120,7 @@ public class FighterPlayer : MonoBehaviour
         //相手の方が強い吹き飛ばし
         distance = data.parryRange;
         ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
-        if (animator != null) ChangeAnimation("HIT", brendTime);
+        if (animator != null) animator.ChangeAnimation("HIT", brendTime);
 
         //後ろに吹き飛ばす
         if (distance > 0.0f)
@@ -213,7 +215,7 @@ public class FighterPlayer : MonoBehaviour
         if (hitBox != null) hitBox.enabled = false;
         if (hurtBox != null) hurtBox.enabled = true;
 
-        if (animator == null) animator = GetComponent<Animator>();
+        if (playerAnimator == null) playerAnimator = GetComponent<PlayerAnimator>();
 
         pendingPosition = transform.position;
 
@@ -227,7 +229,7 @@ public class FighterPlayer : MonoBehaviour
             specialAttack.Setup(this);
         }
 
-        if (animator != null) ChangeAnimation("IDLE", brendTime);
+        if (animator != null) animator.ChangeAnimation("IDLE", brendTime);
     }
 
     private void OnDestroy()
@@ -258,11 +260,11 @@ public class FighterPlayer : MonoBehaviour
         float moveDirection = (moveInput.x > 0) ? 1.0f : (moveInput.x < 0) ? -1.0f : 0.0f;
         if (moveDirection == 0.0f)
         {
-            if (animator != null) ChangeAnimation("IDLE", brendTime);
+            if (animator != null) animator.ChangeAnimation("IDLE", brendTime);
         }
         else
         {
-            if (animator != null) ChangeAnimation("WALK", brendTime);
+            if (animator != null) animator.ChangeAnimation("WALK", brendTime);
         }
         float deltaX = moveDirection * moveSpeed * moveSpeedMultiplier * Time.deltaTime;
 
@@ -434,16 +436,16 @@ public class FighterPlayer : MonoBehaviour
             case CommandButton.LIGHT_ATTACK:
                 if (isFrontInput) loader.GetActionData("LIGHT_FRONT_ATTACK", out currentActionData);
                 else loader.GetActionData("LIGHT_ATTACK", out currentActionData);
-                if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
+                if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.MEDIUM_ATTACK:
                 if (isFrontInput) loader.GetActionData("MEDIUM_FRONT_ATTACK", out currentActionData);
                 else loader.GetActionData("MEDIUM_ATTACK", out currentActionData);
-                if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
+                if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.HEAVY_ATTACK:
                 loader.GetActionData("HEAVY_ATTACK", out currentActionData);
-                if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
+                if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.GUARD:
                 loader.GetActionData("GUARD", out currentActionData);
@@ -451,11 +453,11 @@ public class FighterPlayer : MonoBehaviour
                 return;
             case CommandButton.LOSE_OFFSET:
                 loader.GetActionData("LOSE_OFFSET", out currentActionData);
-                if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
+                if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.HALF_OFFSET:
                 loader.GetActionData("HALF_OFFSET", out currentActionData);
-                if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
+                if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
         }
 
@@ -471,23 +473,47 @@ public class FighterPlayer : MonoBehaviour
         //コマンドの入力状態にする
         Startup();
 
-        //相殺判定生成まで待機
-        yield return WaitForFrames(currentActionData.offsetStartFrame);
+        if (currentActionData.offsetStartFrame != 0)
+        {
+            //オフセット開始までのフレーム数から速度を変更
+            animator.ChangeAnimationSpeed(currentActionData.offsetStartFrame);
+            //相殺判定生成まで待機
+            yield return WaitForFrames(currentActionData.offsetStartFrame);
+        }
+
         //相殺判定生成中の状態にする
         Offset();
 
-        //実際のアクションが発生するまで待機
-        yield return WaitForFrames(currentActionData.actionStartFrame);
+        if (currentActionData.actionStartFrame != 0)
+        {
+            //アクション開始までのフレーム数から速度を変更
+            animator.ChangeAnimationSpeed(currentActionData.actionStartFrame);
+            //実際のアクションが発生するまで待機
+            yield return WaitForFrames(currentActionData.actionStartFrame);
+        }
+
         //アクション発生状態にする
         Active();
 
-        //アクションが有効な間待機
-        yield return WaitForFrames(currentActionData.activeFrame);
+        if (currentActionData.activeFrame != 0)
+        {
+            //アクション有効なフレーム数から速度を変更
+            animator.ChangeAnimationSpeed(currentActionData.activeFrame);
+            //アクションが有効な間待機
+            yield return WaitForFrames(currentActionData.activeFrame);
+        }
+
         //硬直状態にする
         Recovery();
 
-        //硬直終了まで待機
-        yield return WaitForFrames(currentActionData.recoveryFrame);
+        if (currentActionData.recoveryFrame != 0)
+        {
+            //硬直終了までのフレーム数から速度を変更
+            animator.ChangeAnimationSpeed(currentActionData.recoveryFrame);
+            //硬直終了まで待機
+            yield return WaitForFrames(currentActionData.recoveryFrame);
+        }
+
         //硬直終了時の処理実行
         OnRecoveryEnd();
     }
@@ -584,7 +610,7 @@ public class FighterPlayer : MonoBehaviour
         }
         Idle();
         //アニメーションを待機状態に戻す
-        ChangeAnimation("IDLE", brendTime);
+        animator.ChangeAnimation("IDLE", brendTime);
     }
 
     public void Idle()
@@ -623,7 +649,7 @@ public class FighterPlayer : MonoBehaviour
         isAttacking = false;
         currentState = PlayerState.STARTUP;
         //ガードのアニメーションを再生
-        if (animator != null) ChangeAnimation("GUARD_START", brendTime);
+        if (animator != null) animator.ChangeAnimation("GUARD_START", brendTime);
         partocleManger.StartGuard(transform.position.x);
     }
 
@@ -632,7 +658,7 @@ public class FighterPlayer : MonoBehaviour
     {
         if (!isGuarding) return;
 
-        if (animator != null) ChangeAnimation("GUARD_HOLD", brendTime);
+        if (animator != null) animator.ChangeAnimation("GUARD_HOLD", brendTime);
 
         //ガード中のゲージ消費
         currentGage -= guardGageConsumptionPerSecond * Time.deltaTime;
@@ -653,7 +679,7 @@ public class FighterPlayer : MonoBehaviour
 
         isGuarding = false;
 
-        if (animator != null) ChangeAnimation("GUARD_END", brendTime);
+        if (animator != null) animator.ChangeAnimation("GUARD_END", brendTime);
 
         //ガード後の硬直を開始
         loader.GetActionData("GUARD", out currentActionData);
@@ -721,18 +747,5 @@ public class FighterPlayer : MonoBehaviour
         {
             specialAttack.Cancel();
         }
-    }
-
-    public void ChangeAnimation(string animationName, float blendTime = 0.1f, bool isrenda = false)
-    {
-        if (animator == null) return;
-        if (!isrenda)
-        {
-            if (currentAnimation == animationName) return;
-        }
-
-        currentAnimation = animationName;
-
-        animator.CrossFadeInFixedTime(animationName, blendTime, -1, 0f);
     }
 }
