@@ -2,19 +2,23 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public static class ActionDataLoader
-{
-    private static Dictionary<string,CommandActionData> actionDatabase = new Dictionary<string, CommandActionData>();
 
-    static ActionDataLoader()
+public class ActionDataLoader : MonoBehaviour
+{
+    [Header("読み込むCSV")]
+    [SerializeField] private TextAsset csvFile;
+
+    private Dictionary<string,CommandActionData> actionDatabase = new Dictionary<string, CommandActionData>();
+
+    private void Awake()
     {
+        //最初にCSVを読み込む
         LoadCSV();
     }
 
-    private static void LoadCSV()
+    private void LoadCSV()
     {
         //csvファイルを読み込む
-        TextAsset csvFile = Resources.Load<TextAsset>("ActionData");
         if(csvFile == null)
         {
             Debug.LogError("CSVファイルが見つかりません");
@@ -51,7 +55,7 @@ public static class ActionDataLoader
 
     }
 
-    public static bool GetActionData(string actionName,out CommandActionData data)
+    public bool GetActionData(string actionName,out CommandActionData data)
     {
         if (actionDatabase == null) LoadCSV();
         return actionDatabase.TryGetValue(actionName, out data);

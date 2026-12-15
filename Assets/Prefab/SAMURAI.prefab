@@ -24818,6 +24818,7 @@ GameObject:
   - component: {fileID: 3945166483306735276}
   - component: {fileID: 3181060315413594927}
   - component: {fileID: 9197944145645048405}
+  - component: {fileID: 2070867168409827648}
   m_Layer: 0
   m_Name: SAMURAI
   m_TagString: Untagged
@@ -24872,6 +24873,7 @@ MonoBehaviour:
   animator: {fileID: 0}
   brendTime: 0
   partocleManger: {fileID: 3729736296416568857}
+  actionDataLoader: {fileID: 2070867168409827648}
   currentActionData:
     actionName: 
     offsetStartFrame: 1
@@ -25230,6 +25232,19 @@ MonoBehaviour:
   counterContinueFrame: 10
   offsetReach: 0.2
   whiffRecoveryFrames: 20
+--- !u!114 &2070867168409827648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2597694528538284914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4885e13c24c979a41a57cd047683ea7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActionDataLoader
+  csvFile: {fileID: 4900000, guid: 87217b62993fad843baaa4a8b9487ae5, type: 3}
 --- !u!1 &2610724273522896687
 GameObject:
   m_ObjectHideFlags: 0

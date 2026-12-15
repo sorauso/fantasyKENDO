@@ -1,12 +1,7 @@
 using System.Collections;
-using System.Net;
-using System.Runtime.CompilerServices;
 //using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering.UI;
-using static UnityEngine.GraphicsBuffer;
-using static UnityEngine.UI.GridLayoutGroup;
 
 public class FighterPlayer : MonoBehaviour
 {
@@ -45,6 +40,10 @@ public class FighterPlayer : MonoBehaviour
     [Header("エフェクト管理用クラス")]
     [SerializeField] private PartocleManger partocleManger;
     public PartocleManger GetPartocleManger() { return partocleManger; }
+
+    [Header("コマンドデータのローダー")]
+    [SerializeField] private ActionDataLoader actionDataLoader;
+    public ActionDataLoader loader { get { return actionDataLoader; } }
 
     //スティックの入力値を格納する変数
     private Vector2 moveInput;
@@ -433,29 +432,29 @@ public class FighterPlayer : MonoBehaviour
         switch (command)
         {
             case CommandButton.LIGHT_ATTACK:
-                if (isFrontInput) ActionDataLoader.GetActionData("LIGHT_FRONT_ATTACK", out currentActionData);
-                else ActionDataLoader.GetActionData("LIGHT_ATTACK", out currentActionData);
+                if (isFrontInput) loader.GetActionData("LIGHT_FRONT_ATTACK", out currentActionData);
+                else loader.GetActionData("LIGHT_ATTACK", out currentActionData);
                 if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.MEDIUM_ATTACK:
-                if (isFrontInput) ActionDataLoader.GetActionData("MEDIUM_FRONT_ATTACK", out currentActionData);
-                else ActionDataLoader.GetActionData("MEDIUM_ATTACK", out currentActionData);
+                if (isFrontInput) loader.GetActionData("MEDIUM_FRONT_ATTACK", out currentActionData);
+                else loader.GetActionData("MEDIUM_ATTACK", out currentActionData);
                 if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.HEAVY_ATTACK:
-                ActionDataLoader.GetActionData("HEAVY_ATTACK", out currentActionData);
+                loader.GetActionData("HEAVY_ATTACK", out currentActionData);
                 if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.GUARD:
-                ActionDataLoader.GetActionData("GUARD", out currentActionData);
+                loader.GetActionData("GUARD", out currentActionData);
                 StartGuard();
                 return;
             case CommandButton.LOSE_OFFSET:
-                ActionDataLoader.GetActionData("LOSE_OFFSET", out currentActionData);
+                loader.GetActionData("LOSE_OFFSET", out currentActionData);
                 if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.HALF_OFFSET:
-                ActionDataLoader.GetActionData("HALF_OFFSET", out currentActionData);
+                loader.GetActionData("HALF_OFFSET", out currentActionData);
                 if (animator != null) ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
         }
@@ -657,7 +656,7 @@ public class FighterPlayer : MonoBehaviour
         if (animator != null) ChangeAnimation("GUARD_END", brendTime);
 
         //ガード後の硬直を開始
-        ActionDataLoader.GetActionData("GUARD", out currentActionData);
+        loader.GetActionData("GUARD", out currentActionData);
         currentActionCoroutine = StartCoroutine(ActionRoutine());
 
         partocleManger.EndGuard();

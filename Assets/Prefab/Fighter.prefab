@@ -39480,6 +39480,7 @@ GameObject:
   - component: {fileID: 3542476082554984589}
   - component: {fileID: 5072047531607046916}
   - component: {fileID: 1675076430433249017}
+  - component: {fileID: 7430421760253375925}
   m_Layer: 0
   m_Name: Fighter
   m_TagString: Untagged
@@ -39534,6 +39535,7 @@ MonoBehaviour:
   animator: {fileID: 0}
   brendTime: 0
   partocleManger: {fileID: 2885568903281054107}
+  actionDataLoader: {fileID: 7430421760253375925}
   currentActionData:
     actionName: 
     offsetStartFrame: 0
@@ -39846,6 +39848,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7430421760253375925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994600934702105513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4885e13c24c979a41a57cd047683ea7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActionDataLoader
+  csvFile: {fileID: 4900000, guid: 2c2e188724bd0c141bc27fba777858f6, type: 3}
 --- !u!1 &2081785893661318061
 GameObject:
   m_ObjectHideFlags: 0

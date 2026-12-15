@@ -29,7 +29,7 @@ public class BuffSpecialAttack : SpecialAttack
         owner.specialAttackCoroutine = currentCoroutine;
 
         owner.currentActionData = data;
-
+        //owner.loader.GetActionData("SPECIAL_ATTACK", out owner.currentActionData);
         owner.GetPartocleManger().StartSpethal(owner.gameObject.transform.position.x);
     }
 
