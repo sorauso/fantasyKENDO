@@ -28,11 +28,23 @@ public class HitBoxController : MonoBehaviour
     {
         if (!hasTriggered) return;
 
-        if (HitStopManager.Instance.IsStopping) return;
+        if (HitStopManager.Instance.IsStopping)
+        {
+            Debug.Log("a");
+            return;
+        }
 
         FighterPlayer otherPlayer = currentOther.GetComponentInParent<FighterPlayer>();
-        if (otherPlayer == null) return;
-        if (otherPlayer == ownerPlayer) return;
+        if (otherPlayer == null)
+        {
+            Debug.Log("b");
+            return;
+        }
+        if (otherPlayer == ownerPlayer)
+        {
+            Debug.Log("c");
+            return;
+        }
 
         hasTriggered = false;
 

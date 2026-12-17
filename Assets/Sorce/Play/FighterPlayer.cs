@@ -1,60 +1,60 @@
-using System.Collections;
+ï»¿using System.Collections;
 //using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class FighterPlayer : MonoBehaviour
 {
-    [Header("ˆÚ“®ƒpƒ‰ƒ[ƒ^")]
-    //ˆÚ“®‘¬“x
+    [Header("ç§»å‹•ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿")]
+    //ç§»å‹•é€Ÿåº¦
     [SerializeField] private float moveSpeed = 6.0f;
-    //Z²‚ÌˆÊ’u
+    //Zè»¸ã®ä½ç½®
     [SerializeField] private float zPosition = 0.0f;
-    //ƒXƒe[ƒW’[‚Ì§ŒÀ’l
+    //ã‚¹ãƒ†ãƒ¼ã‚¸ç«¯ã®åˆ¶é™å€¤
     [SerializeField] private float xLimit = 10.0f;
 
-    [Header("ƒpƒ‰ƒ[ƒ^‚Ì‰Šú’l")]
+    [Header("ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã®åˆæœŸå€¤")]
     [SerializeField] private int MAX_HP = 3;
     [SerializeField] private float MAX_GAGE = 100;
 
-    [Header("ƒK[ƒh‚ÌƒQ[ƒWÁ”ï—Ê(”­“®)")]
+    [Header("ã‚¬ãƒ¼ãƒ‰ã®ã‚²ãƒ¼ã‚¸æ¶ˆè²»é‡(ç™ºå‹•æ™‚)")]
     [SerializeField] private float guardGageConsumptionOnStart = 5.0f;
-    [Header("ƒK[ƒh‚ÌƒQ[ƒWÁ”ï—Ê / •b")]
+    [Header("ã‚¬ãƒ¼ãƒ‰ã®ã‚²ãƒ¼ã‚¸æ¶ˆè²»é‡ / ç§’")]
     [SerializeField] private float guardGageConsumptionPerSecond = 1.0f;
 
-    [Header("“Áê‹Z‚ÌƒQ[ƒWÁ”ï—Ê")]
+    [Header("ç‰¹æ®ŠæŠ€ã®ã‚²ãƒ¼ã‚¸æ¶ˆè²»é‡")]
     [SerializeField] private float specialAttackConsumption = 10.0f;
 
-    [Header("ƒvƒŒƒCƒ„[“¯m‚Ì‹——£‚ª‹ß‚¢ê‡‚Ì”»’è")]
+    [Header("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åŒå£«ã®è·é›¢ãŒè¿‘ã„å ´åˆã®åˆ¤å®š")]
     [SerializeField] private float pushbackDistance = 1.0f;
 
-    [Header("ƒRƒ‰ƒCƒ_[")]
+    [Header("ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼")]
     [SerializeField] private BoxCollider2D hitBox;
     [SerializeField] private BoxCollider2D hurtBox;
 
-    [Header("ƒAƒjƒ[ƒVƒ‡ƒ“İ’è")]
+    [Header("ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³è¨­å®š")]
     [SerializeField] private PlayerAnimator playerAnimator;
     public PlayerAnimator animator { get { return playerAnimator; } }
 
-        [Header("ƒ‚[ƒVƒ‡ƒ“ƒuƒŒƒ“ƒh‚Ì•ÎˆÚŠÔi•bj")]
+        [Header("ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ãƒ–ãƒ¬ãƒ³ãƒ‰ã®åç§»æ™‚é–“ï¼ˆç§’ï¼‰")]
     [SerializeField] private float brendTime;
 
-    [Header("ƒGƒtƒFƒNƒgŠÇ——pƒNƒ‰ƒX")]
+    [Header("ã‚¨ãƒ•ã‚§ã‚¯ãƒˆç®¡ç†ç”¨ã‚¯ãƒ©ã‚¹")]
     [SerializeField] private PartocleManger partocleManger;
     public PartocleManger GetPartocleManger() { return partocleManger; }
 
-    [Header("ƒRƒ}ƒ“ƒhƒf[ƒ^‚Ìƒ[ƒ_[")]
+    [Header("ã‚³ãƒãƒ³ãƒ‰ãƒ‡ãƒ¼ã‚¿ã®ãƒ­ãƒ¼ãƒ€ãƒ¼")]
     [SerializeField] private ActionDataLoader actionDataLoader;
     public ActionDataLoader loader { get { return actionDataLoader; } }
 
-    //ƒXƒeƒBƒbƒN‚Ì“ü—Í’l‚ğŠi”[‚·‚é•Ï”
+    //ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®å…¥åŠ›å€¤ã‚’æ ¼ç´ã™ã‚‹å¤‰æ•°
     private Vector2 moveInput;
-    //‘Šè‚ÌˆÊ’u‚ğæ“¾‚·‚é‚½‚ß‚ÌQÆ
+    //ç›¸æ‰‹ã®ä½ç½®ã‚’å–å¾—ã™ã‚‹ãŸã‚ã®å‚ç…§
     private Transform opponent;
-    //ƒvƒŒƒCƒ„[‚ª‰E‚ğŒü‚¢‚Ä‚¢‚é‚©‚Ç‚¤‚©‚Ìƒtƒ‰ƒO
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒå³ã‚’å‘ã„ã¦ã„ã‚‹ã‹ã©ã†ã‹ã®ãƒ•ãƒ©ã‚°
     public bool isFacingRight { get; private set; } = true;
 
-    //ƒvƒŒƒCƒ„[‚Ìó‘Ô‚ğŠÇ—‚·‚é•Ï”
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®çŠ¶æ…‹ã‚’ç®¡ç†ã™ã‚‹å¤‰æ•°
     private PlayerState currentState = PlayerState.IDLE;
     private CommandButton commandBuffer = CommandButton.NONE;
     private float stickXBuffer = 0.0f;
@@ -62,18 +62,18 @@ public class FighterPlayer : MonoBehaviour
     private SpecialAttack specialAttack;
     public float moveSpeedMultiplier = 1.0f;
 
-    //ƒvƒŒƒCƒ„[‚ÌHP
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®HP
     public int currentHP { get; private set; }
     public float currentGage { get; private set; }
 
-    //ƒK[ƒh’†‚©‚Ç‚¤‚©‚Ìƒtƒ‰ƒO
+    //ã‚¬ãƒ¼ãƒ‰ä¸­ã‹ã©ã†ã‹ã®ãƒ•ãƒ©ã‚°
     private bool isGuarding = false;
-    //UŒ‚‚©‚Ç‚¤‚©‚Ìƒtƒ‰ƒO
+    //æ”»æ’ƒã‹ã©ã†ã‹ã®ãƒ•ãƒ©ã‚°
     public bool isAttacking { get; private set; }
 
-    //ƒAƒNƒVƒ‡ƒ“‚ğŠÇ—‚·‚éƒRƒ‹[ƒ`ƒ“
+    //ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’ç®¡ç†ã™ã‚‹ã‚³ãƒ«ãƒ¼ãƒãƒ³
     private Coroutine currentActionCoroutine = null;
-    //“Áê‹Z‚ğŠÇ—‚·‚éƒRƒ‹[ƒ`ƒ“
+    //ç‰¹æ®ŠæŠ€ã‚’ç®¡ç†ã™ã‚‹ã‚³ãƒ«ãƒ¼ãƒãƒ³
     public Coroutine specialAttackCoroutine = null;
 
     private Vector3 pendingPosition;
@@ -82,7 +82,7 @@ public class FighterPlayer : MonoBehaviour
 
     const float CLASH_PUSHBACK_DURATION = 0.1f;
 
-    //ƒvƒŒƒCƒ„[‚Ìó‘ÔŠÇ——p‚Ì—ñ‹“Œ^
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®çŠ¶æ…‹ç®¡ç†ç”¨ã®åˆ—æŒ™å‹
     public enum PlayerState
     {
         INITIALIZE,
@@ -93,7 +93,7 @@ public class FighterPlayer : MonoBehaviour
         RECOVERY
     }
 
-    //“ü—Í‚ğŠÇ——p‚Ì—ñ‹“Œ^
+    //å…¥åŠ›ã‚’ç®¡ç†ç”¨ã®åˆ—æŒ™å‹
     public enum CommandButton
     {
         NONE,
@@ -117,12 +117,12 @@ public class FighterPlayer : MonoBehaviour
         float distance = 0.0f;
         isAttacking = false;
 
-        //‘Šè‚Ì•û‚ª‹­‚¢‚«”ò‚Î‚µ
+        //ç›¸æ‰‹ã®æ–¹ãŒå¼·ã„å¹ãé£›ã°ã—
         distance = data.parryRange;
         ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
         if (animator != null) animator.ChangeAnimation("HIT", brendTime);
 
-        //Œã‚ë‚É‚«”ò‚Î‚·
+        //å¾Œã‚ã«å¹ãé£›ã°ã™
         if (distance > 0.0f)
         {
             float direction = (isFacingRight) ? -1.0f : 1.0f;
@@ -136,7 +136,7 @@ public class FighterPlayer : MonoBehaviour
 
 
     /// <summary>
-    /// ‘ŠE‚É‚æ‚éˆÚ“®ˆ—
+    /// ç›¸æ®ºã«ã‚ˆã‚‹ç§»å‹•å‡¦ç†
     /// </summary>
     public IEnumerator OffsetMove(float target,float duration)
     {
@@ -160,7 +160,7 @@ public class FighterPlayer : MonoBehaviour
         }
     }
 
-    //Šeƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½uŠÔ‚É‚Ì‚İŒÄ‚Î‚ê‚éƒƒ\ƒbƒh
+    //å„ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸç¬é–“ã«ã®ã¿å‘¼ã°ã‚Œã‚‹ãƒ¡ã‚½ãƒƒãƒ‰
     public void OnLightAttackInput(InputAction.CallbackContext context)
     {
         if (context.started) OnButtonInput(CommandButton.LIGHT_ATTACK);
@@ -178,7 +178,7 @@ public class FighterPlayer : MonoBehaviour
         if (context.canceled)
         {
             specialAttack.OnInputReleased();
-            Debug.Log("“Áê‹ZI—¹");
+            Debug.Log("ç‰¹æ®ŠæŠ€çµ‚äº†");
             return;
         }
         if (context.started)
@@ -199,7 +199,7 @@ public class FighterPlayer : MonoBehaviour
 
     void Start()
     {
-        //ƒtƒŒ[ƒ€ƒŒ[ƒg‚ğˆê’U‚±‚±‚Å60FPS‚ÉŒÅ’è‚·‚é
+        //ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆã‚’ä¸€æ—¦ã“ã“ã§60FPSã«å›ºå®šã™ã‚‹
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = 60;
 
@@ -249,14 +249,14 @@ public class FighterPlayer : MonoBehaviour
         Pushback();
     }
 
-    //ƒLƒƒƒ‰ƒNƒ^[‚ÌˆÚ“®
+    //ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®ç§»å‹•
     private void Move()
     {
         if (currentState != PlayerState.IDLE) return;
 
         if (UIAnimation.Instance.AnimeState == UIAnimation.AnimationState.Playing) return;
 
-        //ˆÚ“®•ûŒü
+        //ç§»å‹•æ–¹å‘
         float moveDirection = (moveInput.x > 0) ? 1.0f : (moveInput.x < 0) ? -1.0f : 0.0f;
         if (moveDirection == 0.0f)
         {
@@ -268,29 +268,29 @@ public class FighterPlayer : MonoBehaviour
         }
         float deltaX = moveDirection * moveSpeed * moveSpeedMultiplier * Time.deltaTime;
 
-        //Œ»İ‚ÌˆÊ’u‚©‚çAV‚µ‚¢À•W‚ğŒvZ
+        //ç¾åœ¨ã®ä½ç½®ã‹ã‚‰ã€æ–°ã—ã„åº§æ¨™ã‚’è¨ˆç®—
         Vector3 currentPos = transform.position;
         float newX = Mathf.Clamp(currentPos.x + deltaX, -xLimit, xLimit);
 
         pendingPosition = new Vector3(newX, currentPos.y, zPosition);
     }
 
-    //‰Ÿ‚µ–ß‚µ‚Ìˆ—
+    //æŠ¼ã—æˆ»ã—ã®å‡¦ç†
     private void Pushback()
     {
         if (opponent == null) return;
 
-        //ƒvƒŒƒCƒ„[“¯m‚Ì‹——£‚ğŒvZ
+        //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åŒå£«ã®è·é›¢ã‚’è¨ˆç®—
         float distanceX = opponent.position.x - transform.position.x;
 
         if (Mathf.Abs(distanceX) < pushbackDistance)
         {
-            //‚Ç‚Ì‚­‚ç‚¢‚ß‚è‚ñ‚Å‚¢‚é‚©
+            //ã©ã®ãã‚‰ã„ã‚ã‚Šè¾¼ã‚“ã§ã„ã‚‹ã‹
             float overlap = pushbackDistance - Mathf.Abs(distanceX);
-            //‰Ÿ‚µ–ß‚·•ûŒü‚ğŒˆ’è
+            //æŠ¼ã—æˆ»ã™æ–¹å‘ã‚’æ±ºå®š
             float direction = (distanceX > 0) ? -1.0f : 1.0f;
 
-            //‰Ÿ‚µ–ß‚·ˆÊ’u‚ğŒvZ
+            //æŠ¼ã—æˆ»ã™ä½ç½®ã‚’è¨ˆç®—
             Vector3 pos = transform.position;
             pos.x += direction * overlap;
             pos.x = Mathf.Clamp(pos.x, -xLimit, xLimit);
@@ -298,13 +298,13 @@ public class FighterPlayer : MonoBehaviour
         }
     }
 
-    //ƒXƒeƒBƒbƒN‚Ì“ü—Í‚ğó‚¯æ‚é
+    //ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®å…¥åŠ›ã‚’å—ã‘å–ã‚‹
     public void OnMove(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
     }
 
-    //ƒ{ƒ^ƒ““ü—Í‚ğó‚¯æ‚é
+    //ãƒœã‚¿ãƒ³å…¥åŠ›ã‚’å—ã‘å–ã‚‹
     public void OnButtonInput(CommandButton command)
     {
         if (command == CommandButton.NONE) return;
@@ -324,14 +324,14 @@ public class FighterPlayer : MonoBehaviour
             case PlayerState.ACTIVE:
                 break;
             case PlayerState.RECOVERY:
-                //ƒRƒ}ƒ“ƒh‚ğƒoƒbƒtƒ@ƒŠƒ“ƒO‚·‚é
+                //ã‚³ãƒãƒ³ãƒ‰ã‚’ãƒãƒƒãƒ•ã‚¡ãƒªãƒ³ã‚°ã™ã‚‹
                 commandBuffer = command;
                 stickXBuffer = moveInput.x;
                 break;
         }
     }
 
-    //‘ŠE‚Ì‚«”ò‚Î‚µ
+    //ç›¸æ®ºæ™‚ã®å¹ãé£›ã°ã—
     public void OnParried(CommandActionData data)
     {
         StopCurrentActionCoroutine();
@@ -345,7 +345,7 @@ public class FighterPlayer : MonoBehaviour
         {
             if (otherOffsetLevel == -1)
             {
-                //‘Šè‚Ì•û‚ª‹­‚¢‚«”ò‚Î‚µ
+                //ç›¸æ‰‹ã®æ–¹ãŒå¼·ã„å¹ãé£›ã°ã—
                 distance = parryRange;
                 EndGuard();
                 ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
@@ -356,11 +356,11 @@ public class FighterPlayer : MonoBehaviour
             }
             else
             {
-                //‚¢‚ë‚¢‚ë‰Šú‰»
+                //ã„ã‚ã„ã‚åˆæœŸåŒ–
                 currentState = PlayerState.IDLE;
-                //‚±‚±‚ÅUŒ‚”»’è‚ğ–³Œø‰»
+                //ã“ã“ã§æ”»æ’ƒåˆ¤å®šã‚’ç„¡åŠ¹åŒ–
                 if (hitBox != null) hitBox.enabled = false;
-                //ƒvƒŒƒCƒ„[©g‚ÌƒRƒ‰ƒCƒ_[‚ğ—LŒø‰»
+                //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼è‡ªèº«ã®ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã‚’æœ‰åŠ¹åŒ–
                 if (hurtBox != null) hurtBox.enabled = true;
                 EndGuard();
                 return;
@@ -370,51 +370,51 @@ public class FighterPlayer : MonoBehaviour
         {
             if (otherOffsetLevel != 4)
             {
-                //‘Šè‚Ì•û‚ª‹­‚¢‚«”ò‚Î‚µ
+                //ç›¸æ‰‹ã®æ–¹ãŒå¼·ã„å¹ãé£›ã°ã—
                 distance = parryRange;
                 ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
             }
             else
             {
-                //‚¢‚ë‚¢‚ë‰Šú‰»
+                //ã„ã‚ã„ã‚åˆæœŸåŒ–
                 currentState = PlayerState.IDLE;
-                //‚±‚±‚ÅUŒ‚”»’è‚ğ–³Œø‰»
+                //ã“ã“ã§æ”»æ’ƒåˆ¤å®šã‚’ç„¡åŠ¹åŒ–
                 if (hitBox != null) hitBox.enabled = false;
-                //ƒvƒŒƒCƒ„[©g‚ÌƒRƒ‰ƒCƒ_[‚ğ—LŒø‰»
+                //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼è‡ªèº«ã®ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã‚’æœ‰åŠ¹åŒ–
                 if (hurtBox != null) hurtBox.enabled = true;
                 return;
             }
         }
         else
         {
-            //‚±‚±‚Åˆê’è‹——£‚«”ò‚Î‚·ˆ—
+            //ã“ã“ã§ä¸€å®šè·é›¢å¹ãé£›ã°ã™å‡¦ç†
             if (otherOffsetLevel == currentActionData.offsetLevel)
             {
                 distance = parryRange * 0.5f;
                 //distance = 0.5f;
                 ExecuteCommand(CommandButton.HALF_OFFSET, 0.0f);
 
-                Debug.Log("ŒİŠp‘ŠE");
+                Debug.Log("äº’è§’ç›¸æ®º");
             }
             else if (otherOffsetLevel > currentActionData.offsetLevel)
             {
-                //‘Šè‚Ì•û‚ª‹­‚¢‚«”ò‚Î‚µ
+                //ç›¸æ‰‹ã®æ–¹ãŒå¼·ã„å¹ãé£›ã°ã—
                 distance = parryRange;
                 ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
             }
             else
             {
-                //‚¢‚ë‚¢‚ë‰Šú‰»
+                //ã„ã‚ã„ã‚åˆæœŸåŒ–
                 currentState = PlayerState.IDLE;
-                //‚±‚±‚ÅUŒ‚”»’è‚ğ–³Œø‰»
+                //ã“ã“ã§æ”»æ’ƒåˆ¤å®šã‚’ç„¡åŠ¹åŒ–
                 if (hitBox != null) hitBox.enabled = false;
-                //ƒvƒŒƒCƒ„[©g‚ÌƒRƒ‰ƒCƒ_[‚ğ—LŒø‰»
+                //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼è‡ªèº«ã®ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã‚’æœ‰åŠ¹åŒ–
                 if (hurtBox != null) hurtBox.enabled = true;
                 return;
             }
         }
 
-        //Œã‚ë‚É‚«”ò‚Î‚·
+        //å¾Œã‚ã«å¹ãé£›ã°ã™
         if (distance > 0.0f)
         {
             float direction = (isFacingRight) ? -1.0f : 1.0f;
@@ -426,11 +426,11 @@ public class FighterPlayer : MonoBehaviour
         }
     }
 
-    //ƒRƒ}ƒ“ƒh‚É‰‚¶‚ÄƒAƒNƒVƒ‡ƒ“‚ğÀs‚·‚é
+    //ã‚³ãƒãƒ³ãƒ‰ã«å¿œã˜ã¦ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œã™ã‚‹
     private void ExecuteCommand(CommandButton command, float stickInputX)
     {
         bool isFrontInput = (stickInputX > 0 && isFacingRight) || (stickInputX < 0 && !isFacingRight);
-        //ƒRƒ}ƒ“ƒh‚É‰‚¶‚ÄƒAƒNƒVƒ‡ƒ“ƒf[ƒ^‚ğæ“¾‚·‚é
+        //ã‚³ãƒãƒ³ãƒ‰ã«å¿œã˜ã¦ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹
         switch (command)
         {
             case CommandButton.LIGHT_ATTACK:
@@ -461,72 +461,72 @@ public class FighterPlayer : MonoBehaviour
                 break;
         }
 
-        //Œ»İ‚ÌƒAƒNƒVƒ‡ƒ“‚ªÀs’†‚Å‚ ‚ê‚Î’â~
+        //ç¾åœ¨ã®ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ãŒå®Ÿè¡Œä¸­ã§ã‚ã‚Œã°åœæ­¢
         StopCurrentActionCoroutine();
-        //ƒAƒNƒVƒ‡ƒ“‚ğÀs‚·‚éƒRƒ‹[ƒ`ƒ“‚ğŠJn
+        //ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œã™ã‚‹ã‚³ãƒ«ãƒ¼ãƒãƒ³ã‚’é–‹å§‹
         currentActionCoroutine = StartCoroutine(ActionRoutine());
     }
 
-    //ƒAƒNƒVƒ‡ƒ“‚ÌŠeƒtƒF[ƒY‚ğŠÇ—‚·‚éƒRƒ‹[ƒ`ƒ“
+    //ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã®å„ãƒ•ã‚§ãƒ¼ã‚ºã‚’ç®¡ç†ã™ã‚‹ã‚³ãƒ«ãƒ¼ãƒãƒ³
     private IEnumerator ActionRoutine()
     {
-        //ƒRƒ}ƒ“ƒh‚Ì“ü—Íó‘Ô‚É‚·‚é
+        //ã‚³ãƒãƒ³ãƒ‰ã®å…¥åŠ›çŠ¶æ…‹ã«ã™ã‚‹
         Startup();
 
         if (currentActionData.offsetStartFrame != 0)
         {
-            //ƒIƒtƒZƒbƒgŠJn‚Ü‚Å‚ÌƒtƒŒ[ƒ€”‚©‚ç‘¬“x‚ğ•ÏX
+            //ã‚ªãƒ•ã‚»ãƒƒãƒˆé–‹å§‹ã¾ã§ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã‹ã‚‰é€Ÿåº¦ã‚’å¤‰æ›´
             //animator.ChangeAnimationSpeed(currentActionData.offsetStartFrame);
-            //‘ŠE”»’è¶¬‚Ü‚Å‘Ò‹@
+            //ç›¸æ®ºåˆ¤å®šç”Ÿæˆã¾ã§å¾…æ©Ÿ
             yield return WaitForFrames(currentActionData.offsetStartFrame);
         }
 
-        //‘ŠE”»’è¶¬’†‚Ìó‘Ô‚É‚·‚é
-        Offset();
-
         if (currentActionData.actionStartFrame != 0)
         {
-            //ƒAƒNƒVƒ‡ƒ“ŠJn‚Ü‚Å‚ÌƒtƒŒ[ƒ€”‚©‚ç‘¬“x‚ğ•ÏX
+            //ç›¸æ®ºåˆ¤å®šç”Ÿæˆä¸­ã®çŠ¶æ…‹ã«ã™ã‚‹
+            Offset();
+
+            //ã‚¢ã‚¯ã‚·ãƒ§ãƒ³é–‹å§‹ã¾ã§ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã‹ã‚‰é€Ÿåº¦ã‚’å¤‰æ›´
             //animator.ChangeAnimationSpeed(currentActionData.actionStartFrame);
-            //ÀÛ‚ÌƒAƒNƒVƒ‡ƒ“‚ª”­¶‚·‚é‚Ü‚Å‘Ò‹@
+            //å®Ÿéš›ã®ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ãŒç™ºç”Ÿã™ã‚‹ã¾ã§å¾…æ©Ÿ
             yield return WaitForFrames(currentActionData.actionStartFrame);
         }
 
-        //ƒAƒNƒVƒ‡ƒ“”­¶ó‘Ô‚É‚·‚é
-        Active();
-
         if (currentActionData.activeFrame != 0)
         {
-            //ƒAƒNƒVƒ‡ƒ“—LŒø‚ÈƒtƒŒ[ƒ€”‚©‚ç‘¬“x‚ğ•ÏX
+            //ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ç™ºç”ŸçŠ¶æ…‹ã«ã™ã‚‹
+            Active();
+
+            //ã‚¢ã‚¯ã‚·ãƒ§ãƒ³æœ‰åŠ¹ãªãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã‹ã‚‰é€Ÿåº¦ã‚’å¤‰æ›´
             //animator.ChangeAnimationSpeed(currentActionData.activeFrame);
-            //ƒAƒNƒVƒ‡ƒ“‚ª—LŒø‚ÈŠÔ‘Ò‹@
+            //ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ãŒæœ‰åŠ¹ãªé–“å¾…æ©Ÿ
             yield return WaitForFrames(currentActionData.activeFrame);
         }
 
-        //d’¼ó‘Ô‚É‚·‚é
-        Recovery();
-
         if (currentActionData.recoveryFrame != 0)
         {
-            //d’¼I—¹‚Ü‚Å‚ÌƒtƒŒ[ƒ€”‚©‚ç‘¬“x‚ğ•ÏX
+            //ç¡¬ç›´çŠ¶æ…‹ã«ã™ã‚‹
+            Recovery();
+
+            //ç¡¬ç›´çµ‚äº†ã¾ã§ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã‹ã‚‰é€Ÿåº¦ã‚’å¤‰æ›´
             //animator.ChangeAnimationSpeed(currentActionData.recoveryFrame);
-            //d’¼I—¹‚Ü‚Å‘Ò‹@
+            //ç¡¬ç›´çµ‚äº†ã¾ã§å¾…æ©Ÿ
             yield return WaitForFrames(currentActionData.recoveryFrame);
         }
 
-        //d’¼I—¹‚Ìˆ—Às
+        //ç¡¬ç›´çµ‚äº†æ™‚ã®å‡¦ç†å®Ÿè¡Œ
         OnRecoveryEnd();
     }
 
-    //w’è‚µ‚½ƒtƒŒ[ƒ€”‚¾‚¯‘Ò‹@‚·‚éƒRƒ‹[ƒ`ƒ“
+    //æŒ‡å®šã—ãŸãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã ã‘å¾…æ©Ÿã™ã‚‹ã‚³ãƒ«ãƒ¼ãƒãƒ³
     private IEnumerator WaitForFrames(int frameCount)
     {
-        //ƒtƒŒ[ƒ€”‚ª0ˆÈ‰º‚Ìê‡‚Í‘Ò‹@‚¹‚¸‚ÉI—¹
+        //ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ãŒ0ä»¥ä¸‹ã®å ´åˆã¯å¾…æ©Ÿã›ãšã«çµ‚äº†
         if (frameCount <= 0) yield break;
 
         float duration = frameCount / Time.timeScale;
 
-        //w’è‚µ‚½ƒtƒŒ[ƒ€”‚¾‚¯‘Ò‹@
+        //æŒ‡å®šã—ãŸãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã ã‘å¾…æ©Ÿ
         for (int i = 0; i < (int)duration; i++)
         {
             yield return null;
@@ -535,40 +535,45 @@ public class FighterPlayer : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒRƒ}ƒ“ƒh“ü—Íó‘Ô‚É•ÏX
+    /// ã‚³ãƒãƒ³ãƒ‰å…¥åŠ›çŠ¶æ…‹ã«å¤‰æ›´
     /// </summary>
     public void Startup()
     {
         currentState = PlayerState.STARTUP;
         Debug.Log($"Action Start: {currentActionData.actionName}");
+
+        ////æ”»æ’ƒåˆ¤å®šã‚’ç„¡åŠ¹åŒ–
+        //if (hitBox != null) hitBox.enabled = false;
+        ////ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼è‡ªèº«ã®ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã‚’æœ‰åŠ¹åŒ–
+        //if (hurtBox != null) hurtBox.enabled = true;
     }
 
     /// <summary>
-    /// ‘ŠE”­¶
+    /// ç›¸æ®ºç™ºç”Ÿ
     /// </summary>
     public void Offset()
     {
         currentState = PlayerState.OFFSET;
         Debug.Log($"Offset Start: {currentActionData.actionName}");
-        //‚±‚±‚Å‘ŠE—p”»’è‚ğ—LŒø‰»EˆÊ’u•ÏX
+        //ã“ã“ã§ç›¸æ®ºç”¨åˆ¤å®šã‚’æœ‰åŠ¹åŒ–ãƒ»ä½ç½®å¤‰æ›´
         if (hitBox != null)
         {
             hitBox.enabled = true;
             hitBox.size = new Vector2(currentActionData.offsetReach, hitBox.size.y);
             hitBox.offset = new Vector2(currentActionData.offsetReach / 2.0f, hitBox.offset.y);
         }
-        //ƒvƒŒƒCƒ„[©g‚ÌƒRƒ‰ƒCƒ_[‚ğ–³Œø‰»
+        //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼è‡ªèº«ã®ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã‚’ç„¡åŠ¹åŒ–
         if (hurtBox != null) hurtBox.enabled = false;
     }
 
     /// <summary>
-    /// ƒAƒNƒVƒ‡ƒ“Às
+    /// ã‚¢ã‚¯ã‚·ãƒ§ãƒ³å®Ÿè¡Œ
     /// </summary>
     public void Active()
     {
         currentState = PlayerState.ACTIVE;
         Debug.Log($"Action Active: {currentActionData.actionName}");
-        //‚±‚±‚ÅUŒ‚”»’è‚ğ—LŒø‰»EˆÊ’u•ÏX
+        //ã“ã“ã§æ”»æ’ƒåˆ¤å®šã‚’æœ‰åŠ¹åŒ–ãƒ»ä½ç½®å¤‰æ›´
         if (hitBox != null)
         {
             hitBox.enabled = false;
@@ -580,7 +585,7 @@ public class FighterPlayer : MonoBehaviour
     }
 
     /// <summary>
-    /// d’¼”­¶
+    /// ç¡¬ç›´ç™ºç”Ÿ
     /// </summary>
     public void Recovery()
     {
@@ -590,14 +595,14 @@ public class FighterPlayer : MonoBehaviour
         currentActionData.offsetLevel = 0;
 
         isAttacking = false;
-        //‚±‚±‚ÅUŒ‚”»’è‚ğ–³Œø‰»
+        //ã“ã“ã§æ”»æ’ƒåˆ¤å®šã‚’ç„¡åŠ¹åŒ–
         if (hitBox != null) hitBox.enabled = false;
-        //ƒvƒŒƒCƒ„[©g‚ÌƒRƒ‰ƒCƒ_[‚ğ—LŒø‰»
+        //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼è‡ªèº«ã®ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã‚’æœ‰åŠ¹åŒ–
         if (hurtBox != null) hurtBox.enabled = true;
     }
 
     /// <summary>
-    /// d’¼I—¹
+    /// ç¡¬ç›´çµ‚äº†
     /// </summary>
     public void OnRecoveryEnd()
     {
@@ -609,7 +614,7 @@ public class FighterPlayer : MonoBehaviour
             return;
         }
         Idle();
-        //ƒAƒjƒ[ƒVƒ‡ƒ“‚ğ‘Ò‹@ó‘Ô‚É–ß‚·
+        //ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å¾…æ©ŸçŠ¶æ…‹ã«æˆ»ã™
         animator.ChangeAnimation("IDLE", brendTime);
     }
 
@@ -621,22 +626,22 @@ public class FighterPlayer : MonoBehaviour
         if (hurtBox != null) hurtBox.enabled = true;
     }
 
-    //ƒK[ƒhŠJn‚Ìˆ—
+    //ã‚¬ãƒ¼ãƒ‰é–‹å§‹æ™‚ã®å‡¦ç†
     private void StartGuard()
     {
         if (isGuarding) return;
-        //ƒQ[ƒW‚ª‘«‚è‚Ä‚¢‚È‚¯‚ê‚ÎƒK[ƒh‚Å‚«‚È‚¢
+        //ã‚²ãƒ¼ã‚¸ãŒè¶³ã‚Šã¦ã„ãªã‘ã‚Œã°ã‚¬ãƒ¼ãƒ‰ã§ããªã„
         if (currentGage < guardGageConsumptionOnStart) return;
 
-        //‘¼‚ÌƒAƒNƒVƒ‡ƒ“‚ªÀs‚³‚ê‚Ä‚¢‚éê‡‚Í’â~
+        //ä»–ã®ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ãŒå®Ÿè¡Œã•ã‚Œã¦ã„ã‚‹å ´åˆã¯åœæ­¢
         StopCurrentActionCoroutine();
 
-        //©g‚Ì”»’è‚ğ–³Œø‰»
+        //è‡ªèº«ã®åˆ¤å®šã‚’ç„¡åŠ¹åŒ–
         hurtBox.enabled = false;
-        //‚±‚±‚ÅUŒ‚”»’è‚ğ–³Œø‰»
+        //ã“ã“ã§æ”»æ’ƒåˆ¤å®šã‚’ç„¡åŠ¹åŒ–
         if (hitBox != null) hitBox.enabled = true;
 
-        //‚±‚±‚Å‘ŠE—p”»’è‚ğ—LŒø‰»EˆÊ’u•ÏX
+        //ã“ã“ã§ç›¸æ®ºç”¨åˆ¤å®šã‚’æœ‰åŠ¹åŒ–ãƒ»ä½ç½®å¤‰æ›´
         if (hitBox != null)
         {
             hitBox.enabled = true;
@@ -648,19 +653,19 @@ public class FighterPlayer : MonoBehaviour
         isGuarding = true;
         isAttacking = false;
         currentState = PlayerState.STARTUP;
-        //ƒK[ƒh‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶
+        //ã‚¬ãƒ¼ãƒ‰ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿ
         if (animator != null) animator.ChangeAnimation("GUARD_START", brendTime);
         partocleManger.StartGuard(transform.position.x);
     }
 
-    //ƒK[ƒh’†‚ÌƒAƒbƒvƒf[ƒg
+    //ã‚¬ãƒ¼ãƒ‰ä¸­ã®ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆ
     private void UpdateGuard()
     {
         if (!isGuarding) return;
 
         if (animator != null) animator.ChangeAnimation("GUARD_HOLD", brendTime);
 
-        //ƒK[ƒh’†‚ÌƒQ[ƒWÁ”ï
+        //ã‚¬ãƒ¼ãƒ‰ä¸­ã®ã‚²ãƒ¼ã‚¸æ¶ˆè²»
         currentGage -= guardGageConsumptionPerSecond * Time.deltaTime;
         if (currentGage <= 0)
         {
@@ -669,19 +674,19 @@ public class FighterPlayer : MonoBehaviour
         }
     }
 
-    //ƒK[ƒhI—¹‚Ìˆ—
+    //ã‚¬ãƒ¼ãƒ‰çµ‚äº†æ™‚ã®å‡¦ç†
     private void EndGuard()
     {
         if (!isGuarding) return;
 
-        //©g‚Ì”»’è‚ğ—LŒø‰»
+        //è‡ªèº«ã®åˆ¤å®šã‚’æœ‰åŠ¹åŒ–
         hurtBox.enabled = true;
 
         isGuarding = false;
 
         if (animator != null) animator.ChangeAnimation("GUARD_END", brendTime);
 
-        //ƒK[ƒhŒã‚Ìd’¼‚ğŠJn
+        //ã‚¬ãƒ¼ãƒ‰å¾Œã®ç¡¬ç›´ã‚’é–‹å§‹
         loader.GetActionData("GUARD", out currentActionData);
         currentActionCoroutine = StartCoroutine(ActionRoutine());
 
@@ -692,21 +697,21 @@ public class FighterPlayer : MonoBehaviour
 
     private void StartSpecialAttack()
     {
-        //ƒQ[ƒW‚ª‘«‚è‚Ä‚¢‚È‚¯‚ê‚Î”­“®‚Å‚«‚È‚¢
+        //ã‚²ãƒ¼ã‚¸ãŒè¶³ã‚Šã¦ã„ãªã‘ã‚Œã°ç™ºå‹•ã§ããªã„
         if (currentGage < specialAttackConsumption) return;
         currentGage -= specialAttackConsumption;
 
-        Debug.Log($"Œ»İ‚ÌƒQ[ƒWF{currentGage}AÁ”ïƒQ[ƒWF{specialAttackConsumption}");
+        Debug.Log($"ç¾åœ¨ã®ã‚²ãƒ¼ã‚¸ï¼š{currentGage}ã€æ¶ˆè²»ã‚²ãƒ¼ã‚¸ï¼š{specialAttackConsumption}");
 
-        //Œ»İ‚ÌƒAƒNƒVƒ‡ƒ“‚ªÀs’†‚Å‚ ‚ê‚Î’â~
+        //ç¾åœ¨ã®ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ãŒå®Ÿè¡Œä¸­ã§ã‚ã‚Œã°åœæ­¢
         StopCurrentActionCoroutine();
 
-        //“Áê‹Z‚ğÀs
+        //ç‰¹æ®ŠæŠ€ã‚’å®Ÿè¡Œ
         specialAttack.Execute();
 
     }
 
-    //‘Šè‚ÌˆÊ’u‚ğİ’è‚·‚é
+    //ç›¸æ‰‹ã®ä½ç½®ã‚’è¨­å®šã™ã‚‹
     public void SetOpponent(Transform target)
     {
         opponent = target;
@@ -715,27 +720,27 @@ public class FighterPlayer : MonoBehaviour
         Flip();
     }
 
-    //‘Šè‚ÌˆÊ’u‚É‰‚¶‚ÄƒLƒƒƒ‰ƒNƒ^[‚ÌŒü‚«‚ğ•ÏX
+    //ç›¸æ‰‹ã®ä½ç½®ã«å¿œã˜ã¦ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®å‘ãã‚’å¤‰æ›´
     private void Flip()
     {
-        //‘Šè‚ÌˆÊ’u‚ª©•ª‚ÌˆÊ’u‚æ‚è‰E‘¤‚É‚ ‚éê‡‚Í‰EŒü‚«A¶‘¤‚É‚ ‚éê‡‚Í¶Œü‚«
+        //ç›¸æ‰‹ã®ä½ç½®ãŒè‡ªåˆ†ã®ä½ç½®ã‚ˆã‚Šå³å´ã«ã‚ã‚‹å ´åˆã¯å³å‘ãã€å·¦å´ã«ã‚ã‚‹å ´åˆã¯å·¦å‘ã
         if (opponent != null)
         {
             Vector3 directionToOpponent = opponent.position - transform.position;
             if (directionToOpponent.x > 0)
             {
-                transform.rotation = Quaternion.Euler(0, 180, 0); // Y²‚ğ180“x‰ñ“]‚³‚¹‚é
+                transform.rotation = Quaternion.Euler(0, 180, 0); // Yè»¸ã‚’180åº¦å›è»¢ã•ã›ã‚‹
                 isFacingRight = true;
             }
             else if (directionToOpponent.x < 0)
             {
-                transform.rotation = Quaternion.Euler(0, 0, 0); // Y²‚ğ0“x‰ñ“]‚³‚¹‚é
+                transform.rotation = Quaternion.Euler(0, 0, 0); // Yè»¸ã‚’0åº¦å›è»¢ã•ã›ã‚‹
                 isFacingRight = false;
             }
         }
     }
 
-    //ƒRƒ‹[ƒ`ƒ“‚ğ’â~‚·‚éŠÖ”
+    //ã‚³ãƒ«ãƒ¼ãƒãƒ³ã‚’åœæ­¢ã™ã‚‹é–¢æ•°
     private void StopCurrentActionCoroutine()
     {
         if (currentActionCoroutine != null)
