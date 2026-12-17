@@ -540,7 +540,7 @@ public class FighterPlayer : MonoBehaviour
     public void Startup()
     {
         currentState = PlayerState.STARTUP;
-        Debug.Log($"Action Start: {currentActionData.actionName}");
+        Debug.Log($"コマンド受付: {currentActionData.actionName}");
 
         ////攻撃判定を無効化
         //if (hitBox != null) hitBox.enabled = false;
@@ -554,7 +554,7 @@ public class FighterPlayer : MonoBehaviour
     public void Offset()
     {
         currentState = PlayerState.OFFSET;
-        Debug.Log($"Offset Start: {currentActionData.actionName}");
+        Debug.Log($"相殺発生　　: {currentActionData.actionName}");
         //ここで相殺用判定を有効化・位置変更
         if (hitBox != null)
         {
@@ -572,7 +572,7 @@ public class FighterPlayer : MonoBehaviour
     public void Active()
     {
         currentState = PlayerState.ACTIVE;
-        Debug.Log($"Action Active: {currentActionData.actionName}");
+        Debug.Log($"攻撃発生　　: {currentActionData.actionName}");
         //ここで攻撃判定を有効化・位置変更
         if (hitBox != null)
         {
@@ -590,7 +590,7 @@ public class FighterPlayer : MonoBehaviour
     public void Recovery()
     {
         currentState = PlayerState.RECOVERY;
-        Debug.Log($"Recovery Start: {currentActionData.actionName}");
+        Debug.Log($"硬直開始　　: {currentActionData.actionName}");
 
         currentActionData.offsetLevel = 0;
 
@@ -606,13 +606,16 @@ public class FighterPlayer : MonoBehaviour
     /// </summary>
     public void OnRecoveryEnd()
     {
-        Debug.Log($"Recovery End: {currentActionData.actionName}");
         if (commandBuffer != CommandButton.NONE)
         {
+            Debug.Log($"先行入力　　: {commandBuffer}");
+
             ExecuteCommand(commandBuffer, stickXBuffer);
             commandBuffer = CommandButton.NONE;
             return;
         }
+
+        Debug.Log($"硬直終了　　: {currentActionData.actionName}");
         Idle();
         //アニメーションを待機状態に戻す
         animator.ChangeAnimation("IDLE", brendTime);

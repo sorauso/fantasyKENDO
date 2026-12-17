@@ -24,27 +24,27 @@ public class HitBoxController : MonoBehaviour
         currentOther = other;
     }
 
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if(hasTriggered)
+        {
+            Debug.Log("接触中");
+        }
+    }
+
     void LateUpdate()
     {
         if (!hasTriggered) return;
 
-        if (HitStopManager.Instance.IsStopping)
-        {
-            Debug.Log("a");
-            return;
-        }
+        //if (HitStopManager.Instance.IsStopping)
+        //{
+        //    Debug.Log("a");
+        //    return;
+        //}
 
         FighterPlayer otherPlayer = currentOther.GetComponentInParent<FighterPlayer>();
-        if (otherPlayer == null)
-        {
-            Debug.Log("b");
-            return;
-        }
-        if (otherPlayer == ownerPlayer)
-        {
-            Debug.Log("c");
-            return;
-        }
+        if (otherPlayer == null) return;
+        if (otherPlayer == ownerPlayer) return;
 
         hasTriggered = false;
 
@@ -95,7 +95,9 @@ public class HitBoxController : MonoBehaviour
             otherPlayer.TakeDamage(ownerPlayer.currentActionData);
             otherPlayer.GetPartocleManger().PlayHitParticle(otherPlayer.transform.position.x, false);
         }
-
-
+        else
+        {
+            Debug.Log("当たり判定：例外");
+        }
     }
 }

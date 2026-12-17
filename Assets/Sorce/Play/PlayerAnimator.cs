@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -54,6 +55,12 @@ public class PlayerAnimator : MonoBehaviour
         if (animator == null) return;
 
         if (animationFrame <= 0) return;
+
+        if(animationFrame == baseFrame)
+        {
+            animator.SetFloat(HashSpeed, 1.0f);
+            return;
+        }
 
         float rate = baseFrame / animationFrame;
         float speed = 1.0f * rate;
