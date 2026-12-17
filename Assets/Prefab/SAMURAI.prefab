@@ -24865,8 +24865,8 @@ MonoBehaviour:
   xLimit: 10
   MAX_HP: 3
   MAX_GAGE: 100
-  guardGageConsumptionOnStart: 5
-  guardGageConsumptionPerSecond: 1
+  guardGageConsumptionOnStart: 2
+  guardGageConsumptionPerSecond: 5
   specialAttackConsumption: 10
   pushbackDistance: 1
   hitBox: {fileID: 3803485530696218632}
