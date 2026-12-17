@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using static UnityEngine.UI.GridLayoutGroup;
 
 public class HitBoxController : MonoBehaviour
@@ -15,7 +15,7 @@ public class HitBoxController : MonoBehaviour
     void Start()
     {
         if (ownerPlayer == null) ownerPlayer = GetComponentInParent<FighterPlayer>();
-        Debug.Log("ƒI[ƒi[İ’è");
+        Debug.Log("ã‚ªãƒ¼ãƒŠãƒ¼è¨­å®š");
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -27,7 +27,6 @@ public class HitBoxController : MonoBehaviour
     void LateUpdate()
     {
         if (!hasTriggered) return;
-        hasTriggered = false;
 
         if (HitStopManager.Instance.IsStopping) return;
 
@@ -35,11 +34,13 @@ public class HitBoxController : MonoBehaviour
         if (otherPlayer == null) return;
         if (otherPlayer == ownerPlayer) return;
 
-        //UŒ‚“¯m‚ÌÚG
+        hasTriggered = false;
+
+        //æ”»æ’ƒåŒå£«ã®æ¥è§¦
         if (currentOther.CompareTag("HitBox"))
         {
 
-            Debug.Log("UŒ‚‘ŠE");
+            Debug.Log("æ”»æ’ƒç›¸æ®º");
             CommandActionData ownerActionData = new CommandActionData();
             CommandActionData otherActionData = new CommandActionData();
             ownerActionData = ownerPlayer.currentActionData.Copy();
@@ -71,14 +72,14 @@ public class HitBoxController : MonoBehaviour
             ownerPlayer.GetPartocleManger().PlayEffect(otherOffsetLevel, ownerOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, ownerPlayer.isFacingRight);
             ownerPlayer.GetPartocleManger().EndSpethal();
         }
-        //‘Šè©g‚ÉÚG
+        //ç›¸æ‰‹è‡ªèº«ã«æ¥è§¦
         else if (currentOther.CompareTag("HurtBox"))
         {
             if (!ownerPlayer.isAttacking) return;
 
             HitStopManager.Instance.TriggerSlow(0.5f);
 
-            Debug.Log("UŒ‚ƒqƒbƒg");
+            Debug.Log("æ”»æ’ƒãƒ’ãƒƒãƒˆ");
             otherPlayer.TakeDamage(ownerPlayer.currentActionData);
             otherPlayer.GetPartocleManger().PlayHitParticle(otherPlayer.transform.position.x, false);
         }
