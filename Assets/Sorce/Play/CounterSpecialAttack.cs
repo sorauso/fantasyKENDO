@@ -19,6 +19,7 @@ public class CounterSpecialAttack : SpecialAttack
         data.offsetLevel = 5;
         data.offsetReach = offsetReach;
         data.recoveryFrame = whiffRecoveryFrames;
+        owner.currentActionData = data;
 
         owner.GetPartocleManger().StartSpethal(owner.gameObject.transform.position.x);
 
@@ -26,7 +27,6 @@ public class CounterSpecialAttack : SpecialAttack
         currentCoroutine = StartCoroutine(CounterRoutine());
         owner.specialAttackCoroutine = currentCoroutine;
 
-        owner.currentActionData = data;
 
        
        
