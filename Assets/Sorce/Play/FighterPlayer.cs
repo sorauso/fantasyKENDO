@@ -476,7 +476,7 @@ public class FighterPlayer : MonoBehaviour
         if (currentActionData.offsetStartFrame != 0)
         {
             //オフセット開始までのフレーム数から速度を変更
-            //animator.ChangeAnimationSpeed(currentActionData.offsetStartFrame);
+            animator.ChangeAnimationSpeed(currentActionData.offsetStartFrame);
             //相殺判定生成まで待機
             yield return WaitForFrames(currentActionData.offsetStartFrame);
         }
@@ -487,7 +487,7 @@ public class FighterPlayer : MonoBehaviour
             Offset();
 
             //アクション開始までのフレーム数から速度を変更
-            //animator.ChangeAnimationSpeed(currentActionData.actionStartFrame);
+            animator.ChangeAnimationSpeed(currentActionData.actionStartFrame);
             //実際のアクションが発生するまで待機
             yield return WaitForFrames(currentActionData.actionStartFrame);
         }
@@ -498,7 +498,7 @@ public class FighterPlayer : MonoBehaviour
             Active();
 
             //アクション有効なフレーム数から速度を変更
-            //animator.ChangeAnimationSpeed(currentActionData.activeFrame);
+            animator.ChangeAnimationSpeed(currentActionData.activeFrame);
             //アクションが有効な間待機
             yield return WaitForFrames(currentActionData.activeFrame);
         }
@@ -509,7 +509,7 @@ public class FighterPlayer : MonoBehaviour
             Recovery();
 
             //硬直終了までのフレーム数から速度を変更
-            //animator.ChangeAnimationSpeed(currentActionData.recoveryFrame);
+            animator.ChangeAnimationSpeed(currentActionData.recoveryFrame);
             //硬直終了まで待機
             yield return WaitForFrames(currentActionData.recoveryFrame);
         }
@@ -546,6 +546,12 @@ public class FighterPlayer : MonoBehaviour
         //if (hitBox != null) hitBox.enabled = false;
         ////プレイヤー自身のコライダーを有効化
         //if (hurtBox != null) hurtBox.enabled = true;
+    }
+
+    //仮ゆるして
+    public void SetHitBox(bool state)
+    {
+        hitBox.enabled = state;
     }
 
     /// <summary>

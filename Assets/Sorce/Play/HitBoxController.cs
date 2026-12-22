@@ -89,6 +89,8 @@ public class HitBoxController : MonoBehaviour
         {
             if (!ownerPlayer.isAttacking) return;
 
+            ownerPlayer.SetHitBox(false);
+
             HitStopManager.Instance.TriggerSlow(0.5f);
 
             Debug.Log("攻撃ヒット");
