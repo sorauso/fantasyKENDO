@@ -122,7 +122,7 @@ ModelImporter:
       takeName: "\u30A2\u30FC\u30DE\u30C1\u30E5\u30A2.003|FrontLight"
       internalID: 422743537530602897
       firstFrame: 0
-      lastFrame: 32
+      lastFrame: 240
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -151,7 +151,7 @@ ModelImporter:
       takeName: "\u30A2\u30FC\u30DE\u30C1\u30E5\u30A2.003|FrontMedium"
       internalID: -1311940026260588576
       firstFrame: 0
-      lastFrame: 56
+      lastFrame: 240
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -267,7 +267,7 @@ ModelImporter:
       takeName: "\u30A2\u30FC\u30DE\u30C1\u30E5\u30A2.003|Heavy"
       internalID: 6778769566273566873
       firstFrame: 0
-      lastFrame: 56
+      lastFrame: 240
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -325,7 +325,7 @@ ModelImporter:
       takeName: "\u30A2\u30FC\u30DE\u30C1\u30E5\u30A2.003|Light"
       internalID: -3625573989295225235
       firstFrame: 0
-      lastFrame: 26
+      lastFrame: 240
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -354,7 +354,7 @@ ModelImporter:
       takeName: "\u30A2\u30FC\u30DE\u30C1\u30E5\u30A2.003|Medium"
       internalID: -5661335581937116232
       firstFrame: 0
-      lastFrame: 46
+      lastFrame: 240
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
