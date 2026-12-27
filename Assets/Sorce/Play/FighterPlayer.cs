@@ -349,10 +349,12 @@ public class FighterPlayer : MonoBehaviour
                 distance = parryRange;
                 EndGuard();
                 ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
+
+                Debug.Log("ガード vs 前弱");
             }
             else if (otherOffsetLevel == 4)
             {
-                return;
+                Debug.Log("ガード vs ガード");
             }
             else
             {
@@ -363,6 +365,8 @@ public class FighterPlayer : MonoBehaviour
                 //プレイヤー自身のコライダーを有効化
                 if (hurtBox != null) hurtBox.enabled = true;
                 EndGuard();
+
+                Debug.Log("ガード vs その他");
                 return;
             }
         }
@@ -373,6 +377,8 @@ public class FighterPlayer : MonoBehaviour
                 //相手の方が強い吹き飛ばし
                 distance = parryRange;
                 ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
+
+                Debug.Log("前弱 vs その他");
             }
             else
             {
@@ -382,6 +388,8 @@ public class FighterPlayer : MonoBehaviour
                 if (hitBox != null) hitBox.enabled = false;
                 //プレイヤー自身のコライダーを有効化
                 if (hurtBox != null) hurtBox.enabled = true;
+
+                Debug.Log("前弱 vs ガード");
                 return;
             }
         }
@@ -392,15 +400,18 @@ public class FighterPlayer : MonoBehaviour
             {
                 distance = parryRange * 0.5f;
                 //distance = 0.5f;
+                //ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
                 ExecuteCommand(CommandButton.HALF_OFFSET, 0.0f);
 
-                Debug.Log("互角相殺");
+                Debug.Log("vs その他 互角");
             }
             else if (otherOffsetLevel > currentActionData.offsetLevel)
             {
                 //相手の方が強い吹き飛ばし
                 distance = parryRange;
                 ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
+
+                Debug.Log("vs その他 負け");
             }
             else
             {
@@ -410,6 +421,8 @@ public class FighterPlayer : MonoBehaviour
                 if (hitBox != null) hitBox.enabled = false;
                 //プレイヤー自身のコライダーを有効化
                 if (hurtBox != null) hurtBox.enabled = true;
+
+                Debug.Log("vs その他 勝ち");
                 return;
             }
         }
@@ -457,6 +470,7 @@ public class FighterPlayer : MonoBehaviour
                 break;
             case CommandButton.HALF_OFFSET:
                 loader.GetActionData("HALF_OFFSET", out currentActionData);
+                Debug.Log("互角相殺コマンド実行");
                 if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
         }
@@ -560,7 +574,7 @@ public class FighterPlayer : MonoBehaviour
     public void Offset()
     {
         currentState = PlayerState.OFFSET;
-        Debug.Log($"相殺発生　　: {currentActionData.actionName}");
+        Debug.Log($"相殺発生({currentActionData.actionStartFrame})　　: {currentActionData.actionName}");
         //ここで相殺用判定を有効化・位置変更
         if (hitBox != null)
         {
@@ -578,7 +592,7 @@ public class FighterPlayer : MonoBehaviour
     public void Active()
     {
         currentState = PlayerState.ACTIVE;
-        Debug.Log($"攻撃発生　　: {currentActionData.actionName}");
+        Debug.Log($"攻撃発生({currentActionData.activeFrame})　　: {currentActionData.actionName}");
         //ここで攻撃判定を有効化・位置変更
         if (hitBox != null)
         {
@@ -596,7 +610,7 @@ public class FighterPlayer : MonoBehaviour
     public void Recovery()
     {
         currentState = PlayerState.RECOVERY;
-        Debug.Log($"硬直開始　　: {currentActionData.actionName}");
+        Debug.Log($"硬直開始({currentActionData.recoveryFrame})　　: {currentActionData.actionName}");
 
         currentActionData.offsetLevel = 0;
 

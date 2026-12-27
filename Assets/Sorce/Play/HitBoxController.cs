@@ -12,6 +12,10 @@ public class HitBoxController : MonoBehaviour
     [SerializeField] private float offsetHitStopTime = 0.2f;
     [SerializeField] private float HitStopTime = 0.2f;
 
+    //コマンド情報保存用
+    CommandActionData ownerData = new CommandActionData();
+    CommandActionData otherData = new CommandActionData();
+
     void Start()
     {
         if (ownerPlayer == null) ownerPlayer = GetComponentInParent<FighterPlayer>();
@@ -21,7 +25,18 @@ public class HitBoxController : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         hasTriggered = true;
+
         currentOther = other;
+        FighterPlayer otherPlayer = currentOther.GetComponentInParent<FighterPlayer>();
+        if (otherPlayer == null)
+        {
+            hasTriggered = false;
+            currentOther = null;
+            return;
+        }
+
+        ownerData = ownerPlayer.currentActionData.Copy();
+        otherData = otherPlayer.currentActionData.Copy();
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -36,12 +51,6 @@ public class HitBoxController : MonoBehaviour
     {
         if (!hasTriggered) return;
 
-        //if (HitStopManager.Instance.IsStopping)
-        //{
-        //    Debug.Log("a");
-        //    return;
-        //}
-
         FighterPlayer otherPlayer = currentOther.GetComponentInParent<FighterPlayer>();
         if (otherPlayer == null) return;
         if (otherPlayer == ownerPlayer) return;
@@ -53,16 +62,12 @@ public class HitBoxController : MonoBehaviour
         {
 
             Debug.Log("攻撃相殺");
-            CommandActionData ownerActionData = new CommandActionData();
-            CommandActionData otherActionData = new CommandActionData();
-            ownerActionData = ownerPlayer.currentActionData.Copy();
-            otherActionData = otherPlayer.currentActionData.Copy();
 
-            otherPlayer.OnParried(ownerActionData);
-            ownerPlayer.OnParried(otherActionData);
+            otherPlayer.OnParried(ownerData);
+            //ownerPlayer.OnParried(otherData);
 
-            float ownerOffsetLevel = ownerPlayer.currentActionData.offsetLevel;
-            float otherOffsetLevel = otherPlayer.currentActionData.offsetLevel;
+            float ownerOffsetLevel = ownerData.offsetLevel;
+            float otherOffsetLevel = otherData.offsetLevel;
 
             int ofsetpatern = otherPlayer.GetPartocleManger().ChoisEffect(ownerOffsetLevel, otherOffsetLevel);
             if(ofsetpatern == 3)
