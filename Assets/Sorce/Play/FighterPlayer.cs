@@ -47,6 +47,30 @@ public class FighterPlayer : MonoBehaviour
     [SerializeField] private ActionDataLoader actionDataLoader;
     public ActionDataLoader loader { get { return actionDataLoader; } }
 
+    // 定数
+    private const int TARGET_FRAME = 60;
+    private const float HALF_OFFSET_PUSHBACK_SCALE = 0.5f;
+    private const float FACING_RIGHT_Y_ANGLE = 180.0f;
+    private const float FACING_LEFT_Y_ANGLE = 0.0f;
+    private const int OFFSET_LEVEL_LIGHT_FRONT = -1;
+    private const int OFFSET_LEVEL_GUARD = 4;
+
+    private const string ANIM_IDLE = "IDLE";
+    private const string ANIM_WALK = "WALK";
+    private const string ANIM_HIT = "HIT";
+    private const string ANIM_GUARD_START = "GUARD_START";
+    private const string ANIM_GUARD_HOLD = "GUARD_HOLD";
+    private const string ANIM_GUARD_END = "GUARD_END";
+
+    private const string ACTION_LIGHT_FRONT_ATTACK = "LIGHT_FRONT_ATTACK";
+    private const string ACTION_LIGHT_ATTACK = "LIGHT_ATTACK";
+    private const string ACTION_MEDIUM_FRONT_ATTACK = "MEDIUM_FRONT_ATTACK";
+    private const string ACTION_MEDIUM_ATTACK = "MEDIUM_ATTACK";
+    private const string ACTION_HEAVY_ATTACK = "HEAVY_ATTACK";
+    private const string ACTION_GUARD = "GUARD";
+    private const string ACTION_LOSE_OFFSET = "LOSE_OFFSET";
+    private const string ACTION_HALF_OFFSET = "HALF_OFFSET";
+
     //スティックの入力値を格納する変数
     private Vector2 moveInput;
     //相手の位置を取得するための参照
@@ -77,8 +101,6 @@ public class FighterPlayer : MonoBehaviour
     public Coroutine specialAttackCoroutine = null;
 
     private Vector3 pendingPosition;
-
-    private string currentAnimation = "";
 
     const float CLASH_PUSHBACK_DURATION = 0.1f;
 
@@ -120,7 +142,7 @@ public class FighterPlayer : MonoBehaviour
         //相手の方が強い吹き飛ばし
         distance = data.parryRange;
         ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
-        if (animator != null) animator.ChangeAnimation("HIT", brendTime);
+        if (animator != null) animator.ChangeAnimation(ANIM_HIT, brendTime);
 
         //後ろに吹き飛ばす
         if (distance > 0.0f)
@@ -201,7 +223,7 @@ public class FighterPlayer : MonoBehaviour
     {
         //フレームレートを一旦ここで60FPSに固定する
         QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = 60;
+        Application.targetFrameRate = TARGET_FRAME;
 
         //ActionDataLoader.GetActionData("NONE", out currentActionData);
         currentActionCoroutine = null;
@@ -229,7 +251,7 @@ public class FighterPlayer : MonoBehaviour
             specialAttack.Setup(this);
         }
 
-        if (animator != null) animator.ChangeAnimation("IDLE", brendTime);
+        if (animator != null) animator.ChangeAnimation(ANIM_IDLE, brendTime);
     }
 
     private void OnDestroy()
@@ -260,11 +282,11 @@ public class FighterPlayer : MonoBehaviour
         float moveDirection = (moveInput.x > 0) ? 1.0f : (moveInput.x < 0) ? -1.0f : 0.0f;
         if (moveDirection == 0.0f)
         {
-            if (animator != null) animator.ChangeAnimation("IDLE", brendTime);
+            if (animator != null) animator.ChangeAnimation(ANIM_IDLE, brendTime);
         }
         else
         {
-            if (animator != null) animator.ChangeAnimation("WALK", brendTime);
+            if (animator != null) animator.ChangeAnimation(ANIM_WALK, brendTime);
         }
         float deltaX = moveDirection * moveSpeed * moveSpeedMultiplier * Time.deltaTime;
 
@@ -343,7 +365,7 @@ public class FighterPlayer : MonoBehaviour
 
         if (isGuarding)
         {
-            if (otherOffsetLevel == -1)
+            if (otherOffsetLevel == OFFSET_LEVEL_LIGHT_FRONT)
             {
                 //相手の方が強い吹き飛ばし
                 distance = parryRange;
@@ -352,7 +374,7 @@ public class FighterPlayer : MonoBehaviour
 
                 Debug.Log("ガード vs 前弱");
             }
-            else if (otherOffsetLevel == 4)
+            else if (otherOffsetLevel == OFFSET_LEVEL_LIGHT_FRONT)
             {
                 Debug.Log("ガード vs ガード");
             }
@@ -372,7 +394,7 @@ public class FighterPlayer : MonoBehaviour
         }
         else if (currentActionData.actionName == "LIGHT_FRONT_ATTACK")
         {
-            if (otherOffsetLevel != 4)
+            if (otherOffsetLevel != OFFSET_LEVEL_GUARD)
             {
                 //相手の方が強い吹き飛ばし
                 distance = parryRange;
@@ -398,9 +420,7 @@ public class FighterPlayer : MonoBehaviour
             //ここで一定距離吹き飛ばす処理
             if (otherOffsetLevel == currentActionData.offsetLevel)
             {
-                distance = parryRange * 0.5f;
-                //distance = 0.5f;
-                //ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
+                distance = parryRange * HALF_OFFSET_PUSHBACK_SCALE;
                 ExecuteCommand(CommandButton.HALF_OFFSET, 0.0f);
 
                 Debug.Log("vs その他 互角");
@@ -447,30 +467,29 @@ public class FighterPlayer : MonoBehaviour
         switch (command)
         {
             case CommandButton.LIGHT_ATTACK:
-                if (isFrontInput) loader.GetActionData("LIGHT_FRONT_ATTACK", out currentActionData);
-                else loader.GetActionData("LIGHT_ATTACK", out currentActionData);
+                if (isFrontInput) loader.GetActionData(ACTION_LIGHT_FRONT_ATTACK, out currentActionData);
+                else loader.GetActionData(ACTION_LIGHT_ATTACK, out currentActionData);
                 if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.MEDIUM_ATTACK:
-                if (isFrontInput) loader.GetActionData("MEDIUM_FRONT_ATTACK", out currentActionData);
-                else loader.GetActionData("MEDIUM_ATTACK", out currentActionData);
+                if (isFrontInput) loader.GetActionData(ACTION_MEDIUM_FRONT_ATTACK, out currentActionData);
+                else loader.GetActionData(ACTION_MEDIUM_ATTACK, out currentActionData);
                 if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.HEAVY_ATTACK:
-                loader.GetActionData("HEAVY_ATTACK", out currentActionData);
+                loader.GetActionData(ACTION_HEAVY_ATTACK, out currentActionData);
                 if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.GUARD:
-                loader.GetActionData("GUARD", out currentActionData);
+                loader.GetActionData(ACTION_GUARD, out currentActionData);
                 StartGuard();
                 return;
             case CommandButton.LOSE_OFFSET:
-                loader.GetActionData("LOSE_OFFSET", out currentActionData);
+                loader.GetActionData(ACTION_LOSE_OFFSET, out currentActionData);
                 if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
             case CommandButton.HALF_OFFSET:
-                loader.GetActionData("HALF_OFFSET", out currentActionData);
-                Debug.Log("互角相殺コマンド実行");
+                loader.GetActionData(ACTION_HALF_OFFSET, out currentActionData);
                 if (animator != null) animator.ChangeAnimation(currentActionData.actionName, brendTime, true);
                 break;
         }
@@ -638,7 +657,7 @@ public class FighterPlayer : MonoBehaviour
         Debug.Log($"硬直終了　　: {currentActionData.actionName}");
         Idle();
         //アニメーションを待機状態に戻す
-        animator.ChangeAnimation("IDLE", brendTime);
+        animator.ChangeAnimation(ANIM_IDLE, brendTime);
     }
 
     public void Idle()
@@ -677,7 +696,7 @@ public class FighterPlayer : MonoBehaviour
         isAttacking = false;
         currentState = PlayerState.STARTUP;
         //ガードのアニメーションを再生
-        if (animator != null) animator.ChangeAnimation("GUARD_START", brendTime);
+        if (animator != null) animator.ChangeAnimation(ANIM_GUARD_START, brendTime);
         partocleManger.StartGuard(transform.position.x);
     }
 
@@ -686,7 +705,7 @@ public class FighterPlayer : MonoBehaviour
     {
         if (!isGuarding) return;
 
-        if (animator != null) animator.ChangeAnimation("GUARD_HOLD", brendTime);
+        if (animator != null) animator.ChangeAnimation(ANIM_GUARD_HOLD, brendTime);
 
         //ガード中のゲージ消費
         currentGage -= guardGageConsumptionPerSecond * Time.deltaTime;
@@ -707,19 +726,19 @@ public class FighterPlayer : MonoBehaviour
 
         isGuarding = false;
 
-        if (animator != null) animator.ChangeAnimation("GUARD_END", brendTime);
+        if (animator != null) animator.ChangeAnimation(ANIM_GUARD_END, brendTime);
 
         //ガード後の硬直を開始
-        loader.GetActionData("GUARD", out currentActionData);
+        loader.GetActionData(ACTION_GUARD, out currentActionData);
         currentActionCoroutine = StartCoroutine(ActionRoutine());
 
         partocleManger.EndGuard();
-
-        Debug.Log("GUARD_END");
     }
 
     private void StartSpecialAttack()
     {
+        if (specialAttack == null) return;
+
         //ゲージが足りていなければ発動できない
         if (currentGage < specialAttackConsumption) return;
         currentGage -= specialAttackConsumption;
@@ -752,12 +771,12 @@ public class FighterPlayer : MonoBehaviour
             Vector3 directionToOpponent = opponent.position - transform.position;
             if (directionToOpponent.x > 0)
             {
-                transform.rotation = Quaternion.Euler(0, 180, 0); // Y軸を180度回転させる
+                transform.rotation = Quaternion.Euler(0, FACING_RIGHT_Y_ANGLE, 0); // Y軸を180度回転させる
                 isFacingRight = true;
             }
             else if (directionToOpponent.x < 0)
             {
-                transform.rotation = Quaternion.Euler(0, 0, 0); // Y軸を0度回転させる
+                transform.rotation = Quaternion.Euler(0, FACING_LEFT_Y_ANGLE, 0); // Y軸を0度回転させる
                 isFacingRight = false;
             }
         }

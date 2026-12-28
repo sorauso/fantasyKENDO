@@ -1,17 +1,25 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class BuffSpecialAttack : SpecialAttack
 {
-    [Header("‘ŠE•’·‰Ÿ‚µİ’è")]
+    [Header("ç›¸æ®ºï¼†é•·æŠ¼ã—è¨­å®š")]
     [SerializeField] private int offsetContinueFrame = 10;
     [SerializeField] private float offsetReach = 0.2f;
     [SerializeField] private int holdRequireFrame = 60;
     [SerializeField] private int recoveryFrame = 20;
 
-    [Header("ƒoƒtİ’è")]
+    [Header("ãƒãƒ•è¨­å®š")]
     [SerializeField] private float moveSpeedMultiplier = 2.0f;
     [SerializeField] private int buffDurationFrame = 300;
+
+    //å®šæ•°
+    private const int BUFF_OFFSET_LEVEL = 5;
+    private const float DEFAULT_MOVE_SPEED_MULTIPLER = 1.0f;
+    private const string ACTION_BUFF = "BUFF";
+    private const string ANIM_BUFF_START = "BUFF_START";
+    private const string ANIM_BUFF_HOLD = "BUFF_HOLD";
+    private const string ANIM_BUFF_END = "BUFF_END";
 
     private bool isBuffActive = false;
 
@@ -19,34 +27,33 @@ public class BuffSpecialAttack : SpecialAttack
     {
         CommandActionData data = new CommandActionData();
         data.Initialize();
-        data.actionName = "BUFF";
-        data.offsetLevel = 4;
+        data.actionName = ACTION_BUFF;
+        data.offsetLevel = BUFF_OFFSET_LEVEL;
         data.offsetReach = offsetReach;
         isBuffActive = false;
 
-        owner.animator.ChangeAnimation("BUFF_START", 0, true);
+        owner.animator.ChangeAnimation(ANIM_BUFF_START, 0, true);
         currentCoroutine = StartCoroutine(BuffRoutine());
         owner.specialAttackCoroutine = currentCoroutine;
 
         owner.currentActionData = data;
-        //owner.loader.GetActionData("SPECIAL_ATTACK", out owner.currentActionData);
         owner.GetPartocleManger().StartSpethal(owner.gameObject.transform.position.x);
     }
 
     private IEnumerator BuffRoutine()
     {
-        //‘ŠE‚ğ”­¶‚³‚¹‚é
+        //ç›¸æ®ºã‚’ç™ºç”Ÿã•ã›ã‚‹
         owner.Offset();
 
         yield return WaitForFrames(offsetContinueFrame);
-        owner.animator.ChangeAnimation("BUFF_HOLD", 0, true);
+        owner.animator.ChangeAnimation(ANIM_BUFF_HOLD, 0, true);
 
-        //ƒz[ƒ‹ƒh‚ªw’èƒtƒŒ[ƒ€‚É’B‚·‚é‚Ü‚Å‘Ò‹@
+        //ãƒ›ãƒ¼ãƒ«ãƒ‰ãŒæŒ‡å®šãƒ•ãƒ¬ãƒ¼ãƒ ã«é”ã™ã‚‹ã¾ã§å¾…æ©Ÿ
         yield return WaitForFrames(holdRequireFrame - offsetContinueFrame);
 
         owner.moveSpeedMultiplier = moveSpeedMultiplier;
         isBuffActive = true;
-        owner.animator.ChangeAnimation("BUFF_END", 0, true);
+        owner.animator.ChangeAnimation(ANIM_BUFF_END, 0, true);
         owner.GetPartocleManger().PlaySpethalParticle(owner.gameObject.transform.position.x,owner.isFacingRight);
 
         owner.Recovery();
@@ -54,11 +61,11 @@ public class BuffSpecialAttack : SpecialAttack
 
         owner.Idle();
 
-        //ƒoƒtI—¹‚Ü‚Å‘Ò‹@
+        //ãƒãƒ•çµ‚äº†ã¾ã§å¾…æ©Ÿ
         yield return WaitForFrames(buffDurationFrame);
 
         owner.GetPartocleManger().EndSpethal();
-        owner.moveSpeedMultiplier = 1.0f;
+        owner.moveSpeedMultiplier = DEFAULT_MOVE_SPEED_MULTIPLER;
         isBuffActive = false;
     }
 

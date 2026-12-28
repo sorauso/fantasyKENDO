@@ -1,22 +1,26 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class CounterSpecialAttack : SpecialAttack
 {
-    [Header("ƒJƒEƒ“ƒ^[‚ÌŒp‘±ƒtƒŒ[ƒ€")]
+    [Header("ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ã®ç¶™ç¶šãƒ•ãƒ¬ãƒ¼ãƒ ")]
     [SerializeField] private int counterContinueFrame = 10;
-    [Header("‘ŠE‹——£")]
+    [Header("ç›¸æ®ºè·é›¢")]
     [SerializeField] private float offsetReach = 0.2f;
-    [Header("¸”s‚Ìd’¼ƒtƒŒ[ƒ€")]
+    [Header("å¤±æ•—æ™‚ã®ç¡¬ç›´ãƒ•ãƒ¬ãƒ¼ãƒ ")]
     [SerializeField] private int whiffRecoveryFrames = 20;
+
+    //å®šæ•°
+    private const int COUNTER_OFFSET_LEVEL = 5;
+    private const string ACTION_COUNTER = "COUNTER";
 
     public override void Execute()
     {
         CommandActionData data = new CommandActionData();
         data.Initialize();
-        data.actionName = "COUNTER";
+        data.actionName = ACTION_COUNTER;
         data.actionStartFrame = counterContinueFrame;
-        data.offsetLevel = 5;
+        data.offsetLevel = COUNTER_OFFSET_LEVEL;
         data.offsetReach = offsetReach;
         data.recoveryFrame = whiffRecoveryFrames;
         owner.currentActionData = data;
@@ -26,23 +30,17 @@ public class CounterSpecialAttack : SpecialAttack
         owner.animator.ChangeAnimation(data.actionName,0,true);
         currentCoroutine = StartCoroutine(CounterRoutine());
         owner.specialAttackCoroutine = currentCoroutine;
-
-
-       
-       
     }
 
     private IEnumerator CounterRoutine()
     {
-
-        //‘ŠE‚ğ”­¶‚³‚¹‚é
+        //ç›¸æ®ºã‚’ç™ºç”Ÿã•ã›ã‚‹
         owner.Offset();
         yield return WaitForFrames(counterContinueFrame);
 
         owner.Recovery();
         yield return WaitForFrames(whiffRecoveryFrames);
 
-        
         owner.OnRecoveryEnd();
 
         owner.GetPartocleManger().EndSpethal();
