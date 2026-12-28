@@ -28,8 +28,8 @@ public class CounterSpecialAttack : SpecialAttack
         owner.GetPartocleManger().StartSpethal(owner.gameObject.transform.position.x);
 
         owner.animator.ChangeAnimation(data.actionName,0,true);
-        currentCoroutine = StartCoroutine(CounterRoutine());
-        owner.specialAttackCoroutine = currentCoroutine;
+
+        ReplaceRoutine(CounterRoutine());
     }
 
     private IEnumerator CounterRoutine()

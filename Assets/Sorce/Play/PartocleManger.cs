@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PartocleManger : MonoBehaviour
 {
@@ -48,7 +48,7 @@ public class PartocleManger : MonoBehaviour
             }
             else
             {
-                return 2;
+                return 1;
             }
         }
         else if (owner == -1)
@@ -68,7 +68,7 @@ public class PartocleManger : MonoBehaviour
         }
         else
         {
-            if (othr == owner)
+            if (othr == owner || othr == 4)
             {
                 return 1;
             }

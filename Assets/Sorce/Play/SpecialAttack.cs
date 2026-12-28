@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 using System.Runtime.ExceptionServices;
 
@@ -8,9 +8,9 @@ public abstract class SpecialAttack : MonoBehaviour
     protected Coroutine currentCoroutine;
 
     /// <summary>
-    /// ‰Šú‰»
+    /// åˆæœŸåŒ–
     /// </summary>
-    /// <param name="player">ƒXƒLƒ‹‚Ì‚¿å</param>
+    /// <param name="player">ã‚¹ã‚­ãƒ«ã®æŒã¡ä¸»</param>
     public virtual void Setup(FighterPlayer player)
     {
         owner = player;
@@ -18,17 +18,17 @@ public abstract class SpecialAttack : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒXƒLƒ‹‚ÌÀs
+    /// ã‚¹ã‚­ãƒ«ã®å®Ÿè¡Œ
     /// </summary>
     public abstract void Execute();
 
     /// <summary>
-    /// ƒ{ƒ^ƒ“‚ª—£‚³‚ê‚½‚Æ‚«‚Ìˆ—
+    /// ãƒœã‚¿ãƒ³ãŒé›¢ã•ã‚ŒãŸã¨ãã®å‡¦ç†
     /// </summary>
     public abstract void OnInputReleased();
 
     /// <summary>
-    /// ƒXƒLƒ‹‚ÌƒLƒƒƒ“ƒZƒ‹iI—¹j
+    /// ã‚¹ã‚­ãƒ«ã®ã‚­ãƒ£ãƒ³ã‚»ãƒ«ï¼ˆçµ‚äº†ï¼‰
     /// </summary>
     public virtual void Cancel()
     {
@@ -41,16 +41,31 @@ public abstract class SpecialAttack : MonoBehaviour
         }
     }
 
-    //w’è‚µ‚½ƒtƒŒ[ƒ€”‚¾‚¯‘Ò‹@‚·‚éƒRƒ‹[ƒ`ƒ“
+    //æŒ‡å®šã—ãŸãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã ã‘å¾…æ©Ÿã™ã‚‹ã‚³ãƒ«ãƒ¼ãƒãƒ³
     protected IEnumerator WaitForFrames(int frameCount)
     {
-        //ƒtƒŒ[ƒ€”‚ª0ˆÈ‰º‚Ìê‡‚Í‘Ò‹@‚¹‚¸‚ÉI—¹
+        //ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ãŒ0ä»¥ä¸‹ã®å ´åˆã¯å¾…æ©Ÿã›ãšã«çµ‚äº†
         if (frameCount <= 0) yield break;
 
-        //w’è‚µ‚½ƒtƒŒ[ƒ€”‚¾‚¯‘Ò‹@
+        //æŒ‡å®šã—ãŸãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã ã‘å¾…æ©Ÿ
         for (int i = 0; i < frameCount; i++)
         {
             yield return null;
+        }
+    }
+
+    //ã‚³ãƒ«ãƒ¼ãƒãƒ³ã®å·®ã—æ›¿ãˆç”¨ã®é–¢æ•°
+    protected void ReplaceRoutine(IEnumerator nextRooutine)
+    {
+        if(currentCoroutine != null)
+        {
+            StopCoroutine(currentCoroutine);
+        }
+
+        currentCoroutine = StartCoroutine(nextRooutine);
+        if (owner != null)
+        {
+            owner.specialAttackCoroutine = currentCoroutine;
         }
     }
 }

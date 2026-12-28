@@ -80,20 +80,7 @@ public class HitBoxController : MonoBehaviour
             float otherOffsetLevel = otherData.offsetLevel;
 
             int offsetpatern = otherPlayer.GetPartocleManger().ChoisEffect(ownerOffsetLevel, otherOffsetLevel);
-            if(offsetpatern == OFFSET_PATTERN_HEAVY_SLOW)
-            {
-                HitStopManager.Instance.TriggerSlow(HEAVY_SLOW_SCALE);
-            }
-            else if (offsetpatern == OFFSET_PATTERN_MEDIUM_SLOW)
-            {
-                HitStopManager.Instance.TriggerSlow(MEDIUM_SLOW_SCALE);
-
-            }
-            else if (offsetpatern == OFFSET_PATTERN_HIT_STOP)
-            {
-                HitStopManager.Instance.HitStop(HitStopTime);
-                
-            }
+            ApplyClashHitStop(offsetpatern);
 
             otherPlayer.GetPartocleManger().PlayEffect(ownerOffsetLevel, otherOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, otherPlayer.isFacingRight);
             ownerPlayer.GetPartocleManger().PlayEffect(otherOffsetLevel, ownerOffsetLevel, otherPlayer.transform.position.x, ownerPlayer.transform.position.x, ownerPlayer.isFacingRight);
@@ -115,6 +102,23 @@ public class HitBoxController : MonoBehaviour
         else
         {
             Debug.Log("当たり判定：例外");
+        }
+    }
+
+    //相殺演出
+    private void ApplyClashHitStop(int offsetPattern)
+    {
+        if(offsetPattern == OFFSET_PATTERN_HEAVY_SLOW)
+        {
+            HitStopManager.Instance.TriggerSlow(HEAVY_SLOW_SCALE);
+        }
+        else if(offsetPattern == OFFSET_PATTERN_MEDIUM_SLOW)
+        {
+            HitStopManager.Instance.TriggerSlow(MEDIUM_SLOW_SCALE);
+        }
+        else if(offsetPattern == OFFSET_PATTERN_HIT_STOP)
+        {
+            HitStopManager.Instance.HitStop(HitStopTime);
         }
     }
 }

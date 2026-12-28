@@ -33,8 +33,8 @@ public class BuffSpecialAttack : SpecialAttack
         isBuffActive = false;
 
         owner.animator.ChangeAnimation(ANIM_BUFF_START, 0, true);
-        currentCoroutine = StartCoroutine(BuffRoutine());
-        owner.specialAttackCoroutine = currentCoroutine;
+
+        ReplaceRoutine(BuffRoutine());
 
         owner.currentActionData = data;
         owner.GetPartocleManger().StartSpethal(owner.gameObject.transform.position.x);
@@ -81,9 +81,7 @@ public class BuffSpecialAttack : SpecialAttack
     {
         if (!isBuffActive)
         {
-            StopCoroutine(currentCoroutine);
-            currentCoroutine = StartCoroutine(RecoveryRoutine());
-            owner.specialAttackCoroutine = currentCoroutine;
+            ReplaceRoutine(RecoveryRoutine());
         }
         else
         {
