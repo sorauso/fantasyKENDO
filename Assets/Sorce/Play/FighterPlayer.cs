@@ -1,5 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Specialized;
+using System.Data;
+
 
 //using Unity.VisualScripting;
 using UnityEngine;
@@ -60,16 +62,12 @@ public class FighterPlayer : MonoBehaviour
     private const string ANIM_IDLE = "IDLE";
     private const string ANIM_WALK = "WALK";
     private const string ANIM_HIT = "HIT";
-    private const string ANIM_GUARD_START = "GUARD_START";
-    private const string ANIM_GUARD_HOLD = "GUARD_HOLD";
-    private const string ANIM_GUARD_END = "GUARD_END";
 
     private const string ACTION_LIGHT_FRONT_ATTACK = "LIGHT_FRONT_ATTACK";
     private const string ACTION_LIGHT_ATTACK = "LIGHT_ATTACK";
     private const string ACTION_MEDIUM_FRONT_ATTACK = "MEDIUM_FRONT_ATTACK";
     private const string ACTION_MEDIUM_ATTACK = "MEDIUM_ATTACK";
     private const string ACTION_HEAVY_ATTACK = "HEAVY_ATTACK";
-    private const string ACTION_GUARD = "GUARD";
     private const string ACTION_LOSE_OFFSET = "LOSE_OFFSET";
     private const string ACTION_HALF_OFFSET = "HALF_OFFSET";
 
@@ -92,9 +90,7 @@ public class FighterPlayer : MonoBehaviour
     public int currentHP { get; private set; }
     public float currentGage { get; private set; }
 
-    //ガード中かどうかのフラグ
-    private bool isGuarding = false;
-    //攻撃かどうかのフラグ
+    //攻撃中かどうかのフラグ
     public bool isAttacking { get; private set; }
 
     //アクションを管理するコルーチン
@@ -105,6 +101,8 @@ public class FighterPlayer : MonoBehaviour
     private Vector3 pendingPosition;
 
     const float CLASH_PUSHBACK_DURATION = 0.1f;
+
+    private PlayerGuardSystem guardSystem;
 
     //プレイヤーの状態管理用の列挙型
     public enum PlayerState
@@ -186,7 +184,7 @@ public class FighterPlayer : MonoBehaviour
     {
         if (context.canceled)
         {
-            EndGuard();
+            guardSystem.End();
             return;
         }
         ExecuteCommand(CommandButton.GUARD, moveInput.x);
@@ -231,6 +229,8 @@ public class FighterPlayer : MonoBehaviour
         }
 
         if (animator != null) animator.ChangeAnimation(ANIM_IDLE, brendTime);
+
+        guardSystem = new PlayerGuardSystem(this, guardGageConsumptionOnStart, guardGageConsumptionPerSecond);
     }
 
     private void OnDestroy()
@@ -244,7 +244,8 @@ public class FighterPlayer : MonoBehaviour
 
         transform.position = pendingPosition;
 
-        UpdateGuard();
+        guardSystem.Update();
+
         Move();
 
         Pushback();
@@ -363,13 +364,13 @@ public class FighterPlayer : MonoBehaviour
         float otherOffsetLevel = data.offsetLevel;
         float parryRange = data.parryRange;
 
-        if (isGuarding)
+        if (guardSystem.isGuarding)
         {
             if (otherOffsetLevel == OFFSET_LEVEL_LIGHT_FRONT)
             {
                 //相手の方が強い吹き飛ばし
                 distance = parryRange;
-                EndGuard();
+                guardSystem.End();
                 ExecuteCommand(CommandButton.LOSE_OFFSET, 0.0f);
 
                 Debug.Log("ガード vs 前弱");
@@ -381,7 +382,7 @@ public class FighterPlayer : MonoBehaviour
             else
             {
                 distance = 0.5f;
-                EndGuard();
+                guardSystem.End();
                 ExecuteCommand(CommandButton.HALF_OFFSET, 0.0f);
 
                 Debug.Log("ガード vs その他");
@@ -406,7 +407,7 @@ public class FighterPlayer : MonoBehaviour
         else
         {
             //ここで一定距離吹き飛ばす処理
-            if (otherOffsetLevel == currentActionData.offsetLevel || otherOffsetLevel == OFFSET_LEVEL_GUARD)
+            if (otherOffsetLevel == currentActionData.offsetLevel)
             {
                 distance = parryRange * HALF_OFFSET_PUSHBACK_SCALE;
                 ExecuteCommand(CommandButton.HALF_OFFSET, 0.0f);
@@ -443,7 +444,7 @@ public class FighterPlayer : MonoBehaviour
     private void ResolveParryWin(bool endGuard, string logMessage)
     {
         Idle();
-        if (endGuard) EndGuard();
+        if (endGuard) guardSystem.End();
         Debug.Log(logMessage);
     }
 
@@ -476,8 +477,7 @@ public class FighterPlayer : MonoBehaviour
                 LoadAndPlayAction(ACTION_HEAVY_ATTACK);
                 break;
             case CommandButton.GUARD:
-                LoadAndPlayAction(ACTION_GUARD, false);
-                StartGuard();
+                guardSystem.TryStart();
                 return;
             case CommandButton.LOSE_OFFSET:
                 LoadAndPlayAction(ACTION_LOSE_OFFSET);
@@ -650,68 +650,6 @@ public class FighterPlayer : MonoBehaviour
         hitBox.offset = new Vector2(reach * 0.5f, hitBox.offset.y);
     }
 
-    //ガード開始時の処理
-    private void StartGuard()
-    {
-        if (isGuarding) return;
-        //ゲージが足りていなければガードできない
-        if (currentGage < guardGageConsumptionOnStart) return;
-
-        //他のアクションが実行されている場合は停止
-        StopCurrentActionCoroutine();
-
-        //自身の判定を無効化
-        hurtBox.enabled = false;
-        //ここで攻撃判定を無効化
-        if (hitBox != null) hitBox.enabled = true;
-
-        //ここで相殺用判定を有効化・位置変更
-        ConfigureHitBox(currentActionData.offsetReach, true, false);
-
-        currentGage -= guardGageConsumptionOnStart;
-        isGuarding = true;
-        isAttacking = false;
-        currentState = PlayerState.STARTUP;
-        //ガードのアニメーションを再生
-        if (animator != null) animator.ChangeAnimation(ANIM_GUARD_START, brendTime);
-        partocleManger.StartGuard(transform.position.x);
-    }
-
-    //ガード中のアップデート
-    private void UpdateGuard()
-    {
-        if (!isGuarding) return;
-
-        if (animator != null) animator.ChangeAnimation(ANIM_GUARD_HOLD, brendTime);
-
-        //ガード中のゲージ消費
-        currentGage -= guardGageConsumptionPerSecond * Time.deltaTime;
-        if (currentGage <= 0)
-        {
-            currentGage = 0;
-            EndGuard();
-        }
-    }
-
-    //ガード終了時の処理
-    private void EndGuard()
-    {
-        if (!isGuarding) return;
-
-        //自身の判定を有効化
-        hurtBox.enabled = true;
-
-        isGuarding = false;
-
-        if (animator != null) animator.ChangeAnimation(ANIM_GUARD_END, brendTime);
-
-        //ガード後の硬直を開始
-        loader.GetActionData(ACTION_GUARD, out currentActionData);
-        currentActionCoroutine = StartCoroutine(ActionRoutine());
-
-        partocleManger.EndGuard();
-    }
-
     //特殊技を開始
     private void StartSpecialAttack()
     {
@@ -775,5 +713,66 @@ public class FighterPlayer : MonoBehaviour
         {
             specialAttack.Cancel();
         }
+    }
+
+    //ゲージ消費インターフェース
+    internal bool TryConsumeGage(float amount)
+    {
+        if (currentGage < amount) return false;
+        currentGage -= amount;
+        return true;
+    }
+
+    //ゲージを消費する
+    internal bool ConsumeGageOverTime(float amount)
+    {
+        currentGage -= amount;
+        if(currentGage <= 0.0f)
+        {
+            currentGage = 0.0f;
+            return false;
+        }
+        return true;
+    }
+
+    //ガードの開始インターフェース
+    internal void EnterGuardState(string actionName)
+    {
+        StopCurrentActionCoroutine();
+        loader.GetActionData(actionName, out currentActionData);
+
+        if (hurtBox != null) hurtBox.enabled = false;
+        ConfigureHitBox(currentActionData.offsetReach, true);
+
+        isAttacking = false;
+        currentState = PlayerState.STARTUP;
+    }
+
+    //ガードの終了インターフェース
+    internal void ExitGuardState()
+    {
+        if (hurtBox != null) hurtBox.enabled = true;
+    }
+
+    //アニメーションの再生インターフェース
+    internal void PlayAnimation(string animName)
+    {
+        if (animator != null) animator.ChangeAnimation(animName, brendTime);
+    }
+
+    internal void StartGuardEffect()
+    {
+        partocleManger?.StartGuard(transform.position.x);
+    }
+
+    internal void EndGuardEffect()
+    {
+        partocleManger?.EndGuard();
+    }
+
+    internal void StartGuardRecovery(string actionName)
+    {
+        loader.GetActionData(actionName, out currentActionData);
+        currentActionCoroutine = StartCoroutine(ActionRoutine());
     }
 }
