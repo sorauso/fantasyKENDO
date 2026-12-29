@@ -588,6 +588,7 @@ public class FighterPlayer : MonoBehaviour
         Debug.Log($"攻撃発生({currentActionData.activeFrame})　　: {currentActionData.actionName}");
         //ここで攻撃判定を有効化・位置変更
         ConfigureHitBox(currentActionData.attackReach, true, true);
+        isAttacking = true;
     }
 
     /// <summary>

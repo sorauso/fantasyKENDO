@@ -48,6 +48,8 @@ public class HitBoxController : MonoBehaviour
 
         ownerData = ownerPlayer.currentActionData.Copy();
         otherData = otherPlayer.currentActionData.Copy();
+
+        Debug.Log("当たり判定接触");
     }
 
     private void OnTriggerStay2D(Collider2D collision)
